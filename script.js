@@ -24,9 +24,21 @@
   ];
   const mountainFar = { x: 0, y: 0, vx: 0, vy: 0, scale: 1, vscale: 0 };
   const mountainNear = { x: 0, y: 0, vx: 0, vy: 0, scale: 1, vscale: 0 };
-  const bottle = { x: 0, y: 0, vy: 0, rot: 0, vrot: 0 };
+  const bottle = { x: 0, y: 0, vy: 0, rot: 0, vrot: 0, ry: 0, vry: 0, rx: 0, vrx: 0 };
+  const fall = { x: 0, vx: 0 };
   const drops = [];
-  const DROP_COUNT = 14;
+  const COARSE = matchMedia('(pointer: coarse)').matches;
+  const DROP_COUNT = COARSE ? 6 : 14;
+  const FX_INTERVAL = COARSE ? 1000 / 30 : 1000 / 60;
+  let heroVisible = true, lastFx = 0;
+  if ('IntersectionObserver' in window) {
+    const heroEl = document.querySelector('.hero-stage');
+    if (heroEl) {
+      new IntersectionObserver(function (entries) {
+        heroVisible = entries[0].isIntersecting;
+      }, { rootMargin: '120px' }).observe(heroEl);
+    }
+  }
 
   let targetMouseX = 0, targetMouseY = 0;
   let mouseX = 0, mouseY = 0;
@@ -39,6 +51,14 @@
   function clamp(v, min = 0, max = 1) { return Math.min(max, Math.max(min, v)); }
   function smoothstep(e0, e1, v) { const x = clamp((v - e0) / (e1 - e0)); return x * x * (3 - 2 * x); }
   function lerp(a, b, t) { return a + (b - a) * t; }
+  /* Cache CSS variable writes: an unchanged value never triggers style recalc. */
+  const varCache = Object.create(null);
+  function setVar(name, value) {
+    const v = String(value);
+    if (varCache[name] === v) return;
+    varCache[name] = v;
+    root.style.setProperty(name, v);
+  }
   function segmentInOut(s, a, b, c, d) {
     const enter = smoothstep(a, b, s), exit = smoothstep(c, d, s);
     return { enter, exit, active: enter * (1 - exit) };
@@ -104,64 +124,64 @@
     const partnersScreenTop = Math.min(220, Math.max(112, window.innerHeight * 0.19)) - 50;
     const partnersParentTop = window.innerHeight - (window.innerHeight - partnersScreenTop) / backScale;
 
-    root.style.setProperty('--mx', reduceMotion.matches ? 0 : mouseX.toFixed(4));
-    root.style.setProperty('--my', reduceMotion.matches ? 0 : mouseY.toFixed(4));
-    root.style.setProperty('--back-opacity', 1 - frame2.active * 0.06);
-    root.style.setProperty('--back-x', mouseX * -12 + 'px');
-    root.style.setProperty('--back-y', mouseY * -4 + 'px');
-    root.style.setProperty('--back-scale', backScale);
-    root.style.setProperty('--four-y', 10 + progress * 10 + 'vh');
-    root.style.setProperty('--four-scale', 0.78 + progress * 0.16);
-    root.style.setProperty('--bazaar-y', 20 - progress * 8 + 'vh');
-    root.style.setProperty('--blur-px', blurActive * 14 + 'px');
-    root.style.setProperty('--back-brightness', 1 - blurActive * 0.255);
-    root.style.setProperty('--bazaar-blur-px', frame2.active * 14 + 'px');
-    root.style.setProperty('--bazaar-brightness', 1 - frame2.active * 0.255 - frame3.active * 0.06);
-    root.style.setProperty('--bazaar-saturation', 1 + frame3.active * 0.18);
-    root.style.setProperty('--shade-opacity', '1');
-    root.style.setProperty('--shade-z', frame2.active > 0.02 ? '2' : '0');
-    root.style.setProperty('--shade-top-alpha', blurActive * 0.465);
-    root.style.setProperty('--shade-mid-alpha', blurActive * 0.42);
-    root.style.setProperty('--shade-bottom-alpha', blurActive * 0.51);
+    setVar('--mx', reduceMotion.matches ? 0 : mouseX.toFixed(4));
+    setVar('--my', reduceMotion.matches ? 0 : mouseY.toFixed(4));
+    setVar('--back-opacity', 1 - frame2.active * 0.06);
+    setVar('--back-x', mouseX * -12 + 'px');
+    setVar('--back-y', mouseY * -4 + 'px');
+    setVar('--back-scale', backScale);
+    setVar('--four-y', 10 + progress * 10 + 'vh');
+    setVar('--four-scale', 0.78 + progress * 0.16);
+    setVar('--bazaar-y', 20 - progress * 8 + 'vh');
+    setVar('--blur-px', blurActive * 14 + 'px');
+    setVar('--back-brightness', 1 - blurActive * 0.255);
+    setVar('--bazaar-blur-px', frame2.active * 14 + 'px');
+    setVar('--bazaar-brightness', 1 - frame2.active * 0.255 - frame3.active * 0.06);
+    setVar('--bazaar-saturation', 1 + frame3.active * 0.18);
+    setVar('--shade-opacity', '1');
+    setVar('--shade-z', frame2.active > 0.02 ? '2' : '0');
+    setVar('--shade-top-alpha', blurActive * 0.465);
+    setVar('--shade-mid-alpha', blurActive * 0.42);
+    setVar('--shade-bottom-alpha', blurActive * 0.51);
 
-    root.style.setProperty('--title-y', introExit * -210 + 'px');
-    root.style.setProperty('--title-scale', 1 - introExit * 0.08);
-    root.style.setProperty('--title-opacity', 1 - introExit);
+    setVar('--title-y', introExit * -210 + 'px');
+    setVar('--title-scale', 1 - introExit * 0.08);
+    setVar('--title-opacity', 1 - introExit);
 
-    root.style.setProperty('--bridge-x', 'calc(-50% + ' + mouseX * 18 + 'px)');
-    root.style.setProperty('--bridge-y', mouseY * 8 + sharedHeroY - frame2.exit * 760 + 'px');
-    root.style.setProperty('--bridge-bottom', 5 - frame2.enter * 13 + 'vh');
-    root.style.setProperty('--bridge-width', 67.2 + frame2.enter * 37.8 + 'vw');
-    root.style.setProperty('--bridge-scale', 1.02 + sharedHeroScale + frame2.exit * 0.46);
+    setVar('--bridge-x', 'calc(-50% + ' + mouseX * 18 + 'px)');
+    setVar('--bridge-y', mouseY * 8 + sharedHeroY - frame2.exit * 760 + 'px');
+    setVar('--bridge-bottom', 5 - frame2.enter * 13 + 'vh');
+    setVar('--bridge-width', 67.2 + frame2.enter * 37.8 + 'vw');
+    setVar('--bridge-scale', 1.02 + sharedHeroScale + frame2.exit * 0.46);
 
-    root.style.setProperty('--split-left-x', 'calc(-50% + ' + (-splitDrift * 46) + 'vw + ' + mouseX * 22 + 'px)');
-    root.style.setProperty('--split-left-y', mouseY * 10 + sharedHeroY - splitDrift * 180 + 'px');
-    root.style.setProperty('--split-left-scale', 1 + sharedHeroScale + frame2.enter * 0.74);
-    root.style.setProperty('--split-right-x', 'calc(-50% + ' + (splitDrift * 46) + 'vw + ' + mouseX * 22 + 'px)');
-    root.style.setProperty('--split-right-y', mouseY * 10 + sharedHeroY - splitDrift * 180 + 'px');
-    root.style.setProperty('--split-right-scale', 1 + sharedHeroScale + frame2.enter * 0.74);
+    setVar('--split-left-x', 'calc(-50% + ' + (-splitDrift * 46) + 'vw + ' + mouseX * 22 + 'px)');
+    setVar('--split-left-y', mouseY * 10 + sharedHeroY - splitDrift * 180 + 'px');
+    setVar('--split-left-scale', 1 + sharedHeroScale + frame2.enter * 0.74);
+    setVar('--split-right-x', 'calc(-50% + ' + (splitDrift * 46) + 'vw + ' + mouseX * 22 + 'px)');
+    setVar('--split-right-y', mouseY * 10 + sharedHeroY - splitDrift * 180 + 'px');
+    setVar('--split-right-scale', 1 + sharedHeroScale + frame2.enter * 0.74);
 
-    root.style.setProperty('--frame2-opacity', frame2Opacity);
-    root.style.setProperty('--frame2-x', 'calc(-50% + ' + mouseX * 10 + 'px)');
-    root.style.setProperty('--frame2-y', 'calc(-50% + ' + (mouseY * 8 - frame2.exit * 150) + 'px)');
-    root.style.setProperty('--frame2-scale', 1.06 + frame2.enter * 0.08 + frame2.exit * 0.08);
+    setVar('--frame2-opacity', frame2Opacity);
+    setVar('--frame2-x', 'calc(-50% + ' + mouseX * 10 + 'px)');
+    setVar('--frame2-y', 'calc(-50% + ' + (mouseY * 8 - frame2.exit * 150) + 'px)');
+    setVar('--frame2-scale', 1.06 + frame2.enter * 0.08 + frame2.exit * 0.08);
 
-    root.style.setProperty('--intro-copy-y', introExit * 90 + 'px');
-    root.style.setProperty('--intro-copy-opacity', 1 - introExit);
-    root.style.setProperty('--panel2-opacity', panel2Opacity);
-    root.style.setProperty('--panel2-y', 'calc(-50% + ' + (-frame2.exit * 86 + (1 - frame2.enter) * 58) + 'px)');
-    root.style.setProperty('--panel3-opacity', panel3Opacity);
-    root.style.setProperty('--panel3-y', 'calc(-50% + ' + (-frame3.exit * 86 + (1 - frame3.enter) * 58) + 'px)');
+    setVar('--intro-copy-y', introExit * 90 + 'px');
+    setVar('--intro-copy-opacity', 1 - introExit);
+    setVar('--panel2-opacity', panel2Opacity);
+    setVar('--panel2-y', 'calc(-50% + ' + (-frame2.exit * 86 + (1 - frame2.enter) * 58) + 'px)');
+    setVar('--panel3-opacity', panel3Opacity);
+    setVar('--panel3-y', 'calc(-50% + ' + (-frame3.exit * 86 + (1 - frame3.enter) * 58) + 'px)');
 
-    root.style.setProperty('--partners-opacity', partnersEnter);
-    root.style.setProperty('--partners-controls-opacity', partnersControlsEnter);
+    setVar('--partners-opacity', partnersEnter);
+    setVar('--partners-controls-opacity', partnersControlsEnter);
     if (controls) controls.classList.toggle('is-ready', partnersControlsEnter > 0.98);
-    root.style.setProperty('--partners-visibility', partnersEnter > 0.01 ? 'visible' : 'hidden');
-    root.style.setProperty('--partners-y', '0px');
-    root.style.setProperty('--partners-enter-x', (1 - partnersEnter) * 420 + 'vw');
-    root.style.setProperty('--partners-scale', 1 / backScale);
-    root.style.setProperty('--partners-top', partnersParentTop + 'px');
-    root.style.setProperty('--partners-screen-top', partnersScreenTop + 'px');
+    setVar('--partners-visibility', partnersEnter > 0.01 ? 'visible' : 'hidden');
+    setVar('--partners-y', '0px');
+    setVar('--partners-enter-x', (1 - partnersEnter) * 420 + 'vw');
+    setVar('--partners-scale', 1 / backScale);
+    setVar('--partners-top', partnersParentTop + 'px');
+    setVar('--partners-screen-top', partnersScreenTop + 'px');
 
     if (Math.abs(smoothScroll - targetScroll) > 0.08 ||
         Math.abs(mouseX - targetMouseX) > 0.001 ||
@@ -170,10 +190,13 @@
     }
   }
 
-  /* ---------- FX loop: mist, mountains, bottle, droplets (continuous) ---------- */
-  function fxTick() {
-    const now = performance.now() * 0.001;
-    const t = now;
+  /* ---------- FX loop: gated to visible hero, throttled on touch ---------- */
+  function fxTick(now) {
+    rafFx = requestAnimationFrame(fxTick);
+    if (reduceMotion.matches || document.hidden || !heroVisible) return;
+    if (now - lastFx < FX_INTERVAL) return;
+    lastFx = now;
+    const t = now * 0.001;
 
     /* Mouse-smoothed values for FX */
     mouseX = lerp(mouseX, targetMouseX, 0.10);
@@ -188,39 +211,49 @@
       const sy = spring(m.y, m.ty, m.vy, 0.05, 0.90);
       m.x = sx.val; m.vx = sx.vel;
       m.y = sy.val; m.vy = sy.vel;
-      const prop = '--m' + (i + 1) + '-x';
-      root.style.setProperty(prop, m.x.toFixed(2) + 'px');
-      root.style.setProperty('--m' + (i + 1) + '-y', m.y.toFixed(2) + 'px');
+      setVar('--m' + (i + 1) + '-x', m.x.toFixed(2) + 'px');
+      setVar('--m' + (i + 1) + '-y', m.y.toFixed(2) + 'px');
     });
 
     /* --- Mountain parallax (slow, layered) --- */
-    const farTargetX = mouseX * -20;
-    const farTargetY = mouseY * -8;
-    const sfx = spring(mountainFar.x, farTargetX, mountainFar.vx, 0.03, 0.92);
-    const sfy = spring(mountainFar.y, farTargetY, mountainFar.vy, 0.03, 0.92);
+    const sfx = spring(mountainFar.x, mouseX * -20, mountainFar.vx, 0.03, 0.92);
+    const sfy = spring(mountainFar.y, mouseY * -8, mountainFar.vy, 0.03, 0.92);
     mountainFar.x = sfx.val; mountainFar.vx = sfx.vel;
     mountainFar.y = sfy.val; mountainFar.vy = sfy.vel;
-    root.style.setProperty('--mt-far-x', mountainFar.x.toFixed(2) + 'px');
-    root.style.setProperty('--mt-far-y', mountainFar.y.toFixed(2) + 'px');
+    setVar('--mt-far-x', mountainFar.x.toFixed(2) + 'px');
+    setVar('--mt-far-y', mountainFar.y.toFixed(2) + 'px');
 
-    const nearTargetX = mouseX * -45;
-    const nearTargetY = mouseY * -16;
-    const snx = spring(mountainNear.x, nearTargetX, mountainNear.vx, 0.04, 0.90);
-    const sny = spring(mountainNear.y, nearTargetY, mountainNear.vy, 0.04, 0.90);
+    const snx = spring(mountainNear.x, mouseX * -45, mountainNear.vx, 0.04, 0.90);
+    const sny = spring(mountainNear.y, mouseY * -16, mountainNear.vy, 0.04, 0.90);
     mountainNear.x = snx.val; mountainNear.vx = snx.vel;
     mountainNear.y = sny.val; mountainNear.vy = sny.vel;
-    root.style.setProperty('--mt-near-x', mountainNear.x.toFixed(2) + 'px');
-    root.style.setProperty('--mt-near-y', mountainNear.y.toFixed(2) + 'px');
+    setVar('--mt-near-x', mountainNear.x.toFixed(2) + 'px');
+    setVar('--mt-near-y', mountainNear.y.toFixed(2) + 'px');
 
-    /* --- Bottle: gentle spring bob + mouse tilt --- */
+    /* --- Bottle: bob, tilt in 3D, moving specular sheen --- */
     const bobTarget = Math.sin(t * 1.3) * 7;
     const sb = spring(bottle.y, bobTarget, bottle.vy, 0.07, 0.88);
     bottle.y = sb.val; bottle.vy = sb.vel;
-    const rotTarget = mouseX * 6;
-    const sr = spring(bottle.rot, rotTarget, bottle.vrot, 0.06, 0.86);
+    const sr = spring(bottle.rot, mouseX * 6, bottle.vrot, 0.06, 0.86);
     bottle.rot = sr.val; bottle.vrot = sr.vel;
-    root.style.setProperty('--bottle-y', bottle.y.toFixed(2) + 'px');
-    root.style.setProperty('--bottle-rot', bottle.rot.toFixed(2) + 'deg');
+    const sry = spring(bottle.ry, mouseX * 16, bottle.vry, 0.07, 0.86);
+    bottle.ry = sry.val; bottle.vry = sry.vel;
+    const srx = spring(bottle.rx, mouseY * -8, bottle.vrx, 0.07, 0.86);
+    bottle.rx = srx.val; bottle.vrx = srx.vel;
+    setVar('--bottle-y', bottle.y.toFixed(2) + 'px');
+    setVar('--bottle-rot', bottle.rot.toFixed(2) + 'deg');
+    setVar('--bottle-ry', bottle.ry.toFixed(2) + 'deg');
+    setVar('--bottle-rx', bottle.rx.toFixed(2) + 'deg');
+    setVar('--sheen-x', (28 + mouseX * 24).toFixed(1) + '%');
+
+    /* --- Waterfall sway + pool ripples (smooth sine, spring-filtered) --- */
+    const sf = spring(fall.x, Math.sin(t * 0.9) * 3 + mouseX * 4, fall.vx, 0.035, 0.93);
+    fall.x = sf.val; fall.vx = sf.vel;
+    setVar('--wf-sway', fall.x.toFixed(2) + 'px');
+    setVar('--foam-opacity', (0.66 + Math.sin(t * 1.7) * 0.08).toFixed(3));
+    const rp = (Math.sin(t * 1.05) + 1) / 2;
+    setVar('--ripple-scale', (0.9 + rp * 0.3).toFixed(3));
+    setVar('--ripple-opacity', (0.3 + (1 - rp) * 0.35).toFixed(3));
 
     /* --- Water droplets: drip down, fade, respawn --- */
     drops.forEach(function (d) {
@@ -233,7 +266,7 @@
         d.vy = 0;
       }
       if (d.active) {
-        d.vy += 0.22;                 /* gravity */
+        d.vy += 0.22;
         d.y += d.vy;
         d.el.style.opacity = 0.35 + 0.55 * (1 - d.life);
         d.el.style.transform = 'translate(' + d.x + '%, ' + d.y.toFixed(1) + 'px)';
@@ -241,8 +274,6 @@
         d.el.style.opacity = 0;
       }
     });
-
-    rafFx = requestAnimationFrame(fxTick);
   }
 
   function requestTick() {
@@ -260,7 +291,7 @@
     if (!hasSlider || !partnerCards || !partnerCards[0]) return;
     const cardWidth = partnerCards[0].offsetWidth;
     const gap = parseFloat(getComputedStyle(track).columnGap || '0');
-    root.style.setProperty('--partners-shift', -(cardWidth + gap) * activePartner + 'px');
+    setVar('--partners-shift', -(cardWidth + gap) * activePartner + 'px');
     partnerCards.forEach(function (card, i) {
       card.classList.toggle('is-active', i === activePartner);
     });
@@ -318,12 +349,14 @@
     burger.classList.add('is-open');
     burger.setAttribute('aria-expanded', 'true');
     drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('noscroll');
   }
   function closeDrawer() {
     burger.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
     drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('noscroll');
     expandables.forEach(function (el) {
       el.setAttribute('aria-expanded', 'false');

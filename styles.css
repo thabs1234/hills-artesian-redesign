@@ -50,6 +50,11 @@
   --bottle-x: 0px; --bottle-y: 0px; --bottle-rot: 0deg;
   --mt-far-x: 0px; --mt-far-y: 0px; --mt-far-scale: 1;
   --mt-near-x: 0px; --mt-near-y: 0px; --mt-near-scale: 1;
+
+  /* Tier 3b: waterfall, pool and enhanced 3D bottle */
+  --wf-sway: 0px; --foam-opacity: 0.72;
+  --ripple-scale: 1; --ripple-opacity: 0.55;
+  --bottle-ry: 0deg; --bottle-rx: 0deg; --sheen-x: 30%;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -80,7 +85,6 @@ body {
   border-radius: 10px;
   cursor: pointer;
   z-index: 60;
-  display: none;
 }
 .burger-line {
   display: block; width: 20px; height: 2px;
@@ -126,7 +130,7 @@ body.noscroll { overflow: hidden; }
 .cinema-scroll { position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
 .stage { position: relative; width: 100%; min-height: 100vh; background: var(--paper); }
 .world { position: relative; width: 100%; min-height: 100vh; isolation: isolate; }
-.sky-img { position: fixed; inset: 0; z-index: 0; background: radial-gradient(1200px 900px at 50% -10%, var(--tint), var(--paper) 60%); }
+.sky-img { position: fixed; inset: 0; z-index: 0; background: radial-gradient(1100px 820px at 52% -8%, #DDEDEA 0%, var(--tint) 40%, var(--paper) 78%); }
 
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 auto auto 0; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 22px 32px; backdrop-filter: blur(12px); background: var(--glass); border-bottom: 1px solid rgba(16, 42, 67, 0.06); }
@@ -142,13 +146,65 @@ body.noscroll { overflow: hidden; }
 
 /* ---------- Hero product shot ---------- */
 .hero-stage { position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120px 24px 90px; overflow: hidden; }
-.hero-bottle { position: relative; z-index: 2; width: min(460px, 82vw); max-width: 460px; height: auto; display: block; filter: drop-shadow(0 24px 40px var(--shadow)); pointer-events: none; }
+.hero-bottle { position: relative; z-index: 2; width: min(460px, 82vw); max-width: 460px; height: auto; display: block; filter: drop-shadow(0 18px 26px rgba(16,42,67,.18)); pointer-events: none; -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 56%, rgba(0,0,0,.65) 72%, transparent 88%); mask-image: radial-gradient(ellipse at 50% 50%, #000 56%, rgba(0,0,0,.65) 72%, transparent 88%); }
 
-/* Bottle wrap — spring-animated (bob + tilt) */
-.bottle-wrap { position: relative; z-index: 2; width: min(460px, 82vw); max-width: 460px; transform: translate3d(var(--bottle-x), var(--bottle-y), 0) rotate(var(--bottle-rot)); will-change: transform; }
+/* ---------- Natural waterfall + plunge pool (no remote images) ---------- */
+.nature-scene { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.waterfall { position: absolute; left: 50%; top: 7vh; width: min(680px, 92vw); height: 63vh; transform: translateX(-50%); }
+.waterfall::before, .waterfall::after {
+  content: ''; position: absolute; top: 10%; bottom: 2%; width: 19%; z-index: 2;
+  border-radius: 42% 58% 48% 52% / 55% 42% 58% 45%;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.45), transparent 60%),
+    linear-gradient(150deg, #D7E2DC 0%, #A9C1B8 55%, #7E9E94 100%);
+  box-shadow: inset -8px -14px 30px rgba(16,42,67,.16), 8px 12px 24px rgba(16,42,67,.08);
+}
+.waterfall::before { left: -1%; transform: rotate(-5deg); }
+.waterfall::after { right: -1%; transform: rotate(5deg); }
+.fall-sheet {
+  position: absolute; inset: 0;
+  border-radius: 46% 46% 12% 12% / 8% 8% 4% 4%;
+  background:
+    radial-gradient(ellipse 26% 46% at 30% 18%, rgba(255,255,255,.7), transparent 72%),
+    radial-gradient(ellipse 18% 58% at 63% 48%, rgba(255,255,255,.5), transparent 74%),
+    linear-gradient(180deg, rgba(200,226,235,0) 0%, rgba(150,196,214,.85) 20%, rgba(120,175,198,.9) 55%, rgba(224,242,246,.95) 96%);
+  background-blend-mode: soft-light, soft-light, normal;
+  box-shadow: inset 0 0 60px rgba(16,42,67,.16);
+  clip-path: polygon(24% 0, 76% 0, 84% 18%, 78% 40%, 86% 62%, 74% 82%, 68% 100%, 32% 100%, 26% 82%, 14% 62%, 22% 40%, 16% 18%);
+  transform: translate3d(var(--wf-sway), 0, 0);
+  opacity: .86;
+}
+.fall-streak { position: absolute; top: 2%; bottom: 4%; width: 2px; background: linear-gradient(180deg, transparent, rgba(255,255,255,.85) 35%, rgba(255,255,255,.25) 85%, transparent); filter: blur(1px); transform: translate3d(var(--wf-sway), 0, 0); }
+.st1 { left: 38%; opacity: .7; }
+.st2 { left: 52%; width: 3px; opacity: .5; transform: translate3d(calc(var(--wf-sway) * 1.4), 0, 0); }
+.st3 { left: 65%; opacity: .4; transform: translate3d(calc(var(--wf-sway) * .7), 0, 0); }
+.fall-foam { position: absolute; left: 14%; right: 14%; bottom: 0; height: 14%; border-radius: 50%; background: radial-gradient(ellipse at 50% 60%, rgba(255,255,255,.95), rgba(232,242,248,.55) 45%, transparent 72%); opacity: var(--foam-opacity); filter: blur(6px); }
+.pool {
+  position: absolute; left: 50%; bottom: 12vh; width: min(760px, 96vw); height: 20vh; min-height: 150px;
+  transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.95) 0%, rgba(205,231,238,.95) 28%, rgba(120,175,198,.55) 62%, rgba(16,42,67,.22) 100%);
+  box-shadow: inset 0 12px 30px rgba(255,255,255,.75), 0 -8px 40px rgba(150,196,214,.5);
+}
+.pool::before { content: ''; position: absolute; left: 34%; top: 24%; width: 32%; height: 8%; border-radius: 50%; background: rgba(255,255,255,.8); filter: blur(4px); }
+.pool::after { content: ''; position: absolute; left: 50%; top: 46%; width: 32%; height: 22%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(16,42,67,.22), transparent 70%); }
+.pool-ripple { position: absolute; left: 50%; top: 50%; width: 36%; height: 38%; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; transform: translate(-50%, -50%) scale(var(--ripple-scale)); opacity: var(--ripple-opacity); }
+.rp2 { width: 58%; height: 60%; opacity: calc(var(--ripple-opacity) * .55); }
+.pool-highlight { position: absolute; left: 22%; top: 22%; width: 56%; height: 30%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.65), transparent); filter: blur(10px); }
 
-.hero-title { position: relative; z-index: 3; margin-top: 18px; text-align: center; transform-origin: center; transform: translateY(var(--title-y)) scale(var(--title-scale)); opacity: var(--title-opacity); will-change: transform, opacity; }
-.brand-name { display: block; font-family: var(--font-serif); font-size: clamp(56px, 14vw, 120px); font-weight: 800; color: var(--ink); line-height: 0.92; letter-spacing: -0.03em; }
+/* ---------- Enhanced 3D bottle stage ---------- */
+.bottle-stage { position: relative; z-index: 4; perspective: 1100px; transform-style: preserve-3d; margin-bottom: -4vh; }
+.bottle-wrap {
+  position: relative; z-index: 2; width: min(460px, 82vw); max-width: 460px;
+  transform-style: preserve-3d;
+  transform: translate3d(var(--bottle-x), calc(var(--bottle-y) - 4px), 40px) rotateX(var(--bottle-rx)) rotateY(var(--bottle-ry)) rotate(var(--bottle-rot));
+  will-change: transform;
+}
+.glass-sheen { position: absolute; inset: 6% 22% 10% 22%; border-radius: 48% 48% 40% 40% / 12% 12% 8% 8%; background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.62) var(--sheen-x), transparent 62%); mix-blend-mode: screen; pointer-events: none; }
+.cap-glow { position: absolute; left: 50%; top: 1%; width: 16%; height: 7%; transform: translateX(-50%); border-radius: 40%; background: linear-gradient(90deg, rgba(11,116,245,.25), rgba(255,255,255,.85), rgba(11,116,245,.35)); filter: blur(2px); opacity: .8; }
+.bottle-reflection { position: absolute; left: 50%; top: calc(100% - 6px); width: min(380px, 68vw); transform: translateX(-50%) scaleY(-.42); transform-origin: center center; opacity: .5; filter: blur(1px) saturate(.6) brightness(.85); mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 72%); mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 72%); pointer-events: none; }
+
+.hero-title { position: relative; z-index: 6; margin-top: 18px; text-align: center; transform-origin: center; transform: translateY(var(--title-y)) scale(var(--title-scale)); opacity: var(--title-opacity); will-change: transform, opacity; }
+.brand-name { display: block; font-family: var(--font-serif); font-size: clamp(56px, 14vw, 120px); font-weight: 800; color: var(--ink); line-height: 0.92; letter-spacing: -0.03em; text-shadow: 0 2px 18px rgba(255,255,255,.85); }
 .product-line { display: block; font-size: clamp(13px, 2.2vw, 17px); text-transform: uppercase; letter-spacing: 0.34em; color: var(--ink-soft); margin-top: 10px; font-weight: 600; }
 .variant { display: block; font-size: clamp(11px, 1.6vw, 14px); text-transform: uppercase; letter-spacing: 0.28em; color: var(--ink-soft); margin-top: 6px; font-weight: 400; opacity: 0.85; }
 
@@ -200,7 +256,7 @@ body.noscroll { overflow: hidden; }
 .shade { position: fixed; inset: 0; z-index: 4; background: linear-gradient(180deg, rgba(var(--ink-rgb, 16, 42, 67), var(--shade-top-alpha)) 0%, rgba(var(--ink-rgb, 16, 42, 67), var(--shade-mid-alpha)) 50%, rgba(var(--ink-rgb, 16, 42, 67), var(--shade-bottom-alpha)) 100%); opacity: var(--shade-opacity); transform: translateZ(var(--shade-z)); pointer-events: none; }
 
 /* ---------- Intro copy ---------- */
-.intro-copy { position: fixed; left: 50%; top: 56vh; z-index: 10; width: min(88vw, 640px); transform: translateX(-50%) translateY(var(--intro-copy-y)); opacity: var(--intro-copy-opacity); will-change: transform, opacity; text-align: center; pointer-events: none; }
+.intro-copy { position: absolute; left: 50%; top: auto; bottom: 2vh; z-index: 10; width: min(88vw, 640px); transform: translateX(-50%) translateY(var(--intro-copy-y)); opacity: var(--intro-copy-opacity); will-change: transform, opacity; text-align: center; pointer-events: none; }
 .intro-copy p { font-size: clamp(16px, 2.6vw, 22px); line-height: 1.55; color: var(--ink-soft); margin-bottom: 8px; }
 .intro-note { font-size: clamp(12px, 1.6vw, 15px); text-transform: uppercase; letter-spacing: 0.26em; opacity: 0.7; }
 
@@ -217,4 +273,24 @@ body.noscroll { overflow: hidden; }
   .partner-prev { left: -44px; }
   .partner-next { right: -44px; }
   .hero-bottle { width: min(340px, 88vw); }
+}
+
+/* ---------- Mobile / low-power performance ---------- */
+@media (max-width: 899px), (pointer: coarse) {
+  .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,.96); }
+  .drawer-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(16,42,67,.55); }
+  .m-far { filter: none; opacity: .08; }
+  .m-near { filter: none; opacity: .1; }
+  .back-img { filter: none !important; mix-blend-mode: normal; }
+  .mist-blob { filter: blur(28px); }
+  .m2 { display: none; }
+  .drop { filter: none; box-shadow: none; }
+  .bottle-reflection { filter: blur(1px) brightness(.85); opacity: .45; }
+  .pool-ripple { border-width: 1px; }
+  .story-panel { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fall-sheet, .fall-streak, .bottle-wrap, .pool-ripple { transform: none; }
+  .bottle-stage { perspective: none; }
 }
