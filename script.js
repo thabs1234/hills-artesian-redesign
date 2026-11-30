@@ -36,6 +36,7 @@
     baseRy: 0, baseRx: 0, targetRy: 0, targetRx: 0, vx: 0, moved: 0
   };
   let spin = 0, spinV = 0, tiltXOffset = 0;
+  let autoSpin = 0, bounce = 0, bounceV = 0;
   const fall = { x: 0, vx: 0 };
   const ripples = [0, 1, 2].map(function (_, i) {
     return { phase: i * 1.05, s: 1, sv: 0, o: .3, ov: 0, z: 0, zv: 0 };
@@ -215,11 +216,13 @@
   function fxTick(now) {
     rafFx = requestAnimationFrame(fxTick);
     if (document.hidden || !heroVisible) return;
-    if (reduceMotion.matches && !drag.active && Math.abs(spinV) < 0.01) return;
+    if (reduceMotion.matches && !drag.active && Math.abs(spinV) < 0.01 && Math.abs(bounce) < 0.1 && Math.abs(bounceV) < 0.01) return;
     if (now - lastFx < FX_INTERVAL) return;
+    const dt = lastFx ? Math.min((now - lastFx) / 1000, 0.05) : 1 / 60;
     lastFx = now;
     const t = now * 0.001;
     const auto = !reduceMotion.matches;
+    if (auto && !drag.active) autoSpin += dt * 16; /* continuous 3D turn, ~22.5s/rev */
 
     /* Mouse-smoothed values for FX */
     mouseX = lerp(mouseX, targetMouseX, auto ? 0.10 : 0);
@@ -255,9 +258,12 @@
       setVar('--mt-near-y', mountainNear.y.toFixed(2) + 'px');
     }
 
-    /* --- Bottle: bob, tilt in 3D, drag inertia, moving specular sheen --- */
-    const bobTarget = auto ? Math.sin(t * 1.3) * 7 : 0;
-    const sb = spring(bottle.y, bobTarget, bottle.vy, 0.07, 0.88);
+    /* --- Bottle: auto 3D spin, bounce, drag inertia, moving specular sheen --- */
+    bounceV += -bounce * 0.12;
+    bounceV *= 0.86;
+    bounce += bounceV;
+    const bobTarget = (auto ? -Math.pow(Math.sin(t * 1.15), 2) * 12 : 0) + bounce;
+    const sb = spring(bottle.y, bobTarget, bottle.vy, 0.09, 0.86);
     bottle.y = sb.val; bottle.vy = sb.vel;
     const sr = spring(bottle.rot, auto ? mouseX * 6 : 0, bottle.vrot, 0.06, 0.86);
     bottle.rot = sr.val; bottle.vrot = sr.vel;
@@ -268,11 +274,11 @@
       rxTarget = drag.targetRx;
       ryStiff = 0.24; ryDamp = 0.72;
     } else {
-      spinV *= 0.94;
+      spinV *= 0.95;
       spin += spinV;
       if (Math.abs(spinV) < 0.01) spinV = 0;
-      ryTarget = (auto ? mouseX * 16 : 0) + spin;
-      rxTarget = (auto ? mouseY * -8 : 0) + tiltXOffset;
+      ryTarget = (auto ? autoSpin + mouseX * 16 : 0) + spin;
+      rxTarget = (auto ? mouseY * -8 + Math.sin(t * 0.8) * 3 : 0) + tiltXOffset;
     }
     const sry = spring(bottle.ry, ryTarget, bottle.vry, ryStiff, ryDamp);
     bottle.ry = sry.val; bottle.vry = sry.vel;
@@ -483,16 +489,18 @@
       drag.vx = e.clientX - drag.lastX;
       drag.lastX = e.clientX;
       drag.lastY = e.clientY;
-      drag.targetRy = Math.max(-90, Math.min(90, drag.baseRy + dx * 0.45));
-      drag.targetRx = Math.max(-24, Math.min(24, drag.baseRx - dy * 0.25));
+      drag.targetRy = drag.baseRy + Math.max(-110, Math.min(110, dx * 0.45));
+      drag.targetRx = drag.baseRx + Math.max(-26, Math.min(26, -dy * 0.25));
       e.preventDefault();
     });
     function endDrag(e) {
       if (!drag.active || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
       drag.active = false;
       if (bottleStage) bottleStage.classList.add('is-touched');
+      spin = bottle.ry - autoSpin; /* hand off from drag to the auto spin without a snap */
       spinV += Math.max(-9, Math.min(9, drag.vx * 0.22));
       if (drag.moved < 6) spinV += 22;
+      bounceV -= drag.moved < 6 ? 3.6 : 2;
       try { bottleWrap.releasePointerCapture(drag.id); } catch (_) {}
       drag.id = null;
     }
@@ -508,6 +516,7 @@
       } else {
         return;
       }
+      bounceV -= (e.key === 'Enter' || e.key === ' ') ? 3 : 1.5;
       if (bottleStage) bottleStage.classList.add('is-touched');
       e.preventDefault();
     });
