@@ -25,6 +25,14 @@
   const mountainFar = { x: 0, y: 0, vx: 0, vy: 0, scale: 1, vscale: 0 };
   const mountainNear = { x: 0, y: 0, vx: 0, vy: 0, scale: 1, vscale: 0 };
   const bottle = { x: 0, y: 0, vy: 0, rot: 0, vrot: 0, ry: 0, vry: 0, rx: 0, vrx: 0 };
+  const bottleWrap = document.querySelector('.bottle-wrap');
+  const bottleStage = document.querySelector('.bottle-stage');
+  const interactionHint = document.querySelector('.interaction-hint');
+  const drag = {
+    active: false, id: null, startX: 0, startY: 0, lastX: 0, lastY: 0,
+    baseRy: 0, baseRx: 0, targetRy: 0, targetRx: 0, vx: 0, moved: 0
+  };
+  let spin = 0, spinV = 0, tiltXOffset = 0;
   const fall = { x: 0, vx: 0 };
   const drops = [];
   const COARSE = matchMedia('(pointer: coarse)').matches;
@@ -193,87 +201,113 @@
   /* ---------- FX loop: gated to visible hero, throttled on touch ---------- */
   function fxTick(now) {
     rafFx = requestAnimationFrame(fxTick);
-    if (reduceMotion.matches || document.hidden || !heroVisible) return;
+    if (document.hidden || !heroVisible) return;
+    if (reduceMotion.matches && !drag.active && Math.abs(spinV) < 0.01) return;
     if (now - lastFx < FX_INTERVAL) return;
     lastFx = now;
     const t = now * 0.001;
+    const auto = !reduceMotion.matches;
 
     /* Mouse-smoothed values for FX */
-    mouseX = lerp(mouseX, targetMouseX, 0.10);
-    mouseY = lerp(mouseY, targetMouseY, 0.10);
+    mouseX = lerp(mouseX, targetMouseX, auto ? 0.10 : 0);
+    mouseY = lerp(mouseY, targetMouseY, auto ? 0.10 : 0);
 
-    /* --- Mist blobs: slow drifting springs toward wandering targets --- */
-    mist.forEach(function (m, i) {
-      const wander = Math.sin(t * (0.7 + i * 0.4) + i) * 40;
-      m.tx = wander;
-      m.ty = Math.cos(t * (0.5 + i * 0.3) + i) * 30;
-      const sx = spring(m.x, m.tx, m.vx, 0.05, 0.90);
-      const sy = spring(m.y, m.ty, m.vy, 0.05, 0.90);
-      m.x = sx.val; m.vx = sx.vel;
-      m.y = sy.val; m.vy = sy.vel;
-      setVar('--m' + (i + 1) + '-x', m.x.toFixed(2) + 'px');
-      setVar('--m' + (i + 1) + '-y', m.y.toFixed(2) + 'px');
-    });
+    if (auto) {
+      /* --- Mist blobs: slow drifting springs toward wandering targets --- */
+      mist.forEach(function (m, i) {
+        const wander = Math.sin(t * (0.7 + i * 0.4) + i) * 40;
+        m.tx = wander;
+        m.ty = Math.cos(t * (0.5 + i * 0.3) + i) * 30;
+        const sx = spring(m.x, m.tx, m.vx, 0.05, 0.90);
+        const sy = spring(m.y, m.ty, m.vy, 0.05, 0.90);
+        m.x = sx.val; m.vx = sx.vel;
+        m.y = sy.val; m.vy = sy.vel;
+        setVar('--m' + (i + 1) + '-x', m.x.toFixed(2) + 'px');
+        setVar('--m' + (i + 1) + '-y', m.y.toFixed(2) + 'px');
+      });
 
-    /* --- Mountain parallax (slow, layered) --- */
-    const sfx = spring(mountainFar.x, mouseX * -20, mountainFar.vx, 0.03, 0.92);
-    const sfy = spring(mountainFar.y, mouseY * -8, mountainFar.vy, 0.03, 0.92);
-    mountainFar.x = sfx.val; mountainFar.vx = sfx.vel;
-    mountainFar.y = sfy.val; mountainFar.vy = sfy.vel;
-    setVar('--mt-far-x', mountainFar.x.toFixed(2) + 'px');
-    setVar('--mt-far-y', mountainFar.y.toFixed(2) + 'px');
+      /* --- Mountain parallax (slow, layered) --- */
+      const sfx = spring(mountainFar.x, mouseX * -20, mountainFar.vx, 0.03, 0.92);
+      const sfy = spring(mountainFar.y, mouseY * -8, mountainFar.vy, 0.03, 0.92);
+      mountainFar.x = sfx.val; mountainFar.vx = sfx.vel;
+      mountainFar.y = sfy.val; mountainFar.vy = sfy.vel;
+      setVar('--mt-far-x', mountainFar.x.toFixed(2) + 'px');
+      setVar('--mt-far-y', mountainFar.y.toFixed(2) + 'px');
 
-    const snx = spring(mountainNear.x, mouseX * -45, mountainNear.vx, 0.04, 0.90);
-    const sny = spring(mountainNear.y, mouseY * -16, mountainNear.vy, 0.04, 0.90);
-    mountainNear.x = snx.val; mountainNear.vx = snx.vel;
-    mountainNear.y = sny.val; mountainNear.vy = sny.vel;
-    setVar('--mt-near-x', mountainNear.x.toFixed(2) + 'px');
-    setVar('--mt-near-y', mountainNear.y.toFixed(2) + 'px');
+      const snx = spring(mountainNear.x, mouseX * -45, mountainNear.vx, 0.04, 0.90);
+      const sny = spring(mountainNear.y, mouseY * -16, mountainNear.vy, 0.04, 0.90);
+      mountainNear.x = snx.val; mountainNear.vx = snx.vel;
+      mountainNear.y = sny.val; mountainNear.vy = sny.vel;
+      setVar('--mt-near-x', mountainNear.x.toFixed(2) + 'px');
+      setVar('--mt-near-y', mountainNear.y.toFixed(2) + 'px');
+    }
 
-    /* --- Bottle: bob, tilt in 3D, moving specular sheen --- */
-    const bobTarget = Math.sin(t * 1.3) * 7;
+    /* --- Bottle: bob, tilt in 3D, drag inertia, moving specular sheen --- */
+    const bobTarget = auto ? Math.sin(t * 1.3) * 7 : 0;
     const sb = spring(bottle.y, bobTarget, bottle.vy, 0.07, 0.88);
     bottle.y = sb.val; bottle.vy = sb.vel;
-    const sr = spring(bottle.rot, mouseX * 6, bottle.vrot, 0.06, 0.86);
+    const sr = spring(bottle.rot, auto ? mouseX * 6 : 0, bottle.vrot, 0.06, 0.86);
     bottle.rot = sr.val; bottle.vrot = sr.vel;
-    const sry = spring(bottle.ry, mouseX * 16, bottle.vry, 0.07, 0.86);
+
+    let ryTarget, rxTarget, ryStiff = 0.07, ryDamp = 0.86;
+    if (drag.active) {
+      ryTarget = drag.targetRy;
+      rxTarget = drag.targetRx;
+      ryStiff = 0.24; ryDamp = 0.72;
+    } else {
+      spinV *= 0.94;
+      spin += spinV;
+      if (Math.abs(spinV) < 0.01) spinV = 0;
+      ryTarget = (auto ? mouseX * 16 : 0) + spin;
+      rxTarget = (auto ? mouseY * -8 : 0) + tiltXOffset;
+    }
+    const sry = spring(bottle.ry, ryTarget, bottle.vry, ryStiff, ryDamp);
     bottle.ry = sry.val; bottle.vry = sry.vel;
-    const srx = spring(bottle.rx, mouseY * -8, bottle.vrx, 0.07, 0.86);
+    const srx = spring(bottle.rx, rxTarget, bottle.vrx, ryStiff, ryDamp);
     bottle.rx = srx.val; bottle.vrx = srx.vel;
+
     setVar('--bottle-y', bottle.y.toFixed(2) + 'px');
     setVar('--bottle-rot', bottle.rot.toFixed(2) + 'deg');
     setVar('--bottle-ry', bottle.ry.toFixed(2) + 'deg');
     setVar('--bottle-rx', bottle.rx.toFixed(2) + 'deg');
-    setVar('--sheen-x', (28 + mouseX * 24).toFixed(1) + '%');
+    setVar('--sheen-x', (28 + (auto ? mouseX : 0) * 24).toFixed(1) + '%');
+    setVar('--cond-x', (auto ? Math.sin(t * 0.7) * 2 : 0).toFixed(2) + 'px');
+    setVar('--cond-y', (auto ? Math.cos(t * 0.5) * 2 : 0).toFixed(2) + 'px');
+    setVar('--side-l-x', (auto ? Math.sin(t * 0.6) * 6 + mouseX * -8 : 0).toFixed(2) + 'px');
+    setVar('--side-l-y', (auto ? Math.cos(t * 0.5) * 5 : 0).toFixed(2) + 'px');
+    setVar('--side-r-x', (auto ? Math.cos(t * 0.65) * 6 + mouseX * 8 : 0).toFixed(2) + 'px');
+    setVar('--side-r-y', (auto ? Math.sin(t * 0.55) * 5 : 0).toFixed(2) + 'px');
 
-    /* --- Waterfall sway + pool ripples (smooth sine, spring-filtered) --- */
-    const sf = spring(fall.x, Math.sin(t * 0.9) * 3 + mouseX * 4, fall.vx, 0.035, 0.93);
-    fall.x = sf.val; fall.vx = sf.vel;
-    setVar('--wf-sway', fall.x.toFixed(2) + 'px');
-    setVar('--foam-opacity', (0.66 + Math.sin(t * 1.7) * 0.08).toFixed(3));
-    const rp = (Math.sin(t * 1.05) + 1) / 2;
-    setVar('--ripple-scale', (0.9 + rp * 0.3).toFixed(3));
-    setVar('--ripple-opacity', (0.3 + (1 - rp) * 0.35).toFixed(3));
+    if (auto) {
+      /* --- Waterfall sway + pool ripples (smooth sine, spring-filtered) --- */
+      const sf = spring(fall.x, Math.sin(t * 0.9) * 3 + mouseX * 4, fall.vx, 0.035, 0.93);
+      fall.x = sf.val; fall.vx = sf.vel;
+      setVar('--wf-sway', fall.x.toFixed(2) + 'px');
+      setVar('--foam-opacity', (0.66 + Math.sin(t * 1.7) * 0.08).toFixed(3));
+      const rp = (Math.sin(t * 1.05) + 1) / 2;
+      setVar('--ripple-scale', (0.9 + rp * 0.3).toFixed(3));
+      setVar('--ripple-opacity', (0.3 + (1 - rp) * 0.35).toFixed(3));
 
-    /* --- Water droplets: drip down, fade, respawn --- */
-    drops.forEach(function (d) {
-      d.life += d.lifeSpeed;
-      if (d.life > 1) {
-        d.life = 0;
-        d.active = Math.random() > 0.5;
-        d.x = d.spawnX;
-        d.y = -18 - Math.random() * 12;
-        d.vy = 0;
-      }
-      if (d.active) {
-        d.vy += 0.22;
-        d.y += d.vy;
-        d.el.style.opacity = 0.35 + 0.55 * (1 - d.life);
-        d.el.style.transform = 'translate(' + d.x + '%, ' + d.y.toFixed(1) + 'px)';
-      } else {
-        d.el.style.opacity = 0;
-      }
-    });
+      /* --- Water droplets: drip down, fade, respawn --- */
+      drops.forEach(function (d) {
+        d.life += d.lifeSpeed;
+        if (d.life > 1) {
+          d.life = 0;
+          d.active = Math.random() > 0.5;
+          d.x = d.spawnX;
+          d.y = -18 - Math.random() * 12;
+          d.vy = 0;
+        }
+        if (d.active) {
+          d.vy += 0.22;
+          d.y += d.vy;
+          d.el.style.opacity = 0.35 + 0.55 * (1 - d.life);
+          d.el.style.transform = 'translate(' + d.x + '%, ' + d.y.toFixed(1) + 'px)';
+        } else {
+          d.el.style.opacity = 0;
+        }
+      });
+    }
   }
 
   function requestTick() {
@@ -390,6 +424,63 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
   });
+
+  /* ---------- Interactive 3D bottle: drag to tilt, tap/key to spin ---------- */
+  if (bottleWrap) {
+    bottleWrap.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag.active = true;
+      drag.id = e.pointerId;
+      drag.startX = drag.lastX = e.clientX;
+      drag.startY = drag.lastY = e.clientY;
+      drag.baseRy = bottle.ry;
+      drag.baseRx = bottle.rx;
+      drag.targetRy = bottle.ry;
+      drag.targetRx = bottle.rx;
+      drag.vx = 0;
+      drag.moved = 0;
+      spinV = 0;
+      try { bottleWrap.setPointerCapture(e.pointerId); } catch (_) {}
+      try { bottleWrap.focus({ preventScroll: true }); } catch (_) {}
+      e.preventDefault();
+    });
+    bottleWrap.addEventListener('pointermove', function (e) {
+      if (!drag.active || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+      drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
+      drag.vx = e.clientX - drag.lastX;
+      drag.lastX = e.clientX;
+      drag.lastY = e.clientY;
+      drag.targetRy = Math.max(-90, Math.min(90, drag.baseRy + dx * 0.45));
+      drag.targetRx = Math.max(-24, Math.min(24, drag.baseRx - dy * 0.25));
+      e.preventDefault();
+    });
+    function endDrag(e) {
+      if (!drag.active || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag.active = false;
+      if (bottleStage) bottleStage.classList.add('is-touched');
+      spinV += Math.max(-9, Math.min(9, drag.vx * 0.22));
+      if (drag.moved < 6) spinV += 22;
+      try { bottleWrap.releasePointerCapture(drag.id); } catch (_) {}
+      drag.id = null;
+    }
+    bottleWrap.addEventListener('pointerup', endDrag);
+    bottleWrap.addEventListener('pointercancel', endDrag);
+    bottleWrap.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        spinV += e.key === 'ArrowRight' ? 4 : -4;
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        tiltXOffset = Math.max(-20, Math.min(20, tiltXOffset + (e.key === 'ArrowUp' ? -5 : 5)));
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        spinV += 22;
+      } else {
+        return;
+      }
+      if (bottleStage) bottleStage.classList.add('is-touched');
+      e.preventDefault();
+    });
+  }
 
   /* ---------- Wire up ---------- */
   window.addEventListener('scroll', function () { requestTick(); }, { passive: true });
