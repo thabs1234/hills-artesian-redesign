@@ -83,9 +83,11 @@
         </div>
       </div>
 
-      <div class="bottle-stage" aria-hidden="true">
-        <div class="bottle-wrap">
-          <img class="scene-img hero-bottle" src="assets/products/hero.jpeg" alt="Hills Artesian Still bottle" />
+      <div class="bottle-stage" role="group" aria-label="Interactive ice-cold Hills bottle. Drag to tilt, tap to spin, or use arrow keys.">
+        <div class="bottle-wrap" tabindex="0" role="img" aria-label="Ice-cold Hills Artesian Still bottle">
+          <img class="scene-img hero-bottle" src="assets/products/hero.jpeg" alt="" />
+          <div class="ice-frost"></div>
+          <div class="condensation"></div>
           <div class="glass-sheen"></div>
           <div class="cap-glow"></div>
           <div class="mist-layer">
@@ -95,7 +97,10 @@
           </div>
           <div class="droplets"></div>
         </div>
+        <div class="side-bottle side-left" style="--bg-img: url('assets/products/left.jpeg')" aria-hidden="true"></div>
+        <div class="side-bottle side-right" style="--bg-img: url('assets/products/back-a.jpeg')" aria-hidden="true"></div>
         <img class="bottle-reflection" src="assets/products/hero.jpeg" alt="" />
+        <span class="interaction-hint" aria-hidden="true">Drag to tilt · Tap to spin</span>
       </div>
 
       <div class="hero-title">
