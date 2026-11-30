@@ -1,197 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hills Artesian Spring Water — Pure Origin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hills Artesian — Still Spring Water</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div id="ripple-canvas"></div>
-    <div style="display:none;" aria-hidden="true" data-hallmark="skye-webdesign-oklch-2026-3d"></div>
 
-    <header class="site-header">
-        <a href="#" class="brand">Hills Artesian</a>
-        <button class="burger-btn" aria-label="Open Navigation Menu">
-            <span></span>
-            <span></span>
-        </button>
-    </header>
+<header class="site-header">
+  <a href="#" class="site-logo">
+    <span class="logo-word">HILLS</span>
+    <span class="logo-line">ARTESIAN SPRING WATER</span>
+  </a>
+  <nav class="site-nav">
+    <a href="#home">Home</a>
+    <a href="#source">Source</a>
+    <a href="#craft">Craft</a>
+    <a href="#still">Still</a>
+  </nav>
+  <button class="language-switcher" aria-label="Language">EN</button>
+  <button class="burger" aria-label="Menu" aria-expanded="false">
+    <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+  </button>
+</header>
 
-    <div class="nav-overlay">
-        <button class="close-btn" aria-label="Close Navigation Menu">&times;</button>
-        <nav class="overlay-nav">
-            <a href="#about">About us</a>
-            <a href="#water">Our water</a>
-            <a href="#why">Why Hills</a>
-            <a href="#trade">Trade enquiries</a>
-        </nav>
+<nav class="nav-drawer" aria-hidden="true">
+  <div class="drawer-backdrop"></div>
+  <div class="drawer-panel">
+    <button class="drawer-close" aria-label="Close menu">&times;</button>
+    <ul class="drawer-menu">
+      <li><a href="#home" class="drawer-item">Home</a></li>
+      <li><a href="#source" class="drawer-item drawer-item--expandable" aria-expanded="false" data-panel="source">Source <span aria-hidden="true">▸</span></a></li>
+      <div id="source-sub" class="drawer-sub">
+        <h3>Source</h3>
+        <p class="drawer-lead">Drakensberg springs</p>
+        <p>Filtered through ancient rock, drawn at the source.</p>
+        <p class="drawer-tagline">Still. Untouched.</p>
+        <a href="#source">Read more</a>
+      </div>
+      <li><a href="#craft" class="drawer-item drawer-item--expandable" aria-expanded="false" data-panel="craft">Craft <span aria-hidden="true">▸</span></a></li>
+      <div id="craft-sub" class="drawer-sub">
+        <h3>Craft</h3>
+        <p class="drawer-lead">Small batch</p>
+        <p>Bottled at the spring, sealed at the source.</p>
+        <p class="drawer-tagline">No additives. Nothing taken.</p>
+        <a href="#craft">Read more</a>
+      </div>
+      <li><a href="#still" class="drawer-item">Still</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="cinema-scroll">
+
+  <section class="stage world" id="home">
+    <div class="sky-img"></div>
+
+    <div class="mountain-scene" aria-hidden="true">
+      <div class="mountain m-far" style="--bg-img: url('assets/products/back-a.jpeg')"></div>
+      <div class="mountain m-near" style="--bg-img: url('assets/products/back-b.jpeg')"></div>
     </div>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <span class="eyebrow">Pristine Nature</span>
-                <h1>Pure Artesian Spring Water, bottled at the source.</h1>
-                <p>Sourced from pristine natural underground aquifers, flowing with mineral balance and crisp purity.</p>
-                <a href="#water" class="btn">Explore Our Water</a>
-            </div>
-        </section>
+    <div class="hero-stage">
+      <div class="back-stack">
+        <div class="back-img back-four" style="--bg-img: url('assets/products/back-a.jpeg')"></div>
+        <div class="back-img back-bazaar" style="--bg-img: url('assets/products/back-b.jpeg')"></div>
+      </div>
 
-        <section id="about" class="about">
-            <span class="eyebrow">Our Heritage</span>
-            <h2>Flowing from untouched depths</h2>
-            <p>Hills Artesian Spring Water originates deep within protected, mineral-rich aquifers. Filtered naturally through ancient rock strata, it emerges pristine, balanced, and refreshingly pure.</p>
-        </section>
+      <div class="bottle-wrap" aria-hidden="true">
+        <img class="scene-img hero-bottle" src="assets/products/hero.jpeg" alt="Hills Artesian Still bottle" />
+        <div class="mist-layer">
+          <div class="mist-blob m1"></div>
+          <div class="mist-blob m2"></div>
+          <div class="mist-blob m3"></div>
+        </div>
+        <div class="droplets"></div>
+      </div>
 
-        <section id="water" class="products">
-            <span class="eyebrow">Our Water</span>
-            <h2>Pure, mineral-balanced hydration</h2>
-            <div class="product-grid">
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80" alt="Still 500ml Bottle">
-                    <h3>Still 500ml</h3>
-                    <p class="price">R230 / case of 24</p>
-                </div>
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80" alt="Still 1L Bottle">
-                    <h3>Still 1L</h3>
-                    <p class="price">R146 / case of 12</p>
-                </div>
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=600&q=80" alt="Sparkling 500ml Bottle">
-                    <h3>Sparkling 500ml</h3>
-                    <p class="price">R242 / case of 24</p>
-                </div>
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=600&q=80" alt="Sparkling 1L Bottle">
-                    <h3>Sparkling 1L</h3>
-                    <p class="price">R156 / case of 12</p>
-                </div>
-            </div>
-        </section>
+      <div class="hero-title">
+        <span class="brand-name">HILLS</span>
+        <span class="product-line">ARTESIAN SPRING WATER</span>
+        <span class="variant">STILL</span>
+      </div>
 
-        <section id="why" class="why">
-            <span class="eyebrow">Why Hills</span>
-            <h2>The Art of Pure Hydration</h2>
-            <div class="features-grid">
-                <div class="feature">
-                    <h3>Natural Minerals</h3>
-                    <p>Naturally enriched with essential minerals for optimal taste and vitality.</p>
-                </div>
-                <div class="feature">
-                    <h3>Sustainable Source</h3>
-                    <p>Ethically managed spring source preserving the local ecosystem.</p>
-                </div>
-                <div class="feature">
-                    <h3>Pristine Taste</h3>
-                    <p>Crisp, smooth, and refreshing straight from the underground source.</p>
-                </div>
-            </div>
-        </section>
+      <div class="intro-copy">
+        <p>Drawn from the Drakensberg. Filtered through ancient rock. Still, untouched, alive.</p>
+        <p class="intro-note">Navy ink · light blue-cyan tint · bright blue cap</p>
+      </div>
+    </div>
+  </section>
 
-        <section id="trade" class="trade">
-            <span class="eyebrow">Partnerships</span>
-            <h2>Trade Enquiries</h2>
-            <p>Elevate your offering with Hills Artesian Spring Water. Contact our distribution team for wholesale and partnership opportunities.</p>
-            <div class="contact-links">
-                <a href="mailto:Dedee@ddkmerchandising.co.za" class="btn">Email Trade Team</a>
-                <a href="https://www.instagram.com/hillsartesianspringwater" target="_blank" rel="noopener" class="btn secondary">Instagram</a>
-            </div>
-        </section>
-    </main>
+  <section class="stage story-panel" id="source">
+    <h2>Source</h2>
+    <p>Every bottle begins in the Drakensberg escarpment, where rain falls on ancient basalt and trickles down through layers of stone for decades before it reaches the spring.</p>
+    <span class="panel-fact">Drakensberg spring</span>
+  </section>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 Hills Artesian Spring Water. All rights reserved.</p>
-    </footer>
+  <section class="stage story-panel story-panel-bazaar" id="craft">
+    <h2>Craft</h2>
+    <p>Bottled at the source in glass that keeps the water cool and clear. No pumping, no treatment, nothing added. Just still artesian spring water, exactly as the mountain made it.</p>
+    <span class="panel-fact">Small batch · Still</span>
+  </section>
 
-    <script>
-        // Three.js Interactive 3D Water Ripple Background
-        const container = document.getElementById('ripple-canvas');
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.z = 5;
+  <section class="stage" id="still" style="padding: 14vh 24px; text-align: center; background: var(--tint);">
+    <div style="max-width: 620px; margin: 0 auto;">
+      <h2 style="font-family: var(--font-serif); font-size: clamp(34px, 7vw, 56px); color: var(--ink); margin-bottom: 14px;">Still.</h2>
+      <p style="font-size: clamp(15px, 2vw, 19px); line-height: 1.7; color: var(--ink-soft);">No sparkle. No noise. Just quiet, mountain-filtrated water in a bottle.</p>
+    </div>
+  </section>
 
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        container.appendChild(renderer.domElement);
+</main>
 
-        // Create a plane geometry with high vertex density for smooth ripple waves
-        const geometry = new THREE.PlaneGeometry(12, 12, 48, 48);
-        const material = new THREE.MeshBasicMaterial({
-            color: 0x3b82f6,
-            wireframe: true,
-            transparent: true,
-            opacity: 0.12
-        });
-
-        const plane = new THREE.Mesh(geometry, material);
-        scene.add(plane);
-
-        const pos = geometry.attributes.position;
-        const initialZ = [];
-        for (let i = 0; i < pos.count; i++) {
-            initialZ.push(pos.getZ(i));
-        }
-
-        let mouse = { x: -999, y: -999, targetX: -999, targetY: -999 };
-        window.addEventListener('mousemove', (e) => {
-            mouse.targetX = (e.clientX / window.innerWidth) * 2 - 1;
-            mouse.targetY = -(e.clientY / window.innerHeight) * 2 + 1;
-        });
-
-        let clock = new THREE.Clock();
-
-        function animate() {
-            requestAnimationFrame(animate);
-            let time = clock.getElapsedTime();
-
-            // Smooth mouse interpolation
-            mouse.x += (mouse.targetX - mouse.x) * 0.05;
-            mouse.y += (mouse.targetY - mouse.y) * 0.05;
-
-            for (let i = 0; i < pos.count; i++) {
-                let vx = pos.getX(i);
-                let vy = pos.getY(i);
-
-                // Calculate distance from mouse for ripple effect
-                let dx = vx - mouse.x * 5;
-                let dy = vy - mouse.y * 5;
-                let dist = Math.sqrt(dx * dx + dy * dy);
-
-                let wave = Math.sin(dist * 2.5 - time * 4) * Math.exp(-dist * 0.4);
-                let ambient = Math.sin(vx + time * 1.5) * Math.cos(vy + time * 1.5) * 0.1;
-
-                pos.setZ(i, initialZ[i] + wave * 0.4 + ambient);
-            }
-            pos.needsUpdate = true;
-
-            plane.rotation.z = time * 0.03;
-            renderer.render(scene, camera);
-        }
-
-        animate();
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        // Burger Menu Script
-        const burgerBtn = document.querySelector('.burger-btn');
-        const closeBtn = document.querySelector('.close-btn');
-        const navOverlay = document.querySelector('.nav-overlay');
-        const navLinks = document.querySelectorAll('.overlay-nav a');
-
-        burgerBtn.addEventListener('click', () => navOverlay.classList.add('active'));
-        closeBtn.addEventListener('click', () => navOverlay.classList.remove('active'));
-        navLinks.forEach(link => link.addEventListener('click', () => navOverlay.classList.remove('active')));
-    </script>
+<script src="script.js"></script>
 </body>
 </html>
