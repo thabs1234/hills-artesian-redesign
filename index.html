@@ -3,51 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hills Artesian — Still Spring Water</title>
+<title>Hills Artesian Spring Water</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="site-header">
-  <a href="#" class="site-logo">
+  <a href="#home" class="site-logo">
     <span class="logo-word">HILLS</span>
     <span class="logo-line">ARTESIAN SPRING WATER</span>
   </a>
-  <nav class="site-nav">
-    <a href="#home">Home</a>
-    <a href="#source">Source</a>
-    <a href="#craft">Craft</a>
-    <a href="#still">Still</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#about">About us</a>
+    <a href="#water">Our water</a>
+    <a href="#why">Why Hills</a>
+    <a href="#trade">Trade Enquiries</a>
   </nav>
   <button class="language-switcher" aria-label="Language">EN</button>
-  <button class="burger" aria-label="Menu" aria-expanded="false">
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer">
     <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
   </button>
 </header>
 
-<nav class="nav-drawer" aria-hidden="true">
+<nav class="nav-drawer" id="nav-drawer" aria-hidden="true">
   <div class="drawer-backdrop"></div>
   <div class="drawer-panel">
     <button class="drawer-close" aria-label="Close menu">&times;</button>
+    <p class="drawer-kicker">Explore Hills</p>
     <ul class="drawer-menu">
-      <li><a href="#home" class="drawer-item">Home</a></li>
-      <li><a href="#source" class="drawer-item drawer-item--expandable" aria-expanded="false" data-panel="source">Source <span aria-hidden="true">▸</span></a></li>
-      <div id="source-sub" class="drawer-sub">
-        <h3>Source</h3>
-        <p class="drawer-lead">Drakensberg springs</p>
-        <p>Filtered through ancient rock, drawn at the source.</p>
-        <p class="drawer-tagline">Still. Untouched.</p>
-        <a href="#source">Read more</a>
-      </div>
-      <li><a href="#craft" class="drawer-item drawer-item--expandable" aria-expanded="false" data-panel="craft">Craft <span aria-hidden="true">▸</span></a></li>
-      <div id="craft-sub" class="drawer-sub">
-        <h3>Craft</h3>
-        <p class="drawer-lead">Small batch</p>
-        <p>Bottled at the spring, sealed at the source.</p>
-        <p class="drawer-tagline">No additives. Nothing taken.</p>
-        <a href="#craft">Read more</a>
-      </div>
-      <li><a href="#still" class="drawer-item">Still</a></li>
+      <li>
+        <a href="#about" class="drawer-item drawer-item--expandable" aria-expanded="false" data-panel="about">About us <span aria-hidden="true">▸</span></a>
+        <div id="about-sub" class="drawer-sub">
+          <h3>About Us</h3>
+          <p class="drawer-lead">The Story of HILLS Artesian Spring Water</p>
+          <p>Born from nature and sourced from a natural aquifer beneath the volcanic rocks of Malelani, Mpumalanga.</p>
+          <p class="drawer-tagline">Naturally Pure. Simply Refreshing.</p>
+          <a href="#about">Read more</a>
+        </div>
+      </li>
+      <li>
+        <a href="#water" class="drawer-item drawer-item--expandable" aria-expanded="false" data-panel="water">Our Water <span aria-hidden="true">▸</span></a>
+        <div id="water-sub" class="drawer-sub">
+          <h3>Our water</h3>
+          <p class="drawer-lead">Still &amp; Sparkling</p>
+          <p>Product and pricing in one place. 500ml and 1L, drawn at the spring.</p>
+          <p class="drawer-tagline">No additives. Nothing taken.</p>
+          <a href="#water">View the range</a>
+        </div>
+      </li>
+      <li>
+        <a href="#why" class="drawer-item drawer-item--expandable" aria-expanded="false" data-panel="why">Why Hills (Our difference) <span aria-hidden="true">▸</span></a>
+        <div id="why-sub" class="drawer-sub">
+          <h3>Why Hills</h3>
+          <p class="drawer-lead">Our difference</p>
+          <p>Naturally filtered through volcanic rock, bottled at the source, and never treated.</p>
+          <p class="drawer-tagline">Pure in origin. Refreshing by nature.</p>
+          <a href="#why">See the difference</a>
+        </div>
+      </li>
+      <li>
+        <a href="#trade" class="drawer-item drawer-item--expandable" aria-expanded="false" data-panel="trade">Trade Enquiries <span aria-hidden="true">▸</span></a>
+        <div id="trade-sub" class="drawer-sub">
+          <h3>Trade Enquiries</h3>
+          <p class="drawer-lead">Partner with Hills</p>
+          <p>Please direct all trade-related enquiries to Dedee@ddkmerchandising.co.za.</p>
+          <p class="drawer-tagline">Instagram: Hills Artesian Spring Water</p>
+          <a href="#trade">Contact us</a>
+        </div>
+      </li>
     </ul>
   </div>
 </nav>
@@ -57,16 +80,8 @@
   <section class="stage world" id="home">
     <div class="sky-img"></div>
 
-    <div class="mountain-scene" aria-hidden="true">
-      <div class="mountain m-far" style="--bg-img: url('assets/products/back-a.jpeg')"></div>
-      <div class="mountain m-near" style="--bg-img: url('assets/products/back-b.jpeg')"></div>
-    </div>
 
     <div class="hero-stage">
-      <div class="back-stack">
-        <div class="back-img back-four" style="--bg-img: url('assets/products/back-a.jpeg')"></div>
-        <div class="back-img back-bazaar" style="--bg-img: url('assets/products/back-b.jpeg')"></div>
-      </div>
 
       <div class="nature-scene" aria-hidden="true">
         <div class="waterfall">
@@ -98,8 +113,6 @@
           </div>
           <div class="droplets"></div>
         </div>
-        <div class="side-bottle side-left" style="--bg-img: url('assets/products/left.jpeg')" aria-hidden="true"></div>
-        <div class="side-bottle side-right" style="--bg-img: url('assets/products/back-a.jpeg')" aria-hidden="true"></div>
         <img class="bottle-reflection" src="assets/products/hero.jpeg" alt="" />
         <span class="interaction-hint" aria-hidden="true">Drag to tilt · Tap to spin</span>
       </div>
@@ -110,32 +123,93 @@
         <span class="variant">STILL</span>
       </div>
 
-      <div class="intro-copy">
-        <p>Drawn from the Drakensberg. Filtered through ancient rock. Still, untouched, alive.</p>
+    </div>
+  </section>
+
+  <section class="info-section about-section" id="about">
+    <div class="info-inner">
+      <p class="section-kicker">About Us</p>
+      <h1>The Story of HILLS Artesian Spring Water</h1>
+      <p>Born from nature and sourced from a natural aquifer beneath the volcanic rocks of Malelani, Mpumalanga, HILLS Artesian Spring Water brings you closer to the purity of nature.</p>
+      <p>Naturally filtered through layers of volcanic rock, our water reflects the beauty and richness of its natural origins. Every drop is a celebration of nature's simplicity, offering a refreshing experience with every sip.</p>
+      <p>At HILLS, we believe that true refreshment begins with nature. Pure in origin, refreshing by nature, and crafted for life's everyday moments.</p>
+      <p class="section-tagline">HILLS Artesian Spring Water – Naturally Pure. Simply Refreshing.</p>
+    </div>
+  </section>
+
+  <section class="info-section water-section" id="water">
+    <div class="info-inner">
+      <p class="section-kicker">Product &amp; Pricing</p>
+      <h2>Our water</h2>
+      <figure class="range-figure">
+        <img src="assets/products/range.jpeg" alt="Hills Artesian Spring Water bottle range" loading="lazy" />
+        <figcaption>Still &amp; Sparkling — drawn at the source in Malelani.</figcaption>
+      </figure>
+
+      <div class="water-grid">
+        <article class="water-card">
+          <h3>Still 500ml</h3>
+          <p>pH 7.0 · Balanced mineral profile</p>
+        </article>
+        <article class="water-card">
+          <h3>Still 1L</h3>
+          <p>pH 7.0 · Clean and refreshing</p>
+        </article>
+        <article class="water-card">
+          <h3>Sparkling 500ml</h3>
+          <p>pH 4.9 · Crisp and refreshing</p>
+        </article>
+        <article class="water-card">
+          <h3>Sparkling 1L</h3>
+          <p>pH 4.9 · Premium sparkling water</p>
+        </article>
+      </div>
+
+      <div class="pricing-wrap">
+        <h3>Case pricing</h3>
+        <table class="pricing-table">
+          <thead>
+            <tr><th scope="col">Size</th><th scope="col">Still (R per case)</th><th scope="col">Sparkling (R per case)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>500ml</td><td>R230</td><td>R242</td></tr>
+            <tr><td>1L</td><td>R146</td><td>R156</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="stage story-panel" id="source">
-    <h2>Source</h2>
-    <p>Every bottle begins in the Drakensberg escarpment, where rain falls on ancient basalt and trickles down through layers of stone for decades before it reaches the spring.</p>
-    <span class="panel-fact">Drakensberg spring</span>
+  <section class="info-section why-section" id="why">
+    <div class="info-inner">
+      <p class="section-kicker">Why Hills</p>
+      <h2>Our difference</h2>
+      <p>Our water begins in a natural aquifer beneath the volcanic rocks of Malelani. Layer by layer, the rock filters it before it ever reaches the bottle.</p>
+      <p>We bottle at the source and add nothing. What you taste is the mountain: clean, balanced, and quietly refreshing.</p>
+      <p class="section-tagline">Pure in origin. Refreshing by nature. Crafted for life's everyday moments.</p>
+    </div>
   </section>
 
-  <section class="stage story-panel story-panel-bazaar" id="craft">
-    <h2>Craft</h2>
-    <p>Bottled at the source in glass that keeps the water cool and clear. No pumping, no treatment, nothing added. Just still artesian spring water, exactly as the mountain made it.</p>
-    <span class="panel-fact">Small batch · Still</span>
-  </section>
-
-  <section class="stage" id="still" style="padding: 14vh 24px; text-align: center; background: var(--tint);">
-    <div style="max-width: 620px; margin: 0 auto;">
-      <h2 style="font-family: var(--font-serif); font-size: clamp(34px, 7vw, 56px); color: var(--ink); margin-bottom: 14px;">Still.</h2>
-      <p style="font-size: clamp(15px, 2vw, 19px); line-height: 1.7; color: var(--ink-soft);">No sparkle. No noise. Just quiet, mountain-filtrated water in a bottle.</p>
+  <section class="info-section trade-section" id="trade">
+    <div class="info-inner">
+      <p class="section-kicker">Trade Enquiries</p>
+      <h2>Trade Enquiries</h2>
+      <p>Please direct all trade-related enquiries to <a href="mailto:Dedee@ddkmerchandising.co.za">Dedee@ddkmerchandising.co.za</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Hills Artesian Spring Water</a></p>
     </div>
   </section>
 
 </main>
+
+<footer class="site-footer">
+  <span>&copy; 2026 Hills Artesian Spring Water</span>
+  <nav aria-label="Footer">
+    <a href="#about">About us</a>
+    <a href="#water">Our water</a>
+    <a href="#why">Why Hills</a>
+    <a href="#trade">Trade Enquiries</a>
+  </nav>
+</footer>
 
 <script src="script.js"></script>
 </body>

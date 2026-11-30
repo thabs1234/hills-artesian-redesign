@@ -8,6 +8,7 @@
 (function () {
   /* ---------- DOM refs ---------- */
   const section = document.querySelector('.cinema-scroll');
+  const sourceScene = document.querySelector('.source-scene');
   const root = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const track = document.querySelector('.partners-track');
@@ -25,6 +26,8 @@
   const mountainFar = { x: 0, y: 0, vx: 0, vy: 0, scale: 1, vscale: 0 };
   const mountainNear = { x: 0, y: 0, vx: 0, vy: 0, scale: 1, vscale: 0 };
   const bottle = { x: 0, y: 0, vy: 0, rot: 0, vrot: 0, ry: 0, vry: 0, rx: 0, vrx: 0 };
+  let sceneY = 0;
+  let sceneTargetY = 0;
   const bottleWrap = document.querySelector('.bottle-wrap');
   const bottleStage = document.querySelector('.bottle-stage');
   const interactionHint = document.querySelector('.interaction-hint');
@@ -179,6 +182,13 @@
 
     setVar('--intro-copy-y', introExit * 90 + 'px');
     setVar('--intro-copy-opacity', 1 - introExit);
+    if (sourceScene) {
+      const r = sourceScene.getBoundingClientRect();
+      const p = clamp((window.innerHeight - r.top) / (window.innerHeight + r.height));
+      sceneTargetY = (p - 0.5) * -36;
+      sceneY = reduceMotion.matches ? sceneTargetY : lerp(sceneY, sceneTargetY, 0.08);
+      setVar('--scene-y', sceneY.toFixed(2) + 'px');
+    }
     setVar('--panel2-opacity', panel2Opacity);
     setVar('--panel2-y', 'calc(-50% + ' + (-frame2.exit * 86 + (1 - frame2.enter) * 58) + 'px)');
     setVar('--panel3-opacity', panel3Opacity);
@@ -438,6 +448,9 @@
       e.stopPropagation();
       toggleSub(el);
     });
+  });
+  document.querySelectorAll('.drawer-menu a:not(.drawer-item--expandable)').forEach(function (link) {
+    link.addEventListener('click', closeDrawer);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
