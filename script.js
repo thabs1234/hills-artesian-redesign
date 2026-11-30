@@ -34,6 +34,9 @@
   };
   let spin = 0, spinV = 0, tiltXOffset = 0;
   const fall = { x: 0, vx: 0 };
+  const ripples = [0, 1, 2].map(function (_, i) {
+    return { phase: i * 1.05, s: 1, sv: 0, o: .3, ov: 0, z: 0, zv: 0 };
+  });
   const drops = [];
   const COARSE = matchMedia('(pointer: coarse)').matches;
   const DROP_COUNT = COARSE ? 6 : 14;
@@ -287,6 +290,21 @@
       const rp = (Math.sin(t * 1.05) + 1) / 2;
       setVar('--ripple-scale', (0.9 + rp * 0.3).toFixed(3));
       setVar('--ripple-opacity', (0.3 + (1 - rp) * 0.35).toFixed(3));
+      const energy = Math.min(1, Math.abs(spinV) * 0.09 + (drag.active ? 0.35 : 0));
+      ripples.forEach(function (r, i) {
+        const w = (Math.sin(t * 1.05 - r.phase) + 1) / 2;
+        const ss = spring(r.s, 0.82 + w * 0.46 + i * 0.12 + energy * 0.18, r.sv, 0.07, 0.88);
+        r.s = ss.val; r.sv = ss.vel;
+        const so = spring(r.o, 0.18 + (1 - w) * 0.34 + energy * 0.16, r.ov, 0.06, 0.9);
+        r.o = so.val; r.ov = so.vel;
+        const sz = spring(r.z, Math.sin(t * 1.05 - r.phase + 0.9) * (12 + energy * 14), r.zv, 0.05, 0.9);
+        r.z = sz.val; r.zv = sz.vel;
+        const n = i + 1;
+        setVar('--ripple' + n + '-scale', r.s.toFixed(3));
+        setVar('--ripple' + n + '-opacity', r.o.toFixed(3));
+        setVar('--ripple' + n + '-z', r.z.toFixed(2) + 'px');
+      });
+      setVar('--ripple-tilt', (62 + Math.sin(t * 0.6) * 5).toFixed(2) + 'deg');
 
       /* --- Water droplets: drip down, fade, respawn --- */
       drops.forEach(function (d) {
