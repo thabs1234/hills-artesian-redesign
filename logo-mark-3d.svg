@@ -1,18 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="HILLS Artesian Spring Water mark">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="HILLS Artesian Spring Water gem mark">
   <defs>
-    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#E3C878"/>
-      <stop offset="0.55" stop-color="#C9A84C"/>
-      <stop offset="1" stop-color="#9C7C2E"/>
+    <linearGradient id="mTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E6DB4"/>
+      <stop offset="0.45" stop-color="#14508F"/>
+      <stop offset="1" stop-color="#0A3466"/>
     </linearGradient>
-    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#E8E8E8"/>
+    <linearGradient id="mSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14508F"/>
+      <stop offset="1" stop-color="#04121F"/>
+    </linearGradient>
+    <linearGradient id="mFacet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8FBFE6" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#2E6DB4" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#0A3466" stop-opacity="0.1"/>
     </linearGradient>
   </defs>
-  <g transform="rotate(-6 32 34)">
-    <path d="M32 5 C32 5 14 27 14 35 a18 18 0 0 0 36 0 C50 27 32 5 32 5 Z" fill="url(#g1)"/>
-    <path d="M23 38 L29 25 L33 33 L38 24 L43 38 Z" fill="url(#g2)"/>
-    <path d="M32 5 C32 5 14 27 14 35 a18 18 0 0 0 36 0 C50 27 32 5 32 5 Z" fill="none" stroke="#7E6323" stroke-width="1.2" opacity="0.55"/>
-  </g>
+  <!-- 3D extrusion (back faces) -->
+  <path d="M60 10 L112 38 L60 114 L8 38 Z" fill="url(#mSide)" transform="translate(0,8)"/>
+  <!-- crown -->
+  <path d="M60 10 L112 38 L60 66 L8 38 Z" fill="url(#mTop)"/>
+  <!-- left pavilion -->
+  <path d="M8 38 L60 66 L60 114 L8 38 Z" fill="#071C33" opacity="0.92"/>
+  <!-- right pavilion -->
+  <path d="M60 66 L112 38 L60 114 Z" fill="url(#mFacet)" opacity="0.75"/>
+  <!-- table -->
+  <path d="M60 38 L90 51 L60 68 L30 51 Z" fill="#D6E6F5" opacity="0.9"/>
+  <path d="M60 38 L60 68 L30 51 Z" fill="#A8C6DF" opacity="0.75"/>
+  <path d="M60 68 L90 51 L60 68 Z" fill="#7FA3C2" opacity="0.6"/>
+  <!-- outline -->
+  <path d="M60 10 L112 38 L60 66 L8 38 Z" fill="none" stroke="#06203A" stroke-width="1.5" opacity="0.55"/>
 </svg>
