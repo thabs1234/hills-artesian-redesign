@@ -1707,29 +1707,23 @@
                     pointer-events: none;
                 }
 
-        .logo-asset {
-                    display: block;
-                    width: 100%;
-                    max-width: none;
-                    height: 420px;
-                    object-fit: cover;
-                    background: #e8eef3;
-                    border: 1px solid #d7e2ea;
-                    border-radius: 20px;
-                    filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-20deg) brightness(1.05);
-                }
+
 
         .logo-img {
-                    height: 56px;
-                    width: auto;
-                    display: block;
-                    transform-style: preserve-3d;
-                    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-                    will-change: transform;
-                    filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-20deg) brightness(1.05);
+                            height: 56px;
+                            width: auto;
+                            display: block;
+                            transform-style: preserve-3d;
+                            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+                            will-change: transform;
+                            filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-20deg) brightness(1.05);
+                        }
+
+                .logo-lockup .logo-img {
+                    height: 220px;
                 }
 
-        .logo:hover .logo-img {
+                .logo:hover .logo-img {
             transform: rotateX(18deg) rotateY(-22deg) translateZ(18px) scale(1.06);
         }
 
@@ -1882,16 +1876,14 @@
                 flex: 0 0 auto;
             }
             .logo-img {
-                height: 36px;
-            }
-            .logo-asset {
-                height: 260px;
-                width: 100%;
-                object-fit: cover;
-            }
-            .logo-lockup {
-                gap: 4px;
-            }
+                            height: 36px;
+                        }
+                        .logo-lockup .logo-img {
+                            height: 140px;
+                        }
+                        .logo-lockup {
+                            gap: 4px;
+                        }
             .nav > .nav-menu {
                 position: fixed;
                 top: 300px;
@@ -2166,10 +2158,7 @@
                 <a href="#" class="logo" aria-label="HILLS Artesian Spring Water Home">
                     <img src="logo-nav.png" alt="HILLS Artesian Spring Water" class="logo-img">
                 </a>
-                <picture>
-                <source media="(max-width: 768px)" srcset="header-asset-mobile.jpg?v=4">
-                <img class="logo-asset" src="header-asset.jpg?v=4" alt="HILLS Artesian Spring Water">
-            </picture>
+
             </div>
             
             <ul class="nav-menu" id="navMenu" role="menubar">
