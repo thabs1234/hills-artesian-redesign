@@ -534,7 +534,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 72px;
+            height: 112px;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
@@ -1209,8 +1209,27 @@
             opacity: 0.8;
         }
 
+        .logo-lockup {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 0;
+        }
+
+        .logo-video {
+            display: block;
+            height: 34px;
+            width: 132px;
+            object-fit: cover;
+            border-radius: 8px;
+            filter: grayscale(1) contrast(1.02);
+            opacity: 0.92;
+            background: var(--light-gray);
+        }
+
         .logo-img {
-            height: 64px;
+            height: 56px;
             width: auto;
             display: block;
             transform-style: preserve-3d;
@@ -1352,9 +1371,22 @@
         }
 
         @media (max-width: 768px) {
+            .nav-inner {
+                height: 96px;
+            }
+            .logo-img {
+                height: 44px;
+            }
+            .logo-video {
+                height: 26px;
+                width: 110px;
+            }
+            .logo-lockup {
+                gap: 4px;
+            }
             .nav > .nav-menu {
                 position: fixed;
-                top: 72px;
+                top: 96px;
                 left: 0;
                 right: 0;
                 background: var(--white);
@@ -1451,7 +1483,7 @@
             .nav-overlay {
                 display: block;
                 position: fixed;
-                top: 72px;
+                top: 96px;
                 left: 0;
                 right: 0;
                 background: var(--white);
@@ -1461,7 +1493,7 @@
                 transition: all 0.3s ease;
                 padding: 12px 16px 20px;
                 overflow-y: auto;
-                max-height: calc(100vh - 72px);
+                max-height: calc(100vh - 96px);
                 box-shadow: 0 10px 40px var(--shadow-soft);
                 border-bottom: 1px solid var(--mid-gray);
             }
@@ -1622,9 +1654,14 @@
     <!-- Navigation -->
     <nav class="nav" role="navigation" aria-label="Main navigation">
         <div class="nav-inner">
-            <a href="#" class="logo" aria-label="HILLS Artesian Spring Water Home">
-                <img src="logo-nav.png" alt="HILLS Artesian Spring Water" class="logo-img">
-            </a>
+            <div class="logo-lockup">
+                <a href="#" class="logo" aria-label="HILLS Artesian Spring Water Home">
+                    <img src="logo-nav.png" alt="HILLS Artesian Spring Water" class="logo-img">
+                </a>
+                <video class="logo-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                    <source src="header-video.mp4" type="video/mp4">
+                </video>
+            </div>
             
             <ul class="nav-menu" id="navMenu" role="menubar">
                 <li class="nav-item" role="none">
