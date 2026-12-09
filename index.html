@@ -1226,7 +1226,7 @@
             display: block;
             width: 100%;
             max-width: none;
-            height: 408px;
+            height: 420px;
             object-fit: cover;
             background: #e8eef3;
             border: 1px solid #d7e2ea;
@@ -1391,16 +1391,16 @@
                 max-height: calc(100vh - 300px);
             }
             .logo-lockup {
-                width: 260px;
+                width: 240px;
                 flex: 0 0 auto;
             }
             .logo-img {
                 height: 36px;
             }
             .logo-asset {
-                height: 250px;
+                height: 260px;
                 width: 100%;
-                object-fit: contain;
+                object-fit: cover;
             }
             .logo-lockup {
                 gap: 4px;
@@ -1679,7 +1679,10 @@
                 <a href="#" class="logo" aria-label="HILLS Artesian Spring Water Home">
                     <img src="logo-nav.png" alt="HILLS Artesian Spring Water" class="logo-img">
                 </a>
+                <picture>
+                <source media="(max-width: 768px)" srcset="header-asset-mobile.jpg?v=4">
                 <img class="logo-asset" src="header-asset.jpg?v=4" alt="HILLS Artesian Spring Water">
+            </picture>
             </div>
             
             <ul class="nav-menu" id="navMenu" role="menubar">
