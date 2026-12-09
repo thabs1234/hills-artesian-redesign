@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 84" width="320" height="84" role="img" aria-label="HILLS Artesian Spring Water">
+  <defs>
+    <linearGradient id="hg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3C878"/>
+      <stop offset="0.55" stop-color="#C9A84C"/>
+      <stop offset="1" stop-color="#9C7C2E"/>
+    </linearGradient>
+    <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E6E6E6"/>
+    </linearGradient>
+    <linearGradient id="tg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1A1A1A"/>
+      <stop offset="1" stop-color="#3A3A3A"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2,6) rotate(-6 32 34)" style="transform-style: preserve-3d;">
+    <path d="M32 5 C32 5 14 27 14 35 a18 18 0 0 0 36 0 C50 27 32 5 32 5 Z" fill="url(#hg1)"/>
+    <path d="M23 38 L29 25 L33 33 L38 24 L43 38 Z" fill="url(#hg2)"/>
+    <path d="M32 5 C32 5 14 27 14 35 a18 18 0 0 0 36 0 C50 27 32 5 32 5 Z" fill="none" stroke="#7E6323" stroke-width="1.2" opacity="0.5"/>
+  </g>
+  <text x="86" y="44" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="2" fill="url(#tg)">HILLS</text>
+  <text x="88" y="64" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="3" fill="#757575">ARTESIAN SPRING WATER</text>
+</svg>

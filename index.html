@@ -1107,15 +1107,42 @@
         }
 
         .logo-img {
-            height: 108px;
+            height: 64px;
             width: auto;
             display: block;
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform;
+        }
+
+        .logo:hover .logo-img {
+            transform: rotateX(18deg) rotateY(-22deg) translateZ(18px) scale(1.06);
         }
 
         .footer-brand .logo-img {
-            height: 108px;
+            height: 120px;
             width: auto;
             display: block;
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform;
+        }
+
+        .footer-brand .logo:hover .logo-img {
+            transform: rotateX(18deg) rotateY(-22deg) translateZ(18px) scale(1.05);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .logo-img,
+            .logo:hover .logo-img,
+            .footer-brand .logo-img,
+            .footer-brand .logo:hover .logo-img {
+                transition: none;
+            }
+            .logo:hover .logo-img,
+            .footer-brand .logo:hover .logo-img {
+                transform: none;
+            }
         }
 
         .footer-brand p {
@@ -1500,7 +1527,7 @@
     <nav class="nav" role="navigation" aria-label="Main navigation">
         <div class="nav-inner">
             <a href="#" class="logo" aria-label="HILLS Artesian Spring Water Home">
-                <img src="logo.png" alt="HILLS Artesian Spring Water" class="logo-img">
+                <img src="logo-nav-3d.svg" alt="HILLS Artesian Spring Water" class="logo-img">
             </a>
             
             <ul class="nav-menu" id="navMenu" role="menubar">
@@ -1886,7 +1913,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="#" class="logo">
-                        <img src="logo.png" alt="HILLS Artesian Spring Water" class="logo-img">
+                        <img src="logo-lockup-3d.svg" alt="HILLS Artesian Spring Water" class="logo-img">
                     </a>
                     <p>Naturally Pure. Simply Refreshing. Sourced from the volcanic aquifers of Malelani, Mpumalanga.</p>
                 </div>
