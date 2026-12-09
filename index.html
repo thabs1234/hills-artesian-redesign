@@ -466,14 +466,43 @@
                         }
 
                         .hero.hero-wide .hero-image {
-                            width: min(100%, 900px);
-                            height: auto;
-                            margin: 0 auto;
-                        }
+                                                    width: min(100%, 900px);
+                                                    height: auto;
+                                                    margin: 0 auto;
+                                                }
 
-                        .hero.hero-banner .hero-image {
-                            width: min(100%, 700px);
-                        }
+                                                .hero.hero-wide .hero-wide-stage {
+                                                    position: relative;
+                                                    width: min(100%, 900px);
+                                                    margin: 0 auto;
+                                                }
+
+                                                .hero.hero-wide .hero-wide-stage .hero-image {
+                                                    width: 100%;
+                                                    height: auto;
+                                                    margin: 0;
+                                                }
+
+                                                .hero-bottle-3d {
+                                                    position: absolute;
+                                                    top: 50%;
+                                                    right: 4%;
+                                                    transform: translateY(-50%);
+                                                    width: min(320px, 34%);
+                                                    height: 82%;
+                                                    z-index: 2;
+                                                    pointer-events: none;
+                                                }
+
+                                                .hero-bottle-3d canvas {
+                                                    width: 100% !important;
+                                                    height: 100% !important;
+                                                    display: block;
+                                                }
+
+                                                .hero.hero-banner .hero-image {
+                                                    width: min(100%, 700px);
+                                                }
 
                         .hero-image {
                             display: block;
@@ -553,12 +582,322 @@
                 }
 
                 @media (max-width: 640px) {
-                    .sources-grid {
-                        grid-template-columns: 1fr;
-                    }
-                }
+                                    .sources-grid {
+                                        grid-template-columns: 1fr;
+                                    }
+                                }
 
-                @keyframes fadeInUp {
+                                /* MifBlender Showcase */
+                                .showcase {
+                                    background: #0d1b24;
+                                    color: var(--white);
+                                    overflow: hidden;
+                                }
+
+                                .showcase::before {
+                                    content: '';
+                                    position: absolute;
+                                    inset: 0;
+                                    background:
+                                        radial-gradient(ellipse at 15% 10%, rgba(201, 168, 76, 0.12) 0%, transparent 45%),
+                                        radial-gradient(ellipse at 85% 90%, rgba(125, 211, 252, 0.10) 0%, transparent 45%);
+                                    pointer-events: none;
+                                }
+
+                                .showcase .container {
+                                    position: relative;
+                                    z-index: 1;
+                                }
+
+                                .showcase .section-header .subtitle {
+                                    background: rgba(201, 168, 76, 0.12);
+                                    color: var(--accent-gold);
+                                    border-color: rgba(201, 168, 76, 0.35);
+                                }
+
+                                .showcase .section-header h2 {
+                                    color: var(--white);
+                                }
+
+                                .showcase .section-header h2:hover {
+                                    color: var(--accent-gold);
+                                }
+
+                                .showcase .section-header p {
+                                    color: rgba(255, 255, 255, 0.72);
+                                }
+
+                                .showcase-banner {
+                                    margin: 0 0 24px;
+                                    border-radius: 16px;
+                                    overflow: hidden;
+                                    border: 1px solid rgba(255, 255, 255, 0.1);
+                                    background: #0a141b;
+                                }
+
+                                .showcase-banner img {
+                                    display: block;
+                                    width: 100%;
+                                    height: auto;
+                                    max-height: 520px;
+                                    object-fit: cover;
+                                }
+
+                                .showcase-banner figcaption {
+                                    padding: 16px 24px;
+                                    color: rgba(255, 255, 255, 0.7);
+                                    font-size: 0.9375rem;
+                                    line-height: 1.6;
+                                }
+
+                                .showcase-banner figcaption strong {
+                                    color: var(--accent-gold);
+                                }
+
+                                .showcase-banner a {
+                                    color: var(--accent-gold);
+                                    text-decoration: none;
+                                }
+
+                                .showcase-pair {
+                                    display: grid;
+                                    grid-template-columns: 1fr 1fr;
+                                    gap: 24px;
+                                    margin: 0 0 40px;
+                                }
+
+                                .showcase-pair figure {
+                                    margin: 0;
+                                    border-radius: 16px;
+                                    overflow: hidden;
+                                    border: 1px solid rgba(255, 255, 255, 0.1);
+                                    background: #0a141b;
+                                }
+
+                                .showcase-pair img {
+                                    display: block;
+                                    width: 100%;
+                                    height: auto;
+                                    max-height: 320px;
+                                    object-fit: cover;
+                                }
+
+                                .showcase-pair figcaption {
+                                    padding: 14px 18px;
+                                    color: rgba(255, 255, 255, 0.68);
+                                    font-size: 0.875rem;
+                                    line-height: 1.5;
+                                }
+
+                                .showcase-stats {
+                                    display: grid;
+                                    grid-template-columns: repeat(6, 1fr);
+                                    gap: 16px;
+                                    margin: 0 0 40px;
+                                }
+
+                                .showcase-stat {
+                                    padding: 20px;
+                                    background: rgba(255, 255, 255, 0.04);
+                                    border: 1px solid rgba(255, 255, 255, 0.08);
+                                    border-radius: 12px;
+                                    text-align: center;
+                                }
+
+                                .showcase-stat strong {
+                                    display: block;
+                                    font-size: 1.5rem;
+                                    font-weight: 700;
+                                    color: var(--accent-gold);
+                                    line-height: 1.2;
+                                }
+
+                                .showcase-stat span {
+                                    display: block;
+                                    margin-top: 6px;
+                                    font-size: 0.8125rem;
+                                    color: rgba(255, 255, 255, 0.65);
+                                    line-height: 1.4;
+                                }
+
+                                .showcase-grid {
+                                    display: grid;
+                                    grid-template-columns: repeat(3, 1fr);
+                                    gap: 24px;
+                                    margin-bottom: 40px;
+                                }
+
+                                .showcase-card {
+                                    background: rgba(255, 255, 255, 0.04);
+                                    border: 1px solid rgba(255, 255, 255, 0.08);
+                                    border-radius: 16px;
+                                    overflow: hidden;
+                                    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+                                }
+
+                                .showcase-card:hover {
+                                    transform: translateY(-4px);
+                                    border-color: rgba(201, 168, 76, 0.5);
+                                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+                                }
+
+                                .showcase-card img {
+                                    display: block;
+                                    width: 100%;
+                                    aspect-ratio: 4 / 3;
+                                    object-fit: cover;
+                                    background: #0a141b;
+                                }
+
+                                .showcase-card-body {
+                                    padding: 20px;
+                                }
+
+                                .showcase-card-body h3 {
+                                    font-size: 1.25rem;
+                                    font-weight: 700;
+                                    color: var(--white);
+                                    margin-bottom: 6px;
+                                }
+
+                                .showcase-card-body .showcase-tris {
+                                    font-size: 0.8125rem;
+                                    font-weight: 600;
+                                    letter-spacing: 0.06em;
+                                    text-transform: uppercase;
+                                    color: var(--accent-gold);
+                                    margin-bottom: 10px;
+                                }
+
+                                .showcase-card-body p {
+                                    font-size: 0.9375rem;
+                                    color: rgba(255, 255, 255, 0.7);
+                                    line-height: 1.6;
+                                    margin-bottom: 16px;
+                                }
+
+                                .showcase-card-body a {
+                                    font-size: 0.875rem;
+                                    font-weight: 600;
+                                    color: var(--white);
+                                    text-decoration: none;
+                                }
+
+                                .showcase-card-body a:hover {
+                                    color: var(--accent-gold);
+                                }
+
+                                .showcase-wireframes {
+                                    margin-top: 20px;
+                                }
+
+                                .showcase-wireframes h3 {
+                                    font-size: 1.5rem;
+                                    color: var(--white);
+                                    margin-bottom: 8px;
+                                }
+
+                                .showcase-wireframes p {
+                                    color: rgba(255, 255, 255, 0.65);
+                                    font-size: 0.9375rem;
+                                    line-height: 1.6;
+                                    margin-bottom: 20px;
+                                }
+
+                                .wireframe-grid {
+                                    display: grid;
+                                    grid-template-columns: repeat(3, 1fr);
+                                    gap: 24px;
+                                }
+
+                                .wireframe-card {
+                                    margin: 0;
+                                    background: rgba(255, 255, 255, 0.04);
+                                    border: 1px solid rgba(255, 255, 255, 0.08);
+                                    border-radius: 16px;
+                                    overflow: hidden;
+                                }
+
+                                .wireframe-card img {
+                                    display: block;
+                                    width: 100%;
+                                    height: auto;
+                                    background: #0a141b;
+                                }
+
+                                .wireframe-card figcaption {
+                                    padding: 14px 18px;
+                                    color: rgba(255, 255, 255, 0.7);
+                                    font-size: 0.875rem;
+                                    line-height: 1.5;
+                                }
+
+                                .wireframe-card figcaption strong {
+                                    color: var(--accent-gold);
+                                }
+
+                                .showcase-foot {
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    align-items: center;
+                                    gap: 16px;
+                                    margin-top: 40px;
+                                    padding-top: 32px;
+                                    border-top: 1px solid rgba(255, 255, 255, 0.1);
+                                }
+
+                                .showcase-foot p {
+                                    flex: 1 1 320px;
+                                    color: rgba(255, 255, 255, 0.65);
+                                    font-size: 0.9375rem;
+                                    line-height: 1.6;
+                                }
+
+                                .showcase .btn-primary {
+                                    background: var(--accent-gold);
+                                    color: var(--text-dark);
+                                }
+
+                                .showcase .btn-primary:hover {
+                                    background: #e0c070;
+                                }
+
+                                .showcase .btn-secondary {
+                                    color: var(--white);
+                                    border-color: rgba(255, 255, 255, 0.25);
+                                }
+
+                                .showcase .btn-secondary:hover {
+                                    background: rgba(255, 255, 255, 0.08);
+                                    border-color: var(--accent-gold);
+                                }
+
+                                @media (max-width: 1024px) {
+                                    .showcase-stats {
+                                        grid-template-columns: repeat(3, 1fr);
+                                    }
+                                    .showcase-grid {
+                                        grid-template-columns: repeat(2, 1fr);
+                                    }
+                                    .wireframe-grid {
+                                        grid-template-columns: repeat(2, 1fr);
+                                    }
+                                }
+
+                                @media (max-width: 640px) {
+                                    .showcase-stats {
+                                        grid-template-columns: repeat(2, 1fr);
+                                    }
+                                    .showcase-grid,
+                                    .wireframe-grid {
+                                        grid-template-columns: 1fr;
+                                    }
+                                    .showcase-pair {
+                                        grid-template-columns: 1fr;
+                                    }
+                                }
+
+                                @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
@@ -1837,11 +2176,14 @@
                                     <a href="#trade-enquiries" class="nav-link" role="menuitem">Trade Enquiries</a>
                                 </li>
                                 <li class="nav-item" role="none">
-                                    <a href="#sources" class="nav-link" role="menuitem">Sources</a>
-                                </li>
-                            </ul>
+                                                    <a href="#sources" class="nav-link" role="menuitem">Sources</a>
+                                                </li>
+                                                <li class="nav-item" role="none">
+                                                    <a href="#showcase" class="nav-link" role="menuitem">Showcase</a>
+                                                </li>
+                                            </ul>
 
-                            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+                            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenuOverlay">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -1852,41 +2194,56 @@
     <!-- Mobile Menu Overlay -->
     <div class="nav-overlay" id="navOverlay" aria-hidden="true">
         <ul class="nav-menu" id="navMenuOverlay" role="menubar">
-            <li class="nav-item" role="none">
-                <a href="#about" class="nav-link" role="menuitem">About Us</a>
-            </li>
-            <li class="nav-item" role="none">
-                <a href="#our-water" class="nav-link" role="menuitem">
-                    Our Water
-                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                </a>
-                <div class="dropdown" role="menu">
-                    <a href="#our-water" class="dropdown-link" role="menuitem">Products</a>
-                    <a href="#our-water" class="dropdown-link" role="menuitem">Pricing</a>
-                    <a href="#why-hills" class="dropdown-link" role="menuitem">Why Hills</a>
-                </div>
-            </li>
-            <li class="nav-item" role="none">
-                <a href="#why-hills" class="nav-link" role="menuitem">Why Hills</a>
-            </li>
-            <li class="nav-item" role="none">
-                            <a href="#trade-enquiries" class="nav-link" role="menuitem">Trade Enquiries</a>
-                        </li>
-                        <li class="nav-item" role="none">
-                            <a href="#sources" class="nav-link" role="menuitem">Sources</a>
-                        </li>
-                    </ul>
+                    <li class="nav-item" role="none">
+                        <a href="#" class="nav-link" role="menuitem">Home</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="#about" class="nav-link" role="menuitem">About Us</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="#our-water" class="nav-link" role="menuitem">
+                            Our Water
+                            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <div class="dropdown" role="menu">
+                            <a href="#our-water" class="dropdown-link" role="menuitem">Products</a>
+                            <a href="#our-water" class="dropdown-link" role="menuitem">Pricing</a>
+                            <a href="#our-water" class="dropdown-link" role="menuitem">330ml Glass</a>
+                            <a href="#our-water" class="dropdown-link" role="menuitem">500ml Glass</a>
+                            <a href="#our-water" class="dropdown-link" role="menuitem">1L Glass</a>
+                            <a href="#our-water" class="dropdown-link" role="menuitem">5L Box</a>
+                        </div>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="#why-hills" class="nav-link" role="menuitem">Why Hills</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="#trade-enquiries" class="nav-link" role="menuitem">Trade Enquiries</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                                    <a href="#sources" class="nav-link" role="menuitem">Sources</a>
+                                </li>
+                                <li class="nav-item" role="none">
+                                    <a href="#showcase" class="nav-link" role="menuitem">Showcase</a>
+                                </li>
+                                <li class="nav-item" role="none">
+                                    <a href="mailto:Dedee@ddkmerchandising.co.za" class="nav-link" role="menuitem">Contact</a>
+                                </li>
+                </ul>
                 </div>
 
                 <!-- Hero Section / Home Page -->
                     <section class="hero hero-wide" aria-label="HILLS Artesian Spring Water home page">
-                        <h1 class="visually-hidden">HILLS Artesian Spring Water</h1>
-                        <img src="home-hero.jpg"
-                             alt="HILLS Artesian Spring Water. Sourced from a natural aquifer beneath the volcanic rock of Malelane, Mpumalanga. Premium still and sparkling water for South African hospitality and retail."
-                             width="1183" height="744" class="hero-image">
-                    </section>
+                                            <h1 class="visually-hidden">HILLS Artesian Spring Water</h1>
+                                            <div class="hero-wide-stage">
+                                                <img src="home-hero.jpg"
+                                                     alt="HILLS Artesian Spring Water. Sourced from a natural aquifer beneath the volcanic rock of Malelane, Mpumalanga. Premium still and sparkling water for South African hospitality and retail."
+                                                     width="1183" height="744" class="hero-image">
+                                                <div class="hero-bottle-3d" id="heroBottle3d" aria-hidden="true"></div>
+                                            </div>
+                                        </section>
 
                     <section class="hero hero-banner" aria-label="HILLS Artesian Spring Water bottle">
                         <img src="home-hero.png"
@@ -2145,8 +2502,140 @@
         </div>
     </section>
 
-        <!-- Sources -->
-        <section class="section sources" id="sources" aria-labelledby="sources-title">
+        <!-- MifBlender Showcase -->
+                <section class="section showcase" id="showcase" aria-labelledby="showcase-title">
+                    <div class="container">
+                        <header class="section-header">
+                            <span class="subtitle">MifBlender Showcase</span>
+                            <h2 id="showcase-title">Built by an AI. Rendered in Blender.</h2>
+                            <p>Six Smash Cut monsters, 34k-36k triangles each, on one 35-bone rig with 31 animations. 2.15 million logged calls, and no 3D, image or texture generator.</p>
+                        </header>
+
+                        <figure class="showcase-banner">
+                            <img src="mifblender-showcase/showcase-station.jpg" alt="A subway station rendered in Blender, with a train reading MifBlender Station arriving at the platform.">
+                            <figcaption><strong>MifBlender Station:</strong> a subway station and train built through MifBlender, rendered in Blender's EEVEE. More in the <a href="mifblender-showcase/GALLERY.md">local gallery</a>.</figcaption>
+                        </figure>
+
+                        <div class="showcase-pair">
+                            <figure>
+                                <img src="mifblender-showcase/showcase-banner.jpg" alt="MifBlender's AI assistant working beside a floating island rendered in Blender.">
+                                <figcaption>README banner: the AI assistant and a floating island built with MifBlender.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="mifblender-showcase/showcase-station-interior.jpg" alt="Inside the subway car, with moulded seats, grab handles and the station visible through the windows.">
+                                <figcaption>Inside the subway car: the station built through MifBlender.</figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="showcase-stats">
+                            <div class="showcase-stat"><strong>6</strong><span>Smash Cut monsters</span></div>
+                            <div class="showcase-stat"><strong>34k-36k</strong><span>triangles per game-ready mesh</span></div>
+                            <div class="showcase-stat"><strong>35</strong><span>bones in the shared rig</span></div>
+                            <div class="showcase-stat"><strong>31</strong><span>animations</span></div>
+                            <div class="showcase-stat"><strong>4K</strong><span>albedo, normal, ORM and emissive maps</span></div>
+                            <div class="showcase-stat"><strong>2.15M</strong><span>logged tool calls</span></div>
+                        </div>
+
+                        <div class="showcase-grid">
+                            <article class="showcase-card">
+                                <img src="mifblender-showcase/assets/gallery/pangoliath_game_ready.jpg" alt="Pangoliath, a scaled anteater-like monster with long claws, shaded in Cycles.">
+                                <div class="showcase-card-body">
+                                    <h3>Pangoliath</h3>
+                                    <div class="showcase-tris">34,000 triangles</div>
+                                    <p>A scaled anteater-like monster with long claws, remade from a 248,728-triangle jam model of 1,660 parts into one closed shell.</p>
+                                    <a href="mifblender-showcase/GALLERY.md">Local gallery</a>
+                                </div>
+                            </article>
+                            <article class="showcase-card">
+                                <img src="mifblender-showcase/assets/gallery/rustbucket_game_ready.jpg" alt="The Rust Bucket, a scrap mech of rusted plates, drums and rams, shaded in Cycles.">
+                                <div class="showcase-card-body">
+                                    <h3>Rust Bucket</h3>
+                                    <div class="showcase-tris">35,138 triangles</div>
+                                    <p>A scrap mech of rusted plates, drums and rams, remade per bone from a 268,356-triangle jam mech of 2,090 parts.</p>
+                                    <a href="mifblender-showcase/GALLERY.md">Local gallery</a>
+                                </div>
+                            </article>
+                            <article class="showcase-card">
+                                <img src="mifblender-showcase/assets/gallery/frosttitan_game_ready.jpg" alt="The Frost Titan, a shaggy grey ice beast with blue crystal armour, shaded in Cycles.">
+                                <div class="showcase-card-body">
+                                    <h3>Frost Titan</h3>
+                                    <div class="showcase-tris">34,000 triangles</div>
+                                    <p>A shaggy grey ice beast with blue crystal armour, remade from a 243,611-triangle jam model of 16,177 fur cards and crystals.</p>
+                                    <a href="mifblender-showcase/GALLERY.md">Local gallery</a>
+                                </div>
+                            </article>
+                            <article class="showcase-card">
+                                <img src="mifblender-showcase/assets/gallery/sonicsurge_game_ready.jpg" alt="Sonic Surge, a blue and white armoured storm robot with violet coils, shaded in Cycles.">
+                                <div class="showcase-card-body">
+                                    <h3>Sonic Surge</h3>
+                                    <div class="showcase-tris">35,909 triangles</div>
+                                    <p>A blue and white armoured storm robot with violet coils, remade from a 225,368-triangle jam robot of 1,146 parts.</p>
+                                    <a href="mifblender-showcase/GALLERY.md">Local gallery</a>
+                                </div>
+                            </article>
+                            <article class="showcase-card">
+                                <img src="mifblender-showcase/assets/gallery/voltor_game_ready.jpg" alt="Voltor, a lean blue electric monster with ringed horns, glowing lines and a long tail, shaded in Cycles.">
+                                <div class="showcase-card-body">
+                                    <h3>Voltor</h3>
+                                    <div class="showcase-tris">34,000 triangles</div>
+                                    <p>A lean blue electric monster with ringed horns and glowing lines, remade from a 228,626-triangle jam model of 109 parts.</p>
+                                    <a href="mifblender-showcase/GALLERY.md">Local gallery</a>
+                                </div>
+                            </article>
+                            <article class="showcase-card">
+                                <img src="mifblender-showcase/assets/gallery/magmahemoth_game_ready.jpg" alt="Magmahemoth, a hulking lava monster of dark rock plates over glowing orange cracks, shaded in Cycles.">
+                                <div class="showcase-card-body">
+                                    <h3>Magmahemoth</h3>
+                                    <div class="showcase-tris">34,000 triangles</div>
+                                    <p>A hulking lava monster of dark rock plates over glowing orange cracks, remade from a 203,214-triangle jam model of 216 parts.</p>
+                                    <a href="mifblender-showcase/GALLERY.md">Local gallery</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="showcase-wireframes">
+                            <h3>Wireframe pairs</h3>
+                            <p>Same-camera before and after: the jam mesh on the left, the game-ready mesh on the right. Every pair is in the local GALLERY.md.</p>
+                            <div class="wireframe-grid">
+                                <figure class="wireframe-card">
+                                    <img src="mifblender-showcase/assets/gallery/pangoliath_wire_before_after.jpg" alt="Pangoliath wireframe before and after: 248,728 triangles in 1,660 parts before, 34,000 triangles in one shell after.">
+                                    <figcaption><strong>Pangoliath:</strong> 248,728 → 34,000 triangles</figcaption>
+                                </figure>
+                                <figure class="wireframe-card">
+                                    <img src="mifblender-showcase/assets/gallery/rustbucket_wire_before_after.jpg" alt="Rust Bucket wireframe before and after: 268,356 triangles in 2,090 parts before, 35,138 triangles after.">
+                                    <figcaption><strong>Rust Bucket:</strong> 268,356 → 35,138 triangles</figcaption>
+                                </figure>
+                                <figure class="wireframe-card">
+                                    <img src="mifblender-showcase/assets/gallery/frosttitan_wire_before_after.jpg" alt="Frost Titan wireframe before and after: 243,611 triangles in 16,177 parts before, 34,000 triangles after.">
+                                    <figcaption><strong>Frost Titan:</strong> 243,611 → 34,000 triangles</figcaption>
+                                </figure>
+                                <figure class="wireframe-card">
+                                    <img src="mifblender-showcase/assets/gallery/sonicsurge_wire_before_after.jpg" alt="Sonic Surge wireframe before and after: 225,368 triangles in 1,146 parts before, 35,909 triangles after.">
+                                    <figcaption><strong>Sonic Surge:</strong> 225,368 → 35,909 triangles</figcaption>
+                                </figure>
+                                <figure class="wireframe-card">
+                                    <img src="mifblender-showcase/assets/gallery/voltor_wire_before_after.jpg" alt="Voltor wireframe before and after: 228,626 triangles in 109 parts before, 34,000 triangles after.">
+                                    <figcaption><strong>Voltor:</strong> 228,626 → 34,000 triangles</figcaption>
+                                </figure>
+                                <figure class="wireframe-card">
+                                    <img src="mifblender-showcase/assets/gallery/magmahemoth_wire_before_after.jpg" alt="Magmahemoth wireframe before and after: 203,214 triangles in 216 parts before, 34,000 triangles after.">
+                                    <figcaption><strong>Magmahemoth:</strong> 203,214 → 34,000 triangles</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <div class="showcase-foot">
+                            <p>Latest repo commit: 08d95cc Add TripoSR-generated bottle test asset. MifBlender 1.5.4: 741 tools, tested on Blender 3.6-5.3 on Windows. 40 commits, 7 tags, 263 stars, 26 forks.</p>
+                            <a class="btn btn-primary" href="mifblender-showcase/GALLERY.md">Open local gallery</a>
+                            <a class="btn btn-secondary" href="https://github.com/mifsopo1/MifBlender" target="_blank" rel="noopener noreferrer">Repository</a>
+                            <a class="btn btn-secondary" href="https://github.com/mifsopo1/MifBlender/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+                            <a class="btn btn-secondary" href="https://github.com/mifsopo1/MifBlender/activity" target="_blank" rel="noopener noreferrer">Activity</a>
+                        </div>
+                    </div>
+                </section>
+
+            <!-- Sources -->
+            <section class="section sources" id="sources" aria-labelledby="sources-title">
             <div class="container">
                 <header class="section-header">
                     <span class="subtitle">Sources</span>
@@ -2154,31 +2643,31 @@
                     <p>References used for this build.</p>
                 </header>
                 <div class="sources-grid">
-                    <a class="source-card" href="https://github.com/mifsopo1/MifBlender" target="_blank" rel="noopener noreferrer">
-                        <span class="source-label">Repository</span>
-                        <h3>MifBlender Repository</h3>
-                        <p>Source code, documentation and the Blender MCP server and add-on.</p>
-                        <span class="source-link">View on GitHub</span>
-                    </a>
-                    <a class="source-card" href="https://github.com/mifsopo1/MifBlender/releases" target="_blank" rel="noopener noreferrer">
-                        <span class="source-label">Releases</span>
-                        <h3>MifBlender Releases</h3>
-                        <p>Version notes, downloads and release history for MifBlender.</p>
-                        <span class="source-link">See releases</span>
-                    </a>
-                    <a class="source-card" href="https://github.com/mifsopo1/MifBlender/activity" target="_blank" rel="noopener noreferrer">
-                        <span class="source-label">Activity</span>
-                        <h3>MifBlender Activity</h3>
-                        <p>Commits, releases and repository activity.</p>
-                        <span class="source-link">View activity</span>
-                    </a>
-                    <a class="source-card" href="mifblender-showcase/GALLERY.md">
-                        <span class="source-label">Local</span>
-                        <h3>MifBlender Showcase</h3>
-                        <p>Local gallery of models and scenes built with MifBlender.</p>
-                        <span class="source-link">Open local showcase</span>
-                    </a>
-                </div>
+                                    <a class="source-card" href="https://github.com/mifsopo1/MifBlender" target="_blank" rel="noopener noreferrer">
+                                        <span class="source-label">Repository</span>
+                                        <h3>MifBlender Repository</h3>
+                                        <p>Free Blender MCP server and add-on: 741 typed tools for AI-assisted modeling, rigging, animation and rendering. 40 commits, 7 tags, 263 stars, 26 forks.</p>
+                                        <span class="source-link">View on GitHub</span>
+                                    </a>
+                                    <a class="source-card" href="https://github.com/mifsopo1/MifBlender/releases" target="_blank" rel="noopener noreferrer">
+                                        <span class="source-label">Releases</span>
+                                        <h3>MifBlender Releases</h3>
+                                        <p>v1.5.4: 741 tools (up from 737), tested on Blender 3.6-5.3 on Windows; book lookup, per-area skills, pixel picking and HUD fixes.</p>
+                                        <span class="source-link">See releases</span>
+                                    </a>
+                                    <a class="source-card" href="https://github.com/mifsopo1/MifBlender/activity" target="_blank" rel="noopener noreferrer">
+                                        <span class="source-label">Activity</span>
+                                        <h3>MifBlender Activity</h3>
+                                        <p>Latest commit 08d95cc Add TripoSR-generated bottle test asset; v1.5.4 plugin pin; 40 commits and 7 tags.</p>
+                                        <span class="source-link">View activity</span>
+                                    </a>
+                                    <a class="source-card" href="mifblender-showcase/GALLERY.md">
+                                        <span class="source-label">Local</span>
+                                        <h3>MifBlender Showcase</h3>
+                                        <p>Six Smash Cut monsters, 34k-36k triangles each, 35-bone rig, 31 animations and 4K maps, with wireframe pairs.</p>
+                                        <span class="source-link">Open local showcase</span>
+                                    </a>
+                                </div>
             </div>
         </section>
 
@@ -2198,6 +2687,7 @@
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#our-water">Our Water</a></li>
                         <li><a href="#why-hills">Why Hills</a></li>
+                                                <li><a href="#showcase">Showcase</a></li>
                                                 <li><a href="#trade-enquiries">Trade Enquiries</a></li>
                                                 <li><a href="#sources">Sources</a></li>
                     </ul>
@@ -2240,19 +2730,21 @@
         const navMenuOverlay = document.getElementById('navMenuOverlay');
 
         function openMobileMenu() {
-            navMenuOverlay.classList.add('active');
-            navOverlay.classList.add('active');
-            mobileMenuBtn.setAttribute('aria-expanded', 'true');
-            document.body.classList.add('menu-open');
-        }
+                    navMenuOverlay.classList.add('active');
+                    navOverlay.classList.add('active');
+                    navOverlay.setAttribute('aria-hidden', 'false');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                    document.body.classList.add('menu-open');
+                }
 
-        function closeMobileMenu() {
-            navMenuOverlay.classList.remove('active');
-            navOverlay.classList.remove('active');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            document.body.classList.remove('menu-open');
-            document.body.style.overflow = '';
-        }
+                function closeMobileMenu() {
+                    navMenuOverlay.classList.remove('active');
+                    navOverlay.classList.remove('active');
+                    navOverlay.setAttribute('aria-hidden', 'true');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    document.body.classList.remove('menu-open');
+                    document.body.style.overflow = '';
+                }
 
         mobileMenuBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -2272,10 +2764,15 @@
 
         // Close on link click
         navMenuOverlay.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                closeMobileMenu();
-            });
-        });
+                    link.addEventListener('click', () => {
+                        const item = link.closest('.nav-item');
+                        const trigger = item && item.querySelector('.nav-link');
+                        if (trigger && link === trigger && item.querySelector('.dropdown')) {
+                            return;
+                        }
+                        closeMobileMenu();
+                    });
+                });
 
         // Close on Escape key
         document.addEventListener('keydown', (e) => {
@@ -2286,9 +2783,9 @@
 
         // Close when resizing to desktop
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 768 && navOverlay.classList.contains('active')) {
-                closeMobileMenu();
-            }
+            if (!window.matchMedia('(max-width: 768px)').matches && navOverlay.classList.contains('active')) {
+                            closeMobileMenu();
+                        }
         });
 
         // Dropdown toggle for mobile
@@ -2296,10 +2793,10 @@
             const link = item.querySelector('.nav-link');
             if (link && item.querySelector('.dropdown')) {
                 link.addEventListener('click', (e) => {
-                    if (window.innerWidth <= 768) {
-                        e.preventDefault();
-                        item.classList.toggle('open');
-                    }
+                    if (window.matchMedia('(max-width: 768px)').matches) {
+                                            e.preventDefault();
+                                            item.classList.toggle('open');
+                                        }
                 });
             }
         });
@@ -2453,5 +2950,113 @@
         `;
         document.head.appendChild(rippleStyle);
     </script>
-</body>
-</html>
+
+            <script src="vendor/three.min.js"></script>
+            <script src="vendor/GLTFLoader.js"></script>
+            <script>
+            (function () {
+                const container = document.getElementById('heroBottle3d');
+                if (!container) return;
+                container.dataset.status = 'loading';
+                if (typeof THREE === 'undefined' || !THREE.GLTFLoader) {
+                    container.dataset.status = 'unavailable';
+                    return;
+                }
+
+                let renderer;
+                try {
+                    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                } catch (err) {
+                                container.dataset.status = 'webgl-unavailable';
+                                container.dataset.error = String(err && err.message || err);
+                                return;
+                            }
+                renderer.setClearColor(0x000000, 0);
+                renderer.outputEncoding = THREE.sRGBEncoding;
+                container.appendChild(renderer.domElement);
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+                camera.position.set(0, 1.1, 4.2);
+                scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+                const key = new THREE.DirectionalLight(0xffffff, 2.2);
+                key.position.set(3, 5, 4);
+                scene.add(key);
+                const rim = new THREE.DirectionalLight(0x7dd3fc, 1.8);
+                rim.position.set(-4, 2, -3);
+                scene.add(rim);
+
+                const loader = new THREE.GLTFLoader();
+                loader.load(
+                    'hero-bottle.glb',
+                    function (gltf) {
+                        const model = gltf.scene;
+                        model.rotation.x = -Math.PI / 2;
+
+                        const box = new THREE.Box3().setFromObject(model);
+                        const size = new THREE.Vector3();
+                        box.getSize(size);
+                        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+                        model.scale.setScalar(2.2 / maxDim);
+
+                        const box2 = new THREE.Box3().setFromObject(model);
+                        const center = new THREE.Vector3();
+                        box2.getCenter(center);
+                        model.position.x -= center.x;
+                        model.position.z -= center.z;
+                        model.position.y -= box2.min.y;
+
+                        let vertexCount = 0;
+                                            let faceCount = 0;
+                                            model.traverse(function (child) {
+                                                if (child.isMesh) {
+                                                    const position = child.geometry.getAttribute('position');
+                                                    if (position) vertexCount += position.count;
+                                                    const index = child.geometry.getIndex();
+                                                    faceCount += index ? index.count / 3 : (position ? position.count / 3 : 0);
+                                                    child.material = new THREE.MeshBasicMaterial({
+                                                                                    color: 0x3a7a75,
+                                                                                    side: THREE.DoubleSide
+                                                                                });
+                                                    child.castShadow = false;
+                                                    child.receiveShadow = false;
+                                                }
+                                            });
+
+                                            const spinner = new THREE.Group();
+                                            spinner.add(model);
+                                            scene.add(spinner);
+                                            container.dataset.status = 'ready';
+                                            container.dataset.vertices = String(vertexCount);
+                                            container.dataset.faces = String(Math.round(faceCount));
+                                            window.__heroBottle = { renderer: renderer, scene: scene, camera: camera, spinner: spinner };
+
+                        function resize() {
+                            const w = container.clientWidth || 1;
+                            const h = container.clientHeight || 1;
+                            renderer.setSize(w, h, false);
+                            camera.aspect = w / h;
+                            camera.updateProjectionMatrix();
+                        }
+                        resize();
+                        window.addEventListener('resize', resize);
+
+                        function animate() {
+                            requestAnimationFrame(animate);
+                            spinner.rotation.y += 0.006;
+                            renderer.render(scene, camera);
+                        }
+                        animate();
+                    },
+                    undefined,
+                    function (err) {
+                                        console.error('Hero bottle failed to load', err);
+                                        container.dataset.status = 'error';
+                                        container.dataset.error = String(err && err.message || err);
+                                    }
+                );
+            })();
+            </script>
+            </body>
+            </html>
