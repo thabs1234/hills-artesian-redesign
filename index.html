@@ -309,6 +309,21 @@
             transform: scale(0.9);
         }
 
+        /* Range Banner */
+        .range-banner {
+            width: 100%;
+            line-height: 0;
+            background: var(--white);
+        }
+
+        .range-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 72vh;
+            object-fit: cover;
+        }
+
         /* Hero Background Animation */
         .hero {
             min-height: 100vh;
@@ -339,7 +354,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 35%, rgba(0, 0, 0, 0.55) 100%);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 40%, rgba(0, 0, 0, 0.7) 100%), rgba(0, 0, 0, 0.35);
             pointer-events: none;
             z-index: 1;
         }
@@ -381,7 +396,7 @@
             font-weight: 500;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.85);
+            color: #FFFFFF;
             margin-bottom: 32px;
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.25);
@@ -408,13 +423,15 @@
             font-weight: 600;
             line-height: 1.15;
             color: #FFFFFF;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
             margin-bottom: 24px;
             letter-spacing: -0.03em;
             animation: fadeInUp 1s ease 0.4s both;
         }
 
         .hero h1 .accent {
-            color: var(--accent-gold);
+            color: #E8C96B;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
             display: inline-block;
             animation: shimmer 4s ease-in-out infinite;
         }
@@ -427,7 +444,8 @@
         .hero .tagline {
             font-size: clamp(1.125rem, 2.5vw, 1.375rem);
             font-weight: 300;
-            color: rgba(255, 255, 255, 0.82);
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
             margin-bottom: 40px;
             max-width: 600px;
             margin-left: auto;
@@ -1591,6 +1609,11 @@
             </li>
         </ul>
     </div>
+
+    <!-- Range Banner -->
+    <section class="range-banner" aria-label="Premium Artesian Water Range">
+        <img src="range-banner.jpg" alt="HILLS Artesian Spring Water - Premium Artesian Water Range" loading="eager" fetchpriority="high">
+    </section>
 
     <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-title">
