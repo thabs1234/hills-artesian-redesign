@@ -1677,44 +1677,64 @@
         }
 
         .logo-lockup {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: flex-end;
-            gap: 16px;
-            line-height: 0;
-            height: 100%;
-            width: 260px;
-            max-width: 100%;
-            flex: 0 0 auto;
-        }
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    justify-content: flex-end;
+                    gap: 16px;
+                    line-height: 0;
+                    height: 100%;
+                    width: 260px;
+                    max-width: 100%;
+                    flex: 0 0 auto;
+                }
+
+                .logo {
+                    position: relative;
+                    display: inline-flex;
+                    align-items: center;
+                }
+
+                .logo::after {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: -8px;
+                    height: 4px;
+                    background: linear-gradient(90deg, #7a4b00, #ffd700, #fff3b0, #ffd700, #7a4b00);
+                    border-radius: 2px;
+                    pointer-events: none;
+                }
 
         .logo-asset {
-            display: block;
-            width: 100%;
-            max-width: none;
-            height: 420px;
-            object-fit: cover;
-            background: #e8eef3;
-            border: 1px solid #d7e2ea;
-            border-radius: 20px;
-        }
+                    display: block;
+                    width: 100%;
+                    max-width: none;
+                    height: 420px;
+                    object-fit: cover;
+                    background: #e8eef3;
+                    border: 1px solid #d7e2ea;
+                    border-radius: 20px;
+                    filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-20deg) brightness(1.05);
+                }
 
         .logo-img {
-            height: 56px;
-            width: auto;
-            display: block;
-            transform-style: preserve-3d;
-            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-            will-change: transform;
-        }
+                    height: 56px;
+                    width: auto;
+                    display: block;
+                    transform-style: preserve-3d;
+                    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+                    will-change: transform;
+                    filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-20deg) brightness(1.05);
+                }
 
         .logo:hover .logo-img {
             transform: rotateX(18deg) rotateY(-22deg) translateZ(18px) scale(1.06);
         }
 
         .footer-brand .logo-img {
-            filter: brightness(0) invert(1);
+                    filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-20deg) brightness(1.05);
             height: 120px;
             width: auto;
             display: block;
