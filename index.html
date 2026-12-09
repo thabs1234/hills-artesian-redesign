@@ -1321,18 +1321,23 @@
                 transform: translateY(-7px) rotate(-45deg);
             }
 
-            /* Full-screen overlay for mobile menu */
+            /* Dropdown menu for mobile (drops below header, not full screen) */
             .nav-overlay {
-                display: none;
+                display: block;
                 position: fixed;
-                inset: 0;
-                background: rgba(255, 255, 255, 0.98);
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--white);
                 z-index: 1999;
                 opacity: 0;
                 visibility: hidden;
                 transition: all 0.3s ease;
-                padding: 100px 24px 24px;
+                padding: 12px 16px 20px;
                 overflow-y: auto;
+                max-height: calc(100vh - 72px);
+                box-shadow: 0 10px 40px var(--shadow-soft);
+                border-bottom: 1px solid var(--mid-gray);
             }
 
             .nav-overlay.active {
@@ -1936,7 +1941,6 @@
             navOverlay.classList.add('active');
             mobileMenuBtn.setAttribute('aria-expanded', 'true');
             document.body.classList.add('menu-open');
-            document.body.style.overflow = 'hidden';
         }
 
         function closeMobileMenu() {
