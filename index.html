@@ -534,7 +534,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 340px;
+            height: 480px;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
@@ -1212,12 +1212,12 @@
         .logo-lockup {
             display: flex;
             flex-direction: column;
-            align-items: stretch;
-            justify-content: flex-start;
-            gap: 14px;
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: 16px;
             line-height: 0;
             height: 100%;
-            width: 360px;
+            width: 260px;
             max-width: 100%;
             flex: 0 0 auto;
         }
@@ -1226,15 +1226,15 @@
             display: block;
             width: 100%;
             max-width: none;
-            height: 262px;
+            height: 408px;
             object-fit: cover;
-            background: #e2ecf3;
+            background: #e8eef3;
             border: 1px solid #d7e2ea;
-            border-radius: 18px;
+            border-radius: 20px;
         }
 
         .logo-img {
-            height: 52px;
+            height: 56px;
             width: auto;
             display: block;
             transform-style: preserve-3d;
@@ -1377,35 +1377,37 @@
 
         @media (max-width: 768px) {
             .nav-inner {
-                height: 286px;
+                height: 300px;
             }
 
             .nav > .nav-menu {
                 top: 286px;
             }
             .nav-overlay {
-                top: 286px;
+                top: 300px;
             }
 
             .nav-overlay {
-                max-height: calc(100vh - 286px);
+                max-height: calc(100vh - 300px);
             }
             .logo-lockup {
-                width: 320px;
+                width: 260px;
                 flex: 0 0 auto;
             }
             .logo-img {
                 height: 36px;
             }
             .logo-asset {
-                height: 226px;
+                height: 250px;
+                width: 100%;
+                object-fit: contain;
             }
             .logo-lockup {
                 gap: 4px;
             }
             .nav > .nav-menu {
                 position: fixed;
-                top: 286px;
+                top: 300px;
                 left: 0;
                 right: 0;
                 background: var(--white);
