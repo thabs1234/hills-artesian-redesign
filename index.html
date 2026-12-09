@@ -277,38 +277,6 @@
             animation-duration: 6s, 2.5s ease-in-out infinite;
         }
 
-        /* Hero 3D Bottle Container */
-        .hero-bottles {
-            position: absolute;
-            right: 10%;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            gap: 40px;
-            align-items: center;
-            opacity: 0.3;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .hero-bottles .bottle-3d {
-            animation-delay: 0s, 0s;
-        }
-
-        .hero-bottles .bottle-3d:nth-child(1) {
-            animation-duration: 8s, 4s ease-in-out infinite;
-        }
-
-        .hero-bottles .bottle-3d:nth-child(2) {
-            animation-duration: 10s, 3s ease-in-out infinite;
-            transform: scale(1.1);
-        }
-
-        .hero-bottles .bottle-3d:nth-child(3) {
-            animation-duration: 12s, 3.5s ease-in-out infinite;
-            transform: scale(0.9);
-        }
-
         /* Range Banner */
         .range-banner {
             width: 100%;
@@ -1261,11 +1229,6 @@
                 grid-column: span 2;
             }
 
-            .hero-bottles {
-                right: 5%;
-                gap: 20px;
-                opacity: 0.15;
-            }
         }
 
         @media (max-width: 768px) {
@@ -1477,9 +1440,6 @@
                 text-align: center;
             }
 
-            .hero-bottles {
-                display: none;
-            }
         }
 
         @media (min-width: 769px) {
@@ -1612,54 +1572,6 @@
         <img class="hero-bg-img" src="range-banner.jpg" alt="HILLS Artesian Spring Water - Premium Artesian Water Range" aria-hidden="true">
 
         <!-- Background 3D Bottles -->
-        <div class="hero-bottles" aria-hidden="true">
-            <div class="bottle-3d bottle-3d--small">
-                <div class="bottle-scene">
-                    <div class="bottle-face bottle-face--front">
-                        <div class="bottle-water"></div>
-                        <div class="bottle-label">HILLS<br>Artesian</div>
-                    </div>
-                    <div class="bottle-face bottle-face--back">
-                        <div class="bottle-water"></div>
-                        <div class="bottle-label">HILLS<br>Artesian</div>
-                    </div>
-                    <div class="bottle-face bottle-face--left"></div>
-                    <div class="bottle-face bottle-face--right"></div>
-                </div>
-                <div class="bottle-cap">330</div>
-            </div>
-            <div class="bottle-3d bottle-3d--large">
-                <div class="bottle-scene">
-                    <div class="bottle-face bottle-face--front">
-                        <div class="bottle-water"></div>
-                        <div class="bottle-label">HILLS<br>Artesian</div>
-                    </div>
-                    <div class="bottle-face bottle-face--back">
-                        <div class="bottle-water"></div>
-                        <div class="bottle-label">HILLS<br>Artesian</div>
-                    </div>
-                    <div class="bottle-face bottle-face--left"></div>
-                    <div class="bottle-face bottle-face--right"></div>
-                </div>
-                <div class="bottle-cap">500</div>
-            </div>
-            <div class="bottle-3d bottle-3d--small">
-                <div class="bottle-scene">
-                    <div class="bottle-face bottle-face--front">
-                        <div class="bottle-water"></div>
-                        <div class="bottle-label">HILLS<br>Artesian</div>
-                    </div>
-                    <div class="bottle-face bottle-face--back">
-                        <div class="bottle-water"></div>
-                        <div class="bottle-label">HILLS<br>Artesian</div>
-                    </div>
-                    <div class="bottle-face bottle-face--left"></div>
-                    <div class="bottle-face bottle-face--right"></div>
-                </div>
-                <div class="bottle-cap">1L</div>
-            </div>
-        </div>
-
         <div class="hero-content">
             <span class="hero-badge">Natural Artesian Spring Water</span>
             <h1 id="hero-title">Pure in Origin.<br>Refreshing by <span class="accent">Nature</span>.</h1>
@@ -2118,16 +2030,7 @@
         // ===== Mouse Parallax Effect =====
         if (window.matchMedia('(min-width: 1024px)').matches) {
             const heroSection = document.querySelector('.hero');
-            heroSection.addEventListener('mousemove', (e) => {
-                const rect = heroSection.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
-                
-                const heroBottles = document.querySelector('.hero-bottles');
-                if (heroBottles) {
-                    heroBottles.style.transform = `translateY(-50%) translate(${x * 30}px, ${y * 20}px)`;
-                }
-            });
+
         }
 
         // ===== Bottle Hover Pause =====
