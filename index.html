@@ -316,7 +316,7 @@
             align-items: center;
             justify-content: center;
             padding: 90px 24px 60px;
-            background: var(--white);
+            background: #0d1b24;
             position: relative;
             overflow: hidden;
         }
@@ -332,14 +332,14 @@
             height: 100%;
             object-fit: cover;
             z-index: 1;
-            opacity: 0.85;
+            opacity: 1;
         }
 
         .hero::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.55) 100%);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 35%, rgba(0, 0, 0, 0.55) 100%);
             pointer-events: none;
             z-index: 1;
         }
@@ -353,8 +353,7 @@
             bottom: 0;
             background: 
                 radial-gradient(ellipse at 20% 20%, rgba(201, 168, 76, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(74, 74, 74, 0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(179, 217, 242, 0.08) 0%, transparent 70%);
+                radial-gradient(ellipse at 80% 80%, rgba(74, 74, 74, 0.04) 0%, transparent 50%);
             pointer-events: none;
             animation: heroPulse 8s ease-in-out infinite;
         }
@@ -382,9 +381,11 @@
             font-weight: 500;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: var(--volcanic-rock);
+            color: rgba(255, 255, 255, 0.85);
             margin-bottom: 32px;
-            border: 1px solid var(--mid-gray);
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(6px);
             animation: fadeInUp 1s ease 0.2s both;
         }
 
@@ -406,7 +407,7 @@
             font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 600;
             line-height: 1.15;
-            color: var(--text-dark);
+            color: #FFFFFF;
             margin-bottom: 24px;
             letter-spacing: -0.03em;
             animation: fadeInUp 1s ease 0.4s both;
@@ -426,7 +427,7 @@
         .hero .tagline {
             font-size: clamp(1.125rem, 2.5vw, 1.375rem);
             font-weight: 300;
-            color: var(--dark-gray);
+            color: rgba(255, 255, 255, 0.82);
             margin-bottom: 40px;
             max-width: 600px;
             margin-left: auto;
@@ -2076,11 +2077,7 @@
             particle.style.left = Math.random() * 100 + '%';
             particle.style.animationDelay = Math.random() * 15 + 's';
             particle.style.animationDuration = Math.random() * 10 + 15 + 's';
-            if (i % 3 === 0) {
-                particle.style.background = '#E8F4FD';
-            } else if (i % 3 === 1) {
-                particle.style.background = '#B3D9F2';
-            }
+            particle.style.background = '#C9A84C';
             particlesContainer.appendChild(particle);
         }
 
