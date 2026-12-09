@@ -307,6 +307,13 @@
             overflow: hidden;
         }
 
+        .hero-white-bg {
+            position: absolute;
+            inset: 0;
+            background: #FFFFFF;
+            z-index: 0;
+        }
+
         .hero-video {
             position: absolute;
             top: 50%;
@@ -317,7 +324,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            z-index: 0;
+            z-index: 1;
             opacity: 0.85;
         }
 
@@ -1520,6 +1527,9 @@
 
     <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-title">
+        <!-- White background image -->
+        <div class="hero-white-bg" aria-hidden="true"></div>
+
         <!-- Background Video -->
         <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
             <source src="motionsites-background-4b1fcae8.mp4" type="video/mp4">
