@@ -1070,6 +1070,29 @@
             transition: all 0.3s ease;
         }
 
+        .trade-video {
+            position: relative;
+            margin-top: 48px;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            background: var(--text-dark);
+        }
+
+        .trade-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .trade-video-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 27, 36, 0.45);
+            pointer-events: none;
+        }
+
         .trade-content .contact-card:hover {
             box-shadow: 0 20px 60px var(--shadow-soft);
             border-color: rgba(201, 168, 76, 0.3);
@@ -1926,6 +1949,14 @@
                             </svg>
                         </a>
                     </div>
+                </div>
+
+                <!-- Background Video -->
+                <div class="trade-video" role="presentation">
+                    <video autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-label="HILLS Artesian Spring Water - trade video">
+                        <source src="motionsites-background-9971b8e4.mp4" type="video/mp4">
+                    </video>
+                    <div class="trade-video-overlay" aria-hidden="true"></div>
                 </div>
             </div>
         </div>
