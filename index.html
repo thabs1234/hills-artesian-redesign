@@ -492,10 +492,62 @@
                                                 }
 
                         .hero-image {
-                            display: block;
-                            height: auto;
-                            margin: 0 auto;
-                        }
+                                                    display: block;
+                                                    height: auto;
+                                                    margin: 0 auto;
+                                                }
+
+                                                /* Clean white hero with the product image */
+                                                .hero.hero-wide {
+                                                                            display: flex;
+                                                                            flex-direction: column;
+                                                                            align-items: center;
+                                                                            justify-content: flex-start;
+                                                                            gap: 24px;
+                                                                            padding: 48px 24px 36px;
+                                                                        }
+
+                                                .hero.hero-wide .hero-content {
+                                                    max-width: 900px;
+                                                }
+
+                                                .hero.hero-wide .hero-kicker {
+                                                    margin: 0 0 14px;
+                                                    color: #6b747b;
+                                                    font-size: 0.78rem;
+                                                    font-weight: 700;
+                                                    letter-spacing: 0.18em;
+                                                    text-transform: uppercase;
+                                                }
+
+                                                .hero.hero-wide .hero-content h1 {
+                                                    margin: 0 0 18px;
+                                                    color: #0d1b24;
+                                                    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+                                                    text-shadow: none;
+                                                }
+
+                                                .hero.hero-wide .hero-tagline {
+                                                    max-width: 620px;
+                                                    margin: 0 auto;
+                                                    color: #465057;
+                                                    font-size: clamp(1rem, 2vw, 1.2rem);
+                                                    line-height: 1.7;
+                                                    text-shadow: none;
+                                                }
+
+                                                .hero.hero-wide .hero-wide-stage {
+                                                    width: min(100%, 520px);
+                                                }
+
+                                                .hero.hero-wide .hero-wide-stage .hero-image.hero-product {
+                                                                            display: block;
+                                                                            width: auto;
+                                                                            max-width: 100%;
+                                                                            max-height: 45vh;
+                                                                            height: auto;
+                                                                            margin: 0 auto;
+                                                                        }
 
 
         /* Navigation */
@@ -1746,13 +1798,17 @@
 
                 <!-- Hero Section / Home Page -->
                     <section class="hero hero-wide" aria-label="HILLS Artesian Spring Water home page">
-                                            <h1 class="visually-hidden">HILLS Artesian Spring Water</h1>
-                                            <div class="hero-wide-stage">
-                                                <img src="home-hero.jpg"
-                                                     alt="HILLS Artesian Spring Water. Sourced from a natural aquifer beneath the volcanic rock of Malelane, Mpumalanga. Premium still and sparkling water for South African hospitality and retail."
-                                                     width="1183" height="744" class="hero-image">
-                                            </div>
-                                        </section>
+                                                                <div class="hero-content">
+                                                                    <p class="hero-kicker">HILLS Artesian Spring Water</p>
+                                                                    <h1>Naturally Pure.<br>Simply Refreshing.</h1>
+                                                                    <p class="hero-tagline">Sourced from a natural aquifer beneath the volcanic rock of Malelane, Mpumalanga.</p>
+                                                                </div>
+                                                                <div class="hero-wide-stage">
+                                                                    <img src="hero-product.jpg"
+                                                                         alt="HILLS Artesian Spring Water bottle. Sourced from a natural aquifer beneath the volcanic rock of Malelane, Mpumalanga."
+                                                                         width="540" height="1200" class="hero-image hero-product">
+                                                                </div>
+                                                            </section>
 
                     <section class="hero hero-banner" aria-label="HILLS Artesian Spring Water bottle">
                                             <div class="hero-banner-stage">
