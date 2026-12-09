@@ -534,7 +534,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 132px;
+            height: 164px;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
@@ -1214,16 +1214,18 @@
             flex-direction: column;
             align-items: stretch;
             justify-content: flex-end;
-            gap: 10px;
+            gap: 12px;
             line-height: 0;
             height: 100%;
+            width: 300px;
+            max-width: 100%;
         }
 
         .logo-asset {
             display: block;
             width: 100%;
-            max-width: 320px;
-            height: 66px;
+            max-width: none;
+            height: 84px;
             object-fit: contain;
             background: var(--white);
             border-radius: 12px;
@@ -1373,21 +1375,32 @@
 
         @media (max-width: 768px) {
             .nav-inner {
-                height: 112px;
+                height: 128px;
+            }
+
+            .nav > .nav-menu,
+            .nav-overlay {
+                top: 128px;
+            }
+
+            .nav-overlay {
+                max-height: calc(100vh - 128px);
+            }
+            .logo-lockup {
+                width: 220px;
             }
             .logo-img {
-                height: 40px;
+                height: 36px;
             }
             .logo-asset {
-                height: 44px;
-                max-width: 220px;
+                height: 56px;
             }
             .logo-lockup {
                 gap: 4px;
             }
             .nav > .nav-menu {
                 position: fixed;
-                top: 112px;
+                top: 164px;
                 left: 0;
                 right: 0;
                 background: var(--white);
@@ -1484,7 +1497,7 @@
             .nav-overlay {
                 display: block;
                 position: fixed;
-                top: 112px;
+                top: 164px;
                 left: 0;
                 right: 0;
                 background: var(--white);
@@ -1494,7 +1507,7 @@
                 transition: all 0.3s ease;
                 padding: 12px 16px 20px;
                 overflow-y: auto;
-                max-height: calc(100vh - 112px);
+                max-height: calc(100vh - 164px);
                 box-shadow: 0 10px 40px var(--shadow-soft);
                 border-bottom: 1px solid var(--mid-gray);
             }
