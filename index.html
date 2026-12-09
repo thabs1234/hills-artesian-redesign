@@ -1219,6 +1219,7 @@
             height: 100%;
             width: 300px;
             max-width: 100%;
+            flex: 0 0 auto;
         }
 
         .logo-asset {
@@ -1378,7 +1379,9 @@
                 height: 128px;
             }
 
-            .nav > .nav-menu,
+            .nav > .nav-menu {
+                top: 128px;
+            }
             .nav-overlay {
                 top: 128px;
             }
@@ -1388,6 +1391,7 @@
             }
             .logo-lockup {
                 width: 220px;
+                flex: 0 0 auto;
             }
             .logo-img {
                 height: 36px;
@@ -1400,7 +1404,7 @@
             }
             .nav > .nav-menu {
                 position: fixed;
-                top: 164px;
+                top: 128px;
                 left: 0;
                 right: 0;
                 background: var(--white);
@@ -1497,7 +1501,7 @@
             .nav-overlay {
                 display: block;
                 position: fixed;
-                top: 164px;
+                top: 128px;
                 left: 0;
                 right: 0;
                 background: var(--white);
