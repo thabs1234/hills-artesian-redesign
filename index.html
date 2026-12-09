@@ -57,6 +57,20 @@
         }
 
         /* ===== 3D Spinning Bottle Component ===== */
+        .product-img {
+            width: 100%;
+            height: 240px;
+            object-fit: contain;
+            background: var(--light-gray);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            transition: transform 0.4s ease;
+        }
+
+        .water-card:hover .product-img {
+            transform: scale(1.04);
+        }
+
         .bottle-3d {
             position: relative;
             width: 80px;
@@ -654,15 +668,12 @@
             z-index: 2;
         }
 
-        .about-image .about-3d-bottles {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            transform-style: preserve-3d;
-            animation: sceneFloat 6s ease-in-out infinite;
+        .about-bottle-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 24px;
+            box-sizing: border-box;
         }
 
         @keyframes sceneFloat {
@@ -1618,53 +1629,7 @@
                     </div>
                 </div>
                 <div class="about-image" aria-hidden="true">
-                    <div class="about-3d-bottles">
-                        <div class="bottle-3d bottle-3d--small">
-                            <div class="bottle-scene">
-                                <div class="bottle-face bottle-face--front">
-                                    <div class="bottle-water"></div>
-                                    <div class="bottle-label">HILLS<br>Artesian</div>
-                                </div>
-                                <div class="bottle-face bottle-face--back">
-                                    <div class="bottle-water"></div>
-                                    <div class="bottle-label">HILLS<br>Artesian</div>
-                                </div>
-                                <div class="bottle-face bottle-face--left"></div>
-                                <div class="bottle-face bottle-face--right"></div>
-                            </div>
-                            <div class="bottle-cap">330</div>
-                        </div>
-                        <div class="bottle-3d bottle-3d--large">
-                            <div class="bottle-scene">
-                                <div class="bottle-face bottle-face--front">
-                                    <div class="bottle-water"></div>
-                                    <div class="bottle-label">HILLS<br>Artesian</div>
-                                </div>
-                                <div class="bottle-face bottle-face--back">
-                                    <div class="bottle-water"></div>
-                                    <div class="bottle-label">HILLS<br>Artesian</div>
-                                </div>
-                                <div class="bottle-face bottle-face--left"></div>
-                                <div class="bottle-face bottle-face--right"></div>
-                            </div>
-                            <div class="bottle-cap">500</div>
-                        </div>
-                        <div class="bottle-3d bottle-3d--small">
-                            <div class="bottle-scene">
-                                <div class="bottle-face bottle-face--front">
-                                    <div class="bottle-water"></div>
-                                    <div class="bottle-label">HILLS<br>Artesian</div>
-                                </div>
-                                <div class="bottle-face bottle-face--back">
-                                    <div class="bottle-water"></div>
-                                    <div class="bottle-label">HILLS<br>Artesian</div>
-                                </div>
-                                <div class="bottle-face bottle-face--left"></div>
-                                <div class="bottle-face bottle-face--right"></div>
-                            </div>
-                            <div class="bottle-cap">1L</div>
-                        </div>
-                    </div>
+                    <img src="bottle5.jpg" alt="HILLS Artesian Spring Water bottles" class="about-bottle-img" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1681,21 +1646,7 @@
             <div class="water-grid">
                 <!-- 330ml -->
                 <article class="water-card">
-                    <div class="bottle-3d bottle-3d--small" style="height: 140px;">
-                        <div class="bottle-scene">
-                            <div class="bottle-face bottle-face--front">
-                                <div class="bottle-water" style="height: 70%;"></div>
-                                <div class="bottle-label">HILLS<br>Artesian</div>
-                            </div>
-                            <div class="bottle-face bottle-face--back">
-                                <div class="bottle-water" style="height: 70%;"></div>
-                                <div class="bottle-label">HILLS<br>Artesian</div>
-                            </div>
-                            <div class="bottle-face bottle-face--left"></div>
-                            <div class="bottle-face bottle-face--right"></div>
-                        </div>
-                        <div class="bottle-cap">330</div>
-                    </div>
+                    <img src="bottle1.jpg" alt="HILLS 330ml Glass Bottle" class="product-img" loading="lazy">
                     <h3>330ml Glass Bottle</h3>
                     <p class="description">Perfect for on-the-go refreshment. Elegant glass packaging preserves the pure taste of our artesian spring water.</p>
                     <div class="specs">
@@ -1713,21 +1664,7 @@
 
                 <!-- 500ml -->
                 <article class="water-card">
-                    <div class="bottle-3d bottle-3d--large">
-                        <div class="bottle-scene">
-                            <div class="bottle-face bottle-face--front">
-                                <div class="bottle-water" style="height: 75%;"></div>
-                                <div class="bottle-label">HILLS<br>Artesian</div>
-                            </div>
-                            <div class="bottle-face bottle-face--back">
-                                <div class="bottle-water" style="height: 75%;"></div>
-                                <div class="bottle-label">HILLS<br>Artesian</div>
-                            </div>
-                            <div class="bottle-face bottle-face--left"></div>
-                            <div class="bottle-face bottle-face--right"></div>
-                        </div>
-                        <div class="bottle-cap">500</div>
-                    </div>
+                    <img src="bottle2.jpg" alt="HILLS 500ml Glass Bottle" class="product-img" loading="lazy">
                     <h3>500ml Glass Bottle</h3>
                     <p class="description">Our most popular size. Ideal for daily hydration at home, office, or gym. Naturally filtered through volcanic rock.</p>
                     <div class="specs">
@@ -1745,21 +1682,7 @@
 
                 <!-- 1L -->
                 <article class="water-card">
-                    <div class="bottle-3d bottle-3d--large">
-                        <div class="bottle-scene">
-                            <div class="bottle-face bottle-face--front">
-                                <div class="bottle-water" style="height: 80%;"></div>
-                                <div class="bottle-label">HILLS<br>Artesian</div>
-                            </div>
-                            <div class="bottle-face bottle-face--back">
-                                <div class="bottle-water" style="height: 80%;"></div>
-                                <div class="bottle-label">HILLS<br>Artesian</div>
-                            </div>
-                            <div class="bottle-face bottle-face--left"></div>
-                            <div class="bottle-face bottle-face--right"></div>
-                        </div>
-                        <div class="bottle-cap">1L</div>
-                    </div>
+                    <img src="bottle3.jpg" alt="HILLS 1L Glass Bottle" class="product-img" loading="lazy">
                     <h3>1L Glass Bottle</h3>
                     <p class="description">Perfect for sharing at the table. Generous 1-liter format keeps everyone refreshed with pure artesian spring water.</p>
                     <div class="specs">
@@ -1777,21 +1700,7 @@
 
                 <!-- 5L -->
                 <article class="water-card">
-                    <div class="bottle-3d" style="transform: scale(1.2);">
-                        <div class="bottle-scene" style="transform: rotateY(0deg);">
-                            <div class="bottle-face bottle-face--front" style="width: 120px; height: 240px; transform: rotateY(0deg) translateZ(60px); background: linear-gradient(180deg, #FFFFFF 0%, #F0F7FC 60%, #E8F4FD 100%); border: 2px solid #D0E8F5; border-radius: 8px 8px 16px 16px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 20px; box-shadow: inset -10px 0 16px rgba(0, 0, 0, 0.05);">
-                                <div class="bottle-water" style="width: 100%; height: 70%; bottom: 0; background: linear-gradient(180deg, #B3D9F2 0%, #8CC8E8 100%); border-radius: 0 0 14px 14px; opacity: 0.85; position: absolute;"></div>
-                                <div class="bottle-label" style="width: 100px; height: 70px; top: 50px; font-size: 10px;">HILLS<br>Artesian</div>
-                            </div>
-                            <div class="bottle-face bottle-face--back" style="width: 120px; height: 240px; transform: rotateY(180deg) translateZ(60px); background: linear-gradient(180deg, #F8F8F8 0%, #F0F7FC 60%, #E8F4FD 100%); border: 2px solid #D0E8F5; border-radius: 8px 8px 16px 16px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 20px; box-shadow: inset 10px 0 16px rgba(0, 0, 0, 0.05);">
-                                <div class="bottle-water" style="width: 100%; height: 70%; bottom: 0; background: linear-gradient(180deg, #B3D9F2 0%, #8CC8E8 100%); border-radius: 0 0 14px 14px; opacity: 0.85; position: absolute;"></div>
-                                <div class="bottle-label" style="width: 100px; height: 70px; top: 50px; font-size: 10px;">HILLS<br>Artesian</div>
-                            </div>
-                            <div class="bottle-face bottle-face--left" style="width: 120px; height: 240px; transform: rotateY(-90deg) translateZ(60px); background: #E8F4FD; border: 2px solid #D0E8F5; border-radius: 8px; opacity: 0.9;"></div>
-                            <div class="bottle-face bottle-face--right" style="width: 120px; height: 240px; transform: rotateY(90deg) translateZ(60px); background: #E8F4FD; border: 2px solid #D0E8F5; border-radius: 8px; opacity: 0.9;"></div>
-                        </div>
-                        <div class="bottle-cap" style="width: 80px; height: 30px; top: -30px; left: 20px; font-size: 12px;">5L</div>
-                    </div>
+                    <img src="bottle4.jpg" alt="HILLS 5L Box" class="product-img" loading="lazy">
                     <h3>5L Box</h3>
                     <p class="description">Eco-friendly box format for home and office dispensing. Less plastic, same pure volcanic-filtered spring water.</p>
                     <div class="specs">
