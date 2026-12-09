@@ -336,18 +336,15 @@
             overflow: hidden;
         }
 
-        .hero-video {
+        .hero-bg-img {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            min-width: 100%;
-            min-height: 100%;
             width: 100%;
             height: 100%;
             object-fit: cover;
             z-index: 1;
-            opacity: 1;
         }
 
         .hero::after {
@@ -1610,17 +1607,9 @@
         </ul>
     </div>
 
-    <!-- Range Banner -->
-    <section class="range-banner" aria-label="Premium Artesian Water Range">
-        <img src="range-banner.jpg" alt="HILLS Artesian Spring Water - Premium Artesian Water Range" loading="eager" fetchpriority="high">
-    </section>
-
     <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-title">
-        <!-- Background Video -->
-        <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-            <source src="motionsites-background-4b1fcae8.mp4" type="video/mp4">
-        </video>
+        <img class="hero-bg-img" src="range-banner.jpg" alt="HILLS Artesian Spring Water - Premium Artesian Water Range" aria-hidden="true">
 
         <!-- Background 3D Bottles -->
         <div class="hero-bottles" aria-hidden="true">
