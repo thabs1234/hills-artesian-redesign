@@ -13,11 +13,12 @@
         :root {
             --primary: #00604e;
             --accent: #00a884;
-            --ice: #e8f5f0;
+            --ice: #f0f7f4;
             --dark: #0a1814;
-            --text-dark: #1A1A1A;
-            --text-muted: #5a6e67;
-            --bg: #f4f8f6;
+            --text-dark: #12241e;
+            --text-muted: #526860;
+            --bg-white: #ffffff;
+            --surface: #fafdfc;
         }
 
         * {
@@ -32,7 +33,7 @@
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg);
+            background-color: var(--bg-white);
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
@@ -50,9 +51,9 @@
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(0, 96, 78, 0.1);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 96, 78, 0.08);
             transition: all 0.3s ease;
         }
 
@@ -98,92 +99,97 @@
             padding: 12px 28px;
             border-radius: 50px;
             font-weight: 600;
-            transition: transform 0.2s, background 0.2s;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
             display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 96, 78, 0.2);
         }
 
         .cta-btn:hover {
             background: var(--accent);
             transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 168, 132, 0.3);
         }
 
-        /* Hero Section with 3D Canvas & Video Background */
+        /* Pure White 3D Hero Section */
         .hero {
             position: relative;
             height: 100vh;
-            min-height: 700px;
+            min-height: 750px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background: var(--dark);
+            background: linear-gradient(180deg, #ffffff 0%, #f4f9f7 100%);
         }
 
-        .hero-video {
+        #hero-canvas {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            opacity: 0.45;
             z-index: 1;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, rgba(10,24,20,0.4) 0%, rgba(10,24,20,0.85) 100%);
-            z-index: 2;
-        }
-
-        #canvas-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 3;
-            pointer-events: none;
         }
 
         .hero-content {
             position: relative;
-            z-index: 4;
+            z-index: 2;
             text-align: center;
             max-width: 950px;
             padding: 0 24px;
-            color: white;
+            color: var(--text-dark);
         }
 
         .hero-tag {
-            letter-spacing: 5px;
+            letter-spacing: 6px;
             text-transform: uppercase;
             font-size: 0.9rem;
-            color: var(--accent);
+            color: var(--primary);
             margin-bottom: 20px;
             display: block;
+            font-weight: 600;
         }
 
         .hero-title {
-            font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+            font-size: clamp(3rem, 6vw, 5.5rem);
             font-weight: 700;
             line-height: 1.15;
             margin-bottom: 25px;
-            color: #ffffff;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            color: var(--primary);
+            letter-spacing: -0.5px;
         }
 
         .hero-subtitle {
-            font-size: clamp(1.05rem, 1.8vw, 1.3rem);
-            font-weight: 300;
-            color: #d1dcd7;
-            max-width: 680px;
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            font-weight: 400;
+            color: var(--text-muted);
+            max-width: 700px;
             margin: 0 auto 40px;
             line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .secondary-btn:hover {
+            background: var(--ice);
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
         /* General Sections */
@@ -216,14 +222,14 @@
 
         .section-title {
             font-size: 2.8rem;
-            color: var(--dark);
+            color: var(--text-dark);
             margin-bottom: 20px;
             line-height: 1.25;
         }
 
         /* Story Section */
         .story-section {
-            background: white;
+            background: var(--bg-white);
         }
 
         .story-grid {
@@ -234,16 +240,17 @@
         }
 
         .story-card {
-            background: var(--ice);
+            background: var(--surface);
             padding: 50px;
             border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0,96,78,0.05);
-            border: 1px solid rgba(0,96,78,0.08);
-            transition: transform 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 96, 78, 0.04);
+            border: 1px solid rgba(0, 96, 78, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .story-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px rgba(0, 96, 78, 0.08);
         }
 
         .story-card h3 {
@@ -261,7 +268,7 @@
 
         /* Products Showcase */
         .products-section {
-            background: var(--bg);
+            background: #f7faf8;
         }
 
         .products-grid {
@@ -273,26 +280,25 @@
 
         .product-card {
             background: white;
-            border-radius: 20px;
+            border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
             border: 1px solid rgba(0,96,78,0.08);
         }
 
         .product-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,96,78,0.12);
+            box-shadow: 0 20px 45px rgba(0,96,78,0.12);
         }
 
         .product-image-wrap {
-            height: 340px;
-            background: radial-gradient(circle, #ffffff 0%, #e8f5f0 100%);
+            height: 350px;
+            background: radial-gradient(circle, #ffffff 0%, #edf7f3 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 30px;
-            position: relative;
         }
 
         .product-image-wrap img {
@@ -314,7 +320,7 @@
             font-family: 'Cinzel', serif;
             font-size: 1.25rem;
             font-weight: 600;
-            color: var(--dark);
+            color: var(--text-dark);
             margin-bottom: 10px;
         }
 
@@ -341,8 +347,8 @@
 
         /* Trade & Contact Section */
         .trade-section {
-            background: var(--dark);
-            color: white;
+            background: var(--surface);
+            border-top: 1px solid rgba(0,96,78,0.08);
             text-align: center;
         }
 
@@ -354,43 +360,43 @@
         .trade-content h2 {
             font-size: 2.8rem;
             margin-bottom: 20px;
-            color: #ffffff;
+            color: var(--primary);
         }
 
         .trade-content p {
-            color: #a3b8b0;
+            color: var(--text-muted);
             font-size: 1.15rem;
             margin-bottom: 40px;
         }
 
         .contact-box {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.12);
+            background: white;
+            border: 1px solid rgba(0,96,78,0.12);
             padding: 40px 50px;
-            border-radius: 20px;
+            border-radius: 24px;
             display: inline-block;
-            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0,96,78,0.05);
         }
 
         .contact-email {
             font-size: 1.4rem;
-            color: var(--accent);
-            font-weight: 600;
+            color: var(--primary);
+            font-weight: 700;
             margin-bottom: 12px;
         }
 
         .contact-instagram {
-            color: #d1dcd7;
+            color: var(--text-muted);
             font-size: 1.05rem;
         }
 
         footer {
-            background: #050d0a;
-            color: #7a948c;
+            background: white;
+            color: var(--text-muted);
             text-align: center;
             padding: 40px 0;
             font-size: 0.9rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(0,96,78,0.08);
         }
 
         @media(max-width: 900px) {
@@ -416,16 +422,15 @@
     </header>
 
     <section class="hero">
-        <video autoplay muted loop playsinline class="hero-video">
-            <source src="motionsites-background-4b1fcae8.mp4" type="video/mp4">
-        </video>
-        <div class="hero-overlay"></div>
-        <div id="canvas-container"></div>
+        <canvas id="hero-canvas"></canvas>
         <div class="hero-content">
-            <span class="hero-tag">Premium Artesian Spring Water</span>
+            <span class="hero-tag">Pure Artesian Spring Water</span>
             <h1 class="hero-title">Pure in Origin.<br>Refreshing by Nature.</h1>
             <p class="hero-subtitle">Born from nature and sourced from a natural aquifer beneath the ancient volcanic rocks of Malelani, Mpumalanga.</p>
-            <a href="#products" class="cta-btn" style="padding: 16px 40px; font-size: 1.1rem;">Explore Collection</a>
+            <div class="hero-actions">
+                <a href="#products" class="cta-btn" style="padding: 16px 40px; font-size: 1.1rem;">Explore Collection</a>
+                <a href="#story" class="secondary-btn">Our Origin</a>
+            </div>
         </div>
     </section>
 
@@ -520,7 +525,7 @@
     <section id="trade" class="section trade-section">
         <div class="container">
             <div class="trade-content">
-                <span class="section-tag" style="color: var(--accent);">Partnerships</span>
+                <span class="section-tag">Partnerships</span>
                 <h2>Trade Enquiries</h2>
                 <p>Direct all trade, retail, and hospitality distribution inquiries to our team.</p>
                 <div class="contact-box">
@@ -537,61 +542,130 @@
         </div>
     </footer>
 
+    <!-- Three.js Pure White 3D Water Automation Script -->
     <script>
-        // Three.js 3D Floating Particle Atmosphere
-        const container = document.getElementById('canvas-container');
+        const canvas = document.getElementById('hero-canvas');
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        scene.background = new THREE.Color(0xffffff);
 
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0, 5);
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        container.appendChild(renderer.domElement);
 
-        const particlesGeometry = new THREE.BufferGeometry();
-        const particlesCount = 800;
-        const posArray = new Float32Array(particlesCount * 3);
+        // Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
 
-        for(let i = 0; i < particlesCount * 3; i++) {
-            posArray[i] = (Math.random() - 0.5) * 12;
-        }
+        const dirLight1 = new THREE.DirectionalLight(0x00a884, 0.6);
+        dirLight1.position.set(5, 10, 7);
+        scene.add(dirLight1);
 
-        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const dirLight2 = new THREE.DirectionalLight(0x80d8c3, 0.4);
+        dirLight2.position.set(-5, -5, -5);
+        scene.add(dirLight2);
 
-        const particlesMaterial = new THREE.PointsMaterial({
-            size: 0.025,
-            color: 0x00a884,
+        // 3D Animated Liquid Surface Wave Mesh
+        const geometry = new THREE.PlaneGeometry(16, 10, 64, 64);
+        const material = new THREE.MeshPhongMaterial({
+            color: 0xeef9f6,
+            emissive: 0x00604e,
+            emissiveIntensity: 0.05,
+            specular: 0x00a884,
+            shininess: 90,
+            wireframe: false,
             transparent: true,
-            opacity: 0.8
+            opacity: 0.65,
+            flatShading: true
         });
 
-        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-        scene.add(particlesMesh);
+        const waveMesh = new THREE.Mesh(geometry, material);
+        waveMesh.rotation.x = -Math.PI / 3;
+        waveMesh.position.y = -1.2;
+        scene.add(waveMesh);
 
-        camera.position.z = 3;
+        // 3D Floating Pure Water Droplet Particles
+        const dropletCount = 180;
+        const dropletGroup = new THREE.Group();
+        const sphereGeo = new THREE.SphereGeometry(0.06, 16, 16);
+        const sphereMat = new THREE.MeshPhysicalMaterial({
+            color: 0x00a884,
+            transmission: 0.9,
+            opacity: 1,
+            transparent: true,
+            roughness: 0.1,
+            ior: 1.33,
+            reflectivity: 0.9
+        });
 
+        const droplets = [];
+        for (let i = 0; i < dropletCount; i++) {
+            const droplet = new THREE.Mesh(sphereGeo, sphereMat);
+            const scale = 0.4 + Math.random() * 1.2;
+            droplet.scale.set(scale, scale, scale);
+            droplet.position.set(
+                (Math.random() - 0.5) * 12,
+                (Math.random() - 0.5) * 6,
+                (Math.random() - 0.5) * 4
+            );
+            droplet.userData = {
+                speedY: 0.003 + Math.random() * 0.008,
+                initialY: droplet.position.y,
+                amplitude: 0.2 + Math.random() * 0.5,
+                frequency: 1 + Math.random() * 2
+            };
+            dropletGroup.add(droplet);
+            droplets.push(droplet);
+        }
+        scene.add(dropletGroup);
+
+        // Interactive Mouse Tracking
         let mouseX = 0;
         let mouseY = 0;
-
-        document.addEventListener('mousemove', (event) => {
-            mouseX = (event.clientX / window.innerWidth - 0.5) * 0.5;
-            mouseY = (event.clientY / window.innerHeight - 0.5) * 0.5;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 0.4;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 0.4;
         });
 
+        // Animation Loop
         const clock = new THREE.Clock();
+        const posAttribute = geometry.attributes.position;
 
         function animate() {
             requestAnimationFrame(animate);
-            const elapsedTime = clock.getElapsedTime();
+            const t = clock.getElapsedTime();
 
-            particlesMesh.rotation.y = elapsedTime * 0.04 + mouseX;
-            particlesMesh.rotation.x = elapsedTime * 0.02 + mouseY;
+            // Animate 3D Water Waves
+            for (let i = 0; i < posAttribute.count; i++) {
+                const u = posAttribute.getX(i);
+                const v = posAttribute.getY(i);
+                const z = Math.sin(u * 1.2 + t * 1.5) * 0.25 + Math.cos(v * 1.5 + t * 1.2) * 0.25;
+                posAttribute.setZ(i, z);
+            }
+            posAttribute.needsUpdate = true;
+
+            // Animate Water Droplets
+            droplets.forEach((d) => {
+                d.position.y += d.userData.speedY;
+                d.position.x += Math.sin(t * d.userData.frequency) * 0.002;
+                if (d.position.y > 4) {
+                    d.position.y = -3.5;
+                }
+            });
+
+            // Smooth Mouse Tilt
+            camera.position.x += (mouseX - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
 
             renderer.render(scene, camera);
         }
 
         animate();
 
+        // Responsive Resize
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
