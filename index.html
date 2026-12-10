@@ -3,2352 +3,600 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HILLS Artesian Spring Water - Naturally Pure. Simply Refreshing.</title>
+    <title>HILLS Artesian Spring Water — Naturally Pure. Simply Refreshing.</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;450;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --white: #FFFFFF;
-            --off-white: #FAFAFA;
-            --light-gray: #F5F5F5;
-            --mid-gray: #E0E0E0;
-            --dark-gray: #757575;
+            --primary: #00604e;
+            --accent: #00a884;
+            --ice: #e8f5f0;
+            --dark: #0a1814;
             --text-dark: #1A1A1A;
-            --text-medium: #333333;
-            --accent-gold: #C9A84C;
-            --accent-gold-dark: #B8963A;
-            --volcanic-rock: #4A4A4A;
-            --shadow-soft: rgba(0, 0, 0, 0.06);
-            --shadow-medium: rgba(0, 0, 0, 0.1);
-            --glass-blue: #E8F4FD;
-            --water-blue: #B3D9F2;
+            --text-muted: #5a6e67;
+            --bg: #f4f8f6;
         }
 
         * {
-                    margin: 0;
-                    padding: 0;
-                    box-sizing: border-box;
-                }
-
-                .visually-hidden {
-                    position: absolute;
-                    width: 1px;
-                    height: 1px;
-                    padding: 0;
-                    margin: -1px;
-                    overflow: hidden;
-                    clip: rect(0, 0, 0, 0);
-                    white-space: nowrap;
-                    border: 0;
-                }
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         html {
             scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            font-weight: 450;
-            background-color: var(--white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
             color: var(--text-dark);
             line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        h1, h2, h3, h4 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            line-height: 1.3;
+        h1, h2, h3, h4, .logo, .section-tag, .hero-tag {
+            font-family: 'Cinzel', serif;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* ===== 3D Spinning Bottle Component ===== */
-        .product-img {
-            width: 100%;
-            height: 240px;
-            object-fit: contain;
-            background: var(--light-gray);
-            border-radius: 12px;
-            margin-bottom: 24px;
-            transition: transform 0.4s ease;
-        }
-
-        .water-card:hover .product-img {
-            transform: scale(1.04);
-        }
-
-        .bottle-3d {
-            position: relative;
-            width: 80px;
-            height: 160px;
-            margin: 0 auto 24px;
-            perspective: 600px;
-        }
-
-        .bottle-3d .bottle-scene {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            animation: bottleSpin 8s linear infinite;
-        }
-
-        .bottle-3d:hover .bottle-scene {
-            animation-play-state: paused;
-            transform: rotateY(180deg);
-        }
-
-        @keyframes bottleSpin {
-            0% { transform: rotateY(0deg); }
-            100% { transform: rotateY(360deg); }
-        }
-
-        .bottle-3d .bottle-face {
-            position: absolute;
-            width: 80px;
-            height: 160px;
+        /* Navigation */
+        header {
+            position: fixed;
             top: 0;
             left: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(0, 96, 78, 0.1);
+            transition: all 0.3s ease;
         }
 
-        .bottle-3d .bottle-face--front {
-            transform: rotateY(0deg) translateZ(40px);
-            background: linear-gradient(180deg, #FFFFFF 0%, #F0F7FC 60%, #E8F4FD 100%);
-            border: 2px solid #D0E8F5;
-            border-radius: 8px 8px 16px 16px;
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
-            justify-content: flex-start;
-            padding-top: 16px;
-            box-shadow: inset -8px 0 16px rgba(0, 0, 0, 0.05);
         }
 
-        .bottle-3d .bottle-face--back {
-            transform: rotateY(180deg) translateZ(40px);
-            background: linear-gradient(180deg, #F8F8F8 0%, #F0F7FC 60%, #E8F4FD 100%);
-            border: 2px solid #D0E8F5;
-            border-radius: 8px 8px 16px 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            padding-top: 16px;
-            box-shadow: inset 8px 0 16px rgba(0, 0, 0, 0.05);
-        }
-
-        .bottle-3d .bottle-face--left {
-            transform: rotateY(-90deg) translateZ(40px);
-            background: #E8F4FD;
-            border: 2px solid #D0E8F5;
-            border-radius: 8px;
-            opacity: 0.9;
-        }
-
-        .bottle-3d .bottle-face--right {
-            transform: rotateY(90deg) translateZ(40px);
-            background: #E8F4FD;
-            border: 2px solid #D0E8F5;
-            border-radius: 8px;
-            opacity: 0.9;
-        }
-
-        .bottle-3d .bottle-cap {
-            position: absolute;
-            width: 48px;
-            height: 24px;
-            top: -24px;
-            left: 16px;
-            background: linear-gradient(180deg, #C9A84C 0%, #B8963A 100%);
-            border-radius: 6px 6px 4px 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
+        .logo {
+            font-size: 1.8rem;
             font-weight: 700;
-            color: #FFFFFF;
-            letter-spacing: 0.5px;
-            z-index: 10;
-            transform: rotateY(0deg);
+            color: var(--primary);
+            letter-spacing: 3px;
+            text-decoration: none;
         }
 
-        .bottle-3d .bottle-water {
-            position: absolute;
-            width: 100%;
-            height: 70%;
-            bottom: 0;
-            background: linear-gradient(180deg, #B3D9F2 0%, #8CC8E8 100%);
-            border-radius: 0 0 14px 14px;
-            opacity: 0.85;
-        }
-
-        .bottle-3d .bottle-label {
-            position: absolute;
-            width: 64px;
-            height: 50px;
-            top: 40px;
-            background: #FFFFFF;
-            border: 1px solid #E0E0E0;
-            border-radius: 4px;
+        .nav-links {
             display: flex;
-            flex-direction: column;
+            gap: 35px;
+            list-style: none;
             align-items: center;
-            justify-content: center;
-            font-size: 8px;
-            font-weight: 700;
-            color: #C9A84C;
-            text-align: center;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
-        .bottle-3d .bottle-label::after {
-            content: '';
-            position: absolute;
-            bottom: 8px;
-            width: 30px;
-            height: 2px;
-            background: #C9A84C;
-            border-radius: 1px;
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
         }
 
-        /* Bottle size variations */
-        .bottle-3d--large {
-            width: 100px;
-            height: 200px;
-        }
-        .bottle-3d--large .bottle-face {
-            width: 100px;
-            height: 200px;
-        }
-        .bottle-3d--large .bottle-face--front {
-            transform: rotateY(0deg) translateZ(50px);
-        }
-        .bottle-3d--large .bottle-face--back {
-            transform: rotateY(180deg) translateZ(50px);
-        }
-        .bottle-3d--large .bottle-face--left {
-            transform: rotateY(-90deg) translateZ(50px);
-        }
-        .bottle-3d--large .bottle-face--right {
-            transform: rotateY(90deg) translateZ(50px);
-        }
-        .bottle-3d--large .bottle-cap {
-            width: 60px;
-            left: 20px;
+        .nav-links a:hover {
+            color: var(--primary);
         }
 
-        .bottle-3d--small {
-            width: 60px;
-            height: 120px;
-        }
-        .bottle-3d--small .bottle-face {
-            width: 60px;
-            height: 120px;
-        }
-        .bottle-3d--small .bottle-face--front {
-            transform: rotateY(0deg) translateZ(30px);
-        }
-        .bottle-3d--small .bottle-face--back {
-            transform: rotateY(180deg) translateZ(30px);
-        }
-        .bottle-3d--small .bottle-face--left {
-            transform: rotateY(-90deg) translateZ(30px);
-        }
-        .bottle-3d--small .bottle-face--right {
-            transform: rotateY(90deg) translateZ(30px);
-        }
-        .bottle-3d--small .bottle-cap {
-            width: 36px;
-            left: 12px;
+        .cta-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.2s;
+            display: inline-block;
         }
 
-        /* Floating animation for bottles */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-12px); }
+        .cta-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
         }
 
-        .bottle-3d {
-            animation: bottleSpin 8s linear infinite, float 3s ease-in-out infinite;
-        }
-
-        .bottle-3d--large {
-            animation-duration: 10s, 3.5s ease-in-out infinite;
-        }
-
-        .bottle-3d--small {
-            animation-duration: 6s, 2.5s ease-in-out infinite;
-        }
-
-        /* Range Banner */
-        .range-banner {
-            width: 100%;
-            line-height: 0;
-            background: var(--white);
-        }
-
-        .range-banner img {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-height: 72vh;
-            object-fit: cover;
-        }
-
-        /* Hero Background Animation */
+        /* Hero Section with 3D Canvas & Video Background */
         .hero {
-            min-height: 100vh;
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 90px 24px 60px;
-            background: #0d1b24;
-            position: relative;
             overflow: hidden;
+            background: var(--dark);
         }
 
         .hero-video {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            min-width: 100%;
-            min-height: 100%;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            opacity: 0.45;
             z-index: 1;
         }
 
-        .hero::after {
-            content: '';
+        .hero-overlay {
             position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.05) 45%, rgba(0, 0, 0, 0.45) 100%);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background:
-                radial-gradient(ellipse at 20% 20%, rgba(201, 168, 76, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(74, 74, 74, 0.04) 0%, transparent 50%);
-            pointer-events: none;
-            animation: heroPulse 8s ease-in-out infinite;
-        }
-
-        @keyframes heroPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        .hero-content {
-            text-align: center;
-            max-width: 800px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 20px;
-            background: var(--light-gray);
-            border-radius: 100px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #FFFFFF;
-            margin-bottom: 32px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(6px);
-            animation: fadeInUp 1s ease 0.2s both;
-        }
-
-        .hero-badge::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--accent-gold);
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.8); }
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 700;
-            line-height: 1.15;
-            color: #FFFFFF;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-            margin-bottom: 24px;
-            letter-spacing: -0.03em;
-            animation: fadeInUp 1s ease 0.4s both;
-        }
-
-        .hero h1 .accent {
-            color: #E8C96B;
-            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
-            display: inline-block;
-            animation: shimmer 4s ease-in-out infinite;
-        }
-
-        @keyframes shimmer {
-            0%, 100% { color: #C9A84C; }
-            50% { color: #E8D48B; }
-        }
-
-        .hero .tagline {
-            font-size: clamp(1.125rem, 2.5vw, 1.375rem);
-            font-weight: 400;
-            color: rgba(255, 255, 255, 0.92);
-            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
-            margin-bottom: 40px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.7;
-            animation: fadeInUp 1s ease 0.6s both;
-        }
-
-        .hero .cta-group {
-                    display: flex;
-                    gap: 16px;
-                    justify-content: center;
-                    flex-wrap: wrap;
-                    animation: fadeInUp 1s ease 0.8s both;
-                }
-
-                /* Hero as a single image (home page) */
-                        .hero.hero-banner {
-                            min-height: 0;
-                            padding: 0;
-                            background: #7f7f7f;
-                        }
-
-                        .hero.hero-banner::before,
-                        .hero.hero-banner::after {
-                            display: none;
-                        }
-
-                        .hero.hero-wide {
-                            min-height: 0;
-                            padding: 0;
-                            background: #FFFFFF;
-                        }
-
-                        .hero.hero-wide::before,
-                        .hero.hero-wide::after {
-                            display: none;
-                        }
-
-                        .hero.hero-wide .hero-image {
-                                                    width: min(100%, 900px);
-                                                    height: auto;
-                                                    margin: 0 auto;
-                                                }
-
-                                                .hero.hero-wide .hero-wide-stage {
-                                                    position: relative;
-                                                    width: min(100%, 900px);
-                                                    margin: 0 auto;
-                                                }
-
-                                                .hero.hero-wide .hero-wide-stage .hero-image {
-                                                    width: 100%;
-                                                    height: auto;
-                                                    margin: 0;
-                                                }
-
-
-
-
-
-                                                .hero.hero-banner .hero-image {
-                                                    width: min(100%, 700px);
-                                                }
-
-                        .hero-image {
-                                                    display: block;
-                                                    height: auto;
-                                                    margin: 0 auto;
-                                                }
-
-                                                /* Clean white hero with the product image */
-                                                .hero.hero-wide {
-                                                                            display: flex;
-                                                                            flex-direction: column;
-                                                                            align-items: center;
-                                                                            justify-content: flex-start;
-                                                                            gap: 24px;
-                                                                            padding: 48px 24px 36px;
-                                                                        }
-
-                                                .hero.hero-wide .hero-content {
-                                                    max-width: 900px;
-                                                }
-
-                                                .hero.hero-wide .hero-kicker {
-                                                    margin: 0 0 14px;
-                                                    color: #6b747b;
-                                                    font-size: 0.78rem;
-                                                    font-weight: 700;
-                                                    letter-spacing: 0.18em;
-                                                    text-transform: uppercase;
-                                                }
-
-                                                .hero.hero-wide .hero-content h1 {
-                                                    margin: 0 0 18px;
-                                                    color: #0d1b24;
-                                                    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-                                                    text-shadow: none;
-                                                }
-
-                                                .hero.hero-wide .hero-tagline {
-                                                    max-width: 620px;
-                                                    margin: 0 auto;
-                                                    color: #465057;
-                                                    font-size: clamp(1rem, 2vw, 1.2rem);
-                                                    line-height: 1.7;
-                                                    text-shadow: none;
-                                                }
-
-                                                .hero.hero-wide .hero-wide-stage {
-                                                    width: min(100%, 520px);
-                                                }
-
-                                                .hero.hero-wide .hero-wide-stage .hero-image.hero-product {
-                                                                            display: block;
-                                                                            width: auto;
-                                                                            max-width: 100%;
-                                                                            max-height: 45vh;
-                                                                            height: auto;
-                                                                            margin: 0 auto;
-                                                                        }
-
-
-        /* Navigation */
-        .nav {
-            position: static;
-            top: auto;
-            left: auto;
-            right: auto;
-            z-index: auto;
-            background: var(--white);
-            border-bottom: 1px solid var(--mid-gray);
-            transition: all 0.3s ease;
-        }
-
-        .nav-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 500px;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* Desktop Navigation */
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-        }
-
-        .nav-item {
-            position: relative;
-        }
-
-        .nav-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 10px 16px;
-            font-size: 0.9375rem;
-            font-weight: 600;
-            color: var(--text-medium);
-            text-decoration: none;
-            border-radius: 8px;
-            transition: color 0.2s ease, background 0.2s ease;
-        }
-
-        .nav-link:hover,
-        .nav-link:focus {
-            color: var(--accent-gold-dark);
-            background: var(--light-gray);
-        }
-
-        .nav-link:focus-visible {
-            outline: 2px solid var(--accent-gold);
-            outline-offset: 2px;
-        }
-
-        .nav-link .chevron {
-            width: 14px;
-            height: 14px;
-            transition: transform 0.2s ease;
-        }
-
-        .nav-item.open .nav-link .chevron {
-            transform: rotate(180deg);
-        }
-
-        .dropdown {
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 0;
-            min-width: 220px;
-            list-style: none;
-            background: var(--white);
-            border: 1px solid var(--mid-gray);
-            border-radius: 12px;
-            box-shadow: 0 20px 50px var(--shadow-soft);
-            padding: 8px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-8px);
-            transition: all 0.2s ease;
-            z-index: 100;
-        }
-
-        .nav-item.open .dropdown {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .dropdown-link {
-            display: block;
-            padding: 12px 16px;
-            font-size: 0.9375rem;
-            color: var(--text-medium);
-            text-decoration: none;
-            border-radius: 8px;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .dropdown-link:hover,
-        .dropdown-link:focus {
-            background: var(--light-gray);
-            color: var(--accent-gold-dark);
-        }
-
-        .dropdown-link:focus-visible {
-            outline: 2px solid var(--accent-gold);
-            outline-offset: 2px;
-        }
-
-        /* Floating Particles */
-        .particles {
-            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none;
-            z-index: 0;
+            background: radial-gradient(circle at center, rgba(10,24,20,0.4) 0%, rgba(10,24,20,0.85) 100%);
+            z-index: 2;
         }
 
-        .particle {
+        #canvas-container {
             position: absolute;
-            background: var(--accent-gold);
-            border-radius: 50%;
-            opacity: 0.3;
-            animation: particleFloat linear infinite;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
         }
 
-        @keyframes particleFloat {
-            0% {
-                transform: translateY(100vh) translateX(0);
-                opacity: 0;
-            }
-            10% { opacity: 0.3; }
-            90% { opacity: 0.3; }
-            100% {
-                transform: translateY(-100vh) translateX(50px);
-                opacity: 0;
-            }
-        }
-
-        /* Section Styles */
-        .section {
-            padding: 100px 0;
+        .hero-content {
             position: relative;
+            z-index: 4;
+            text-align: center;
+            max-width: 950px;
+            padding: 0 24px;
+            color: white;
+        }
+
+        .hero-tag {
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+            font-weight: 300;
+            color: #d1dcd7;
+            max-width: 680px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        /* General Sections */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
         }
 
         .section-header {
             text-align: center;
-            max-width: 700px;
-            margin: 0 auto 60px;
+            max-width: 750px;
+            margin: 0 auto 80px;
         }
 
-        .section-header .subtitle {
-            display: inline-block;
-            padding: 6px 16px;
-            background: var(--light-gray);
-            border-radius: 100px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
+        .section-tag {
+            color: var(--primary);
             text-transform: uppercase;
-            color: var(--accent-gold);
-            border: 1px solid rgba(201, 168, 76, 0.2);
-            margin-bottom: 16px;
-            transition: all 0.3s ease;
+            letter-spacing: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            display: block;
+            font-weight: 600;
         }
 
-        .section-header:hover .subtitle {
-            background: var(--accent-gold);
-            color: var(--white);
-            border-color: var(--accent-gold);
-            transform: scale(1.05);
-        }
-
-        .section-header h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 16px;
-            letter-spacing: -0.02em;
-            transition: color 0.3s ease;
-        }
-
-        .section-header h2:hover {
-            color: var(--accent-gold-dark);
-        }
-
-        .section-header p {
-            font-size: 1.125rem;
-            color: var(--dark-gray);
-            line-height: 1.7;
-        }
-
-        /* About Us Section */
-                .about {
-            background: #FFFFFF;
-        }
-
-        .about-image {
-            background: #FFFFFF;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-content h3 {
-            font-size: clamp(1.75rem, 3vw, 2.25rem);
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 24px;
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
             line-height: 1.25;
         }
 
-        .about-content p {
-            font-size: 1.0625rem;
-            color: var(--text-medium);
+        /* Story Section */
+        .story-section {
+            background: white;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .story-card {
+            background: var(--ice);
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,96,78,0.05);
+            border: 1px solid rgba(0,96,78,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .story-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .story-card p {
+            font-size: 1.05rem;
             line-height: 1.8;
-            margin-bottom: 16px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
         }
 
-        .about-content .highlight {
-            font-weight: 600;
-            color: var(--text-dark);
+        /* Products Showcase */
+        .products-section {
+            background: var(--bg);
         }
 
-        .about-image {
-            position: relative;
-            border-radius: 16px;
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
             overflow: hidden;
-            background: #FFFFFF;
-            aspect-ratio: 4/3;
-            perspective: 800px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(0,96,78,0.08);
         }
 
-        .about-image::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: transparent;
-            pointer-events: none;
-            z-index: 2;
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,96,78,0.12);
         }
 
-        .about-bottle-img {
-            width: 100%;
-            height: 100%;
+        .product-image-wrap {
+            height: 340px;
+            background: radial-gradient(circle, #ffffff 0%, #e8f5f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .product-image-wrap img {
+            max-height: 100%;
+            max-width: 100%;
             object-fit: contain;
-            padding: 24px;
-            box-sizing: border-box;
-        }
-
-        @keyframes sceneFloat {
-            0%, 100% { transform: translateY(0) rotateX(0deg); }
-            50% { transform: translateY(-10px) rotateX(2deg); }
-        }
-
-        .about-image .bottle-3d {
-            animation-delay: 0s, 0s;
-        }
-
-        .about-image .bottle-3d:nth-child(1) {
-            animation-duration: 8s, 3s ease-in-out infinite;
-        }
-
-        .about-image .bottle-3d:nth-child(2) {
-            animation-duration: 10s, 2.5s ease-in-out infinite;
-        }
-
-        .about-image .bottle-3d:nth-child(3) {
-            animation-duration: 12s, 3.5s ease-in-out infinite;
-        }
-
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 40px;
-            padding-top: 40px;
-            border-top: 1px solid var(--mid-gray);
-        }
-
-        .stat-item {
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-4px);
-        }
-
-        .stat-value {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            line-height: 1;
-        }
-
-        .stat-label {
-            font-size: 0.875rem;
-            color: var(--dark-gray);
-            margin-top: 8px;
-            font-weight: 500;
-        }
-
-        /* Our Water Section */
-        .our-water {
-            background: var(--off-white);
-        }
-
-        .water-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        .water-card {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 40px 32px;
-            border: 1px solid var(--mid-gray);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            perspective: 600px;
-        }
-
-        .water-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-dark));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease;
-        }
-
-        .water-card:hover {
-            transform: translateY(-8px) rotateX(5deg);
-            box-shadow: 0 30px 60px var(--shadow-soft);
-            border-color: rgba(201, 168, 76, 0.3);
-        }
-
-        .water-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .water-card .bottle-3d {
             transition: transform 0.5s ease;
         }
 
-        .water-card:hover .bottle-3d {
-            transform: scale(1.2) translateY(-10px);
+        .product-card:hover .product-image-wrap img {
+            transform: scale(1.08) rotate(1deg);
         }
 
-        .water-card .bottle-3d--large {
-            animation-duration: 10s, 3s ease-in-out infinite;
+        .product-info {
+            padding: 30px;
         }
 
-        .water-card .bottle-3d--small {
-            animation-duration: 6s, 2s ease-in-out infinite;
+        .product-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
         }
 
-        .water-card h3 {
-            font-size: 1.375rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 12px;
-            text-align: center;
-        }
-
-        .water-card .description {
-            font-size: 1rem;
-            color: var(--dark-gray);
-            line-height: 1.7;
+        .product-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
             margin-bottom: 20px;
-            text-align: center;
+            line-height: 1.5;
         }
 
-        .water-card .specs {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .spec-item {
+        .product-footer {
             display: flex;
             justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--mid-gray);
-            font-size: 0.9375rem;
-        }
-
-        .spec-item:last-child {
-            border-bottom: none;
-        }
-
-        .spec-label {
-            color: var(--dark-gray);
-        }
-
-        .spec-value {
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        .water-card .price {
-            margin-top: 24px;
-            padding-top: 24px;
-            border-top: 1px solid var(--mid-gray);
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-        }
-
-        .price-amount {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .price-unit {
-            font-size: 1rem;
-            color: var(--dark-gray);
-        }
-
-        .btn-outline {
-            width: 100%;
-            margin-top: 24px;
-            padding: 14px 24px;
-            background: transparent;
-            color: var(--text-dark);
-            border: 1px solid var(--mid-gray);
-        }
-
-        .btn-outline:hover {
-            background: var(--light-gray);
-            border-color: var(--accent-gold);
-            color: var(--accent-gold-dark);
-        }
-
-        /* Why Hills Section */
-        .why-hills {
-            background: var(--white);
-        }
-
-        .difference-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .difference-card {
-            text-align: center;
-            padding: 40px 32px;
-            transition: all 0.3s ease;
-        }
-
-        .difference-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 40px var(--shadow-soft);
-        }
-
-        .difference-card .number {
-            font-family: 'Playfair Display', serif;
-            font-size: 4rem;
-            font-weight: 700;
-            color: rgba(201, 168, 76, 0.15);
-            line-height: 1;
-            margin-bottom: 16px;
-            transition: color 0.3s ease, transform 0.3s ease;
-        }
-
-        .difference-card:hover .number {
-            color: rgba(201, 168, 76, 0.3);
-            transform: scale(1.1);
-        }
-
-        .difference-card .icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 24px;
-            background: var(--light-gray);
-            border-radius: 16px;
-            display: flex;
             align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
+            padding-top: 15px;
+            border-top: 1px solid var(--ice);
         }
 
-        .difference-card:hover .icon {
-            background: var(--accent-gold);
-            transform: rotate(10deg) scale(1.1);
-        }
-
-        .difference-card .icon svg {
-            width: 32px;
-            height: 32px;
-            stroke: var(--accent-gold);
-            transition: stroke 0.3s ease;
-        }
-
-        .difference-card:hover .icon svg {
-            stroke: var(--white);
-        }
-
-        .difference-card h3 {
-            font-size: 1.375rem;
+        .product-price {
+            font-size: 1.3rem;
             font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 12px;
+            color: var(--primary);
         }
 
-        .difference-card p {
-            font-size: 1rem;
-            color: var(--dark-gray);
-            line-height: 1.7;
-        }
-
-        /* Trade Enquiries Section */
-        .trade-enquiries {
-            background: var(--off-white);
+        /* Trade & Contact Section */
+        .trade-section {
+            background: var(--dark);
+            color: white;
+            text-align: center;
         }
 
         .trade-content {
-            max-width: 600px;
+            max-width: 750px;
             margin: 0 auto;
-            text-align: center;
         }
 
-        .trade-content .contact-card {
-            background: var(--white);
-            border: 1px solid var(--mid-gray);
-            border-radius: 16px;
-            padding: 48px 40px;
-            margin-top: 32px;
-            transition: all 0.3s ease;
+        .trade-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #ffffff;
         }
 
-        .trade-video {
-            position: relative;
-            margin-top: 48px;
-            border-radius: 16px;
-            overflow: hidden;
-            aspect-ratio: 16 / 9;
-            background: var(--text-dark);
-        }
-
-        .trade-video video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .trade-video-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(13, 27, 36, 0.45);
-            pointer-events: none;
-        }
-
-        .trade-content .contact-card:hover {
-            box-shadow: 0 20px 60px var(--shadow-soft);
-            border-color: rgba(201, 168, 76, 0.3);
-        }
-
-        .trade-content .contact-icon {
-            width: 72px;
-            height: 72px;
-            margin: 0 auto 24px;
-            background: var(--light-gray);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            animation: bounceIcon 2s ease-in-out infinite;
-        }
-
-        @keyframes bounceIcon {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .trade-content .contact-icon svg {
-            width: 36px;
-            height: 36px;
-            stroke: var(--accent-gold);
-        }
-
-        .trade-content h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 16px;
-        }
-
-        .trade-content .contact-email {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            text-decoration: none;
-            margin-bottom: 24px;
-            transition: color 0.2s ease;
-        }
-
-        .trade-content .contact-email:hover {
-            color: var(--accent-gold);
-        }
-
-        .trade-content .contact-email svg {
-            width: 20px;
-            height: 20px;
-            stroke: currentColor;
-        }
-
-        .trade-content .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-        }
-
-        .social-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: var(--light-gray);
-            border: 1px solid var(--mid-gray);
-            color: var(--dark-gray);
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .social-link:hover {
-            background: var(--accent-gold);
-            border-color: var(--accent-gold);
-            color: var(--white);
-            transform: translateY(-4px) scale(1.1);
-            box-shadow: 0 10px 20px rgba(201, 168, 76, 0.3);
-        }
-
-        .social-link svg {
-            width: 22px;
-            height: 22px;
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--text-dark);
-            color: var(--white);
-            padding: 60px 0 30px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 40px;
+        .trade-content p {
+            color: #a3b8b0;
+            font-size: 1.15rem;
             margin-bottom: 40px;
         }
 
-        .footer-brand .logo {
-            color: var(--white);
-            margin-bottom: 16px;
+        .contact-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 40px 50px;
+            border-radius: 20px;
             display: inline-block;
-            transition: opacity 0.3s ease;
+            backdrop-filter: blur(10px);
         }
 
-        .footer-brand .logo:hover {
-            opacity: 0.8;
-        }
-
-        .logo-lockup {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: flex-start;
-                    justify-content: flex-end;
-                    gap: 16px;
-                    line-height: 0;
-                    height: 100%;
-                    width: 260px;
-                    max-width: 100%;
-                    flex: 0 0 auto;
-                }
-
-                .logo {
-                    position: relative;
-                    display: inline-flex;
-                    align-items: center;
-                }
-
-                .logo::after {
-                    content: '';
-                    position: absolute;
-                    left: 0;
-                    right: 0;
-                    bottom: -8px;
-                    height: 4px;
-                    background: linear-gradient(90deg, #7a4b00, #ffd700, #fff3b0, #ffd700, #7a4b00);
-                    border-radius: 2px;
-                    pointer-events: none;
-                }
-
-
-
-        .logo-img {
-                            height: 56px;
-                            width: auto;
-                            display: block;
-                            transform-style: preserve-3d;
-                            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-                            will-change: transform;
-                            filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-20deg) brightness(1.05);
-                        }
-
-                .logo-lockup .logo-img {
-                    height: 220px;
-                }
-
-                .logo:hover .logo-img {
-            transform: rotateX(18deg) rotateY(-22deg) translateZ(18px) scale(1.06);
-        }
-
-        .footer-brand .logo-img {
-                    filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-20deg) brightness(1.05);
-            height: 120px;
-            width: auto;
-            display: block;
-            transform-style: preserve-3d;
-            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-            will-change: transform;
-        }
-
-        .footer-brand .logo:hover .logo-img {
-            transform: rotateX(18deg) rotateY(-22deg) translateZ(18px) scale(1.05);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .logo-img,
-            .logo:hover .logo-img,
-            .footer-brand .logo-img,
-            .footer-brand .logo:hover .logo-img {
-                transition: none;
-            }
-            .logo:hover .logo-img,
-            .footer-brand .logo:hover .logo-img {
-                transform: none;
-            }
-        }
-
-        .footer-brand p {
-            font-size: 0.9375rem;
-            color: rgba(255, 255, 255, 0.6);
-            line-height: 1.7;
-            max-width: 300px;
-        }
-
-        .footer-column h4 {
-            font-size: 0.875rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--accent-gold);
-            margin-bottom: 20px;
-        }
-
-        .footer-column ul {
-            list-style: none;
-        }
-
-        .footer-column li {
+        .contact-email {
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-weight: 600;
             margin-bottom: 12px;
         }
 
-        .footer-column a {
-            font-size: 0.9375rem;
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            transition: all 0.2s ease;
-            display: inline-block;
+        .contact-instagram {
+            color: #d1dcd7;
+            font-size: 1.05rem;
         }
 
-        .footer-column a:hover {
-            color: var(--accent-gold);
-            transform: translateX(4px);
+        footer {
+            background: #050d0a;
+            color: #7a948c;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
 
-        .footer-bottom {
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .footer-bottom p {
-            font-size: 0.875rem;
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .footer-bottom .legal-links {
-            display: flex;
-            gap: 24px;
-        }
-
-        .footer-bottom a {
-            font-size: 0.875rem;
-            color: rgba(255, 255, 255, 0.5);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer-bottom a:hover {
-            color: var(--accent-gold);
-        }
-
-        /* Scroll Progress Bar */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: transparent;
-            z-index: 1001;
-        }
-
-        .scroll-progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-gold), #E8D48B, var(--accent-gold));
-            width: 0%;
-            transition: width 0.1s linear;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 1024px) {
-            .about-grid {
-                gap: 40px;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .footer-brand {
-                grid-column: span 2;
-            }
-
-        }
-
-        @media (max-width: 768px) {
-            .nav-inner {
-                height: 300px;
-            }
-
-            .nav > .nav-menu {
-                top: 286px;
-            }
-            .nav-overlay {
-                top: 300px;
-            }
-
-            .nav-overlay {
-                max-height: calc(100vh - 300px);
-            }
-            .logo-lockup {
-                width: 240px;
-                flex: 0 0 auto;
-            }
-            .logo-img {
-                            height: 36px;
-                        }
-                        .logo-lockup .logo-img {
-                            height: 140px;
-                        }
-                        .logo-lockup {
-                            gap: 4px;
-                        }
-            .nav > .nav-menu {
-                position: fixed;
-                top: 300px;
-                left: 0;
-                right: 0;
-                background: var(--white);
-                flex-direction: column;
-                padding: 24px;
-                border-bottom: 1px solid var(--mid-gray);
-                box-shadow: 0 10px 40px var(--shadow-soft);
-                transform: translateY(-100%);
-                opacity: 0;
-                visibility: hidden;
-                transition: all 0.3s ease;
-            }
-
-            .nav > .nav-menu.active {
-                transform: translateY(0);
-                opacity: 1;
-                visibility: visible;
-            }
-
-            .nav-item {
-                width: 100%;
-            }
-
-            .nav-link {
-                width: 100%;
-                padding: 16px;
-            }
-
-            .dropdown {
-                position: static;
-                opacity: 1;
-                visibility: visible;
-                transform: none;
-                box-shadow: none;
-                border: none;
-                background: var(--light-gray);
-                border-radius: 8px;
-                padding: 8px 0 8px 16px;
-                margin-top: 8px;
-                display: none;
-            }
-
-            .nav-item.open .dropdown {
-                display: block;
-            }
-
-            .mobile-menu-btn {
-                display: flex;
-                flex-direction: column;
-                gap: 5px;
-                padding: 12px;
-                background: none;
-                border: none;
-                cursor: pointer;
-                z-index: 2001;
-                position: relative;
-            }
-
-            .mobile-menu-btn .bar {
-                width: 24px;
-                height: 2px;
-                background: var(--text-dark);
-                border-radius: 2px;
-                transition: all 0.3s ease;
-                transform-origin: center;
-            }
-
-            .mobile-menu-btn .bar:nth-child(1) {
-                transition-delay: 0s;
-            }
-
-            .mobile-menu-btn .bar:nth-child(2) {
-                transition-delay: 0.05s;
-            }
-
-            .mobile-menu-btn .bar:nth-child(3) {
-                transition-delay: 0.1s;
-            }
-
-            .mobile-menu-btn[aria-expanded="true"] .bar:nth-child(1) {
-                transform: translateY(7px) rotate(45deg);
-            }
-
-            .mobile-menu-btn[aria-expanded="true"] .bar:nth-child(2) {
-                opacity: 0;
-                transform: translateX(-10px);
-            }
-
-            .mobile-menu-btn[aria-expanded="true"] .bar:nth-child(3) {
-                transform: translateY(-7px) rotate(-45deg);
-            }
-
-            /* Dropdown menu for mobile (drops below header, not full screen) */
-            .nav-overlay {
-                display: block;
-                position: fixed;
-                top: 286px;
-                left: 0;
-                right: 0;
-                background: var(--white);
-                z-index: 1999;
-                opacity: 0;
-                visibility: hidden;
-                transition: all 0.3s ease;
-                padding: 12px 16px 20px;
-                overflow-y: auto;
-                max-height: calc(100vh - 340px);
-                box-shadow: 0 10px 40px var(--shadow-soft);
-                border-bottom: 1px solid var(--mid-gray);
-            }
-
-            .nav-overlay.active {
-                opacity: 1;
-                visibility: visible;
-            }
-
-            .nav-overlay .nav-menu {
-                flex-direction: column;
-                gap: 4px;
-                width: 100%;
-            }
-
-            .nav-overlay .nav-link {
-                width: 100%;
-                padding: 18px 20px;
-                font-size: 1.125rem;
-                border-radius: 12px;
-                background: var(--light-gray);
-                margin-bottom: 4px;
-            }
-
-            .nav-overlay .nav-link:hover {
-                background: var(--accent-gold);
-                color: var(--white);
-            }
-
-            .nav-overlay .dropdown {
-                position: static;
-                opacity: 1;
-                visibility: visible;
-                transform: none;
-                box-shadow: none;
-                border: none;
-                background: transparent;
-                border-radius: 0;
-                padding: 0 0 0 20px;
-                margin-top: 4px;
-                display: none;
-            }
-
-            .nav-overlay .nav-item.open .dropdown {
-                display: block;
-            }
-
-            .nav-overlay .dropdown-link {
-                padding: 12px 16px;
-                font-size: 1rem;
-                border-radius: 8px;
-                background: var(--light-gray);
-                margin-bottom: 2px;
-            }
-
-            .nav-overlay .dropdown-link:hover {
-                background: var(--accent-gold);
-                color: var(--white);
-            }
-
-            /* Body scroll lock */
-            body.menu-open {
-                overflow: hidden;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-image {
-                order: -1;
-                max-width: 400px;
-                margin: 0 auto;
-            }
-
-            .stats-bar {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .water-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .footer-brand {
-                grid-column: auto;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
-
-        }
-
-        @media (min-width: 769px) {
-            .mobile-menu-btn {
-                display: none;
-            }
-            .nav-overlay {
-                display: none;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero {
-                padding: 100px 16px 60px;
-            }
-
-            .hero .cta-group {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 280px;
-            }
-
-            .section {
-                padding: 60px 0;
-            }
-
-            .water-card, .difference-card {
-                padding: 32px 24px;
-            }
-
-            .trade-content .contact-card {
-                padding: 32px 24px;
-            }
-        }
-
-        /* Reduced Motion */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
+        @media(max-width: 900px) {
+            .story-grid { grid-template-columns: 1fr; gap: 30px; }
+            .nav-links { display: none; }
+            .nav-container { padding: 15px 20px; }
+            .container { padding: 0 20px; }
         }
     </style>
 </head>
 <body>
-    <!-- Scroll Progress Bar -->
-    <div class="scroll-progress">
-        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-    </div>
 
-    <!-- Floating Particles -->
-    <div class="particles" id="particles" aria-hidden="true"></div>
-
-    <!-- Navigation -->
-    <nav class="nav" role="navigation" aria-label="Main navigation">
-        <div class="nav-inner">
-            <div class="logo-lockup">
-                <a href="#" class="logo" aria-label="HILLS Artesian Spring Water Home">
-                    <img src="logo-nav.png" alt="HILLS Artesian Spring Water" class="logo-img">
-                </a>
-
-            </div>
-
-            <ul class="nav-menu" id="navMenu" role="menubar">
-                <li class="nav-item" role="none">
-                    <a href="#about" class="nav-link" role="menuitem">About Us</a>
-                </li>
-                <li class="nav-item" role="none">
-                    <a href="#our-water" class="nav-link" role="menuitem">
-                        Our Water
-                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </a>
-                    <div class="dropdown" role="menu">
-                        <a href="#our-water" class="dropdown-link" role="menuitem">Products</a>
-                        <a href="#our-water" class="dropdown-link" role="menuitem">Pricing</a>
-                        <a href="#why-hills" class="dropdown-link" role="menuitem">Why Hills</a>
-                    </div>
-                </li>
-                <li class="nav-item" role="none">
-                    <a href="#why-hills" class="nav-link" role="menuitem">Why Hills</a>
-                </li>
-                <li class="nav-item" role="none">
-                                    <a href="#trade-enquiries" class="nav-link" role="menuitem">Trade Enquiries</a>
-                                </li>
-                                            </ul>
-
-                            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenuOverlay">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">HILLS</a>
+            <ul class="nav-links">
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#products">Collection</a></li>
+                <li><a href="#trade">Trade Enquiries</a></li>
+                <li><a href="#trade" class="cta-btn">Contact Us</a></li>
+            </ul>
         </div>
-    </nav>
+    </header>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="nav-overlay" id="navOverlay" aria-hidden="true">
-        <ul class="nav-menu" id="navMenuOverlay" role="menubar">
-                    <li class="nav-item" role="none">
-                        <a href="#" class="nav-link" role="menuitem">Home</a>
-                    </li>
-                    <li class="nav-item" role="none">
-                        <a href="#about" class="nav-link" role="menuitem">About Us</a>
-                    </li>
-                    <li class="nav-item" role="none">
-                        <a href="#our-water" class="nav-link" role="menuitem">
-                            Our Water
-                            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </a>
-                        <div class="dropdown" role="menu">
-                            <a href="#our-water" class="dropdown-link" role="menuitem">Products</a>
-                            <a href="#our-water" class="dropdown-link" role="menuitem">Pricing</a>
-                            <a href="#our-water" class="dropdown-link" role="menuitem">330ml Glass</a>
-                            <a href="#our-water" class="dropdown-link" role="menuitem">500ml Glass</a>
-                            <a href="#our-water" class="dropdown-link" role="menuitem">1L Glass</a>
-                            <a href="#our-water" class="dropdown-link" role="menuitem">5L Box</a>
-                        </div>
-                    </li>
-                    <li class="nav-item" role="none">
-                        <a href="#why-hills" class="nav-link" role="menuitem">Why Hills</a>
-                    </li>
-                    <li class="nav-item" role="none">
-                        <a href="#trade-enquiries" class="nav-link" role="menuitem">Trade Enquiries</a>
-                    </li>
-                                <li class="nav-item" role="none">
-                                    <a href="mailto:Dedee@ddkmerchandising.co.za" class="nav-link" role="menuitem">Contact</a>
-                                </li>
-                </ul>
-                </div>
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="motionsites-background-4b1fcae8.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div id="canvas-container"></div>
+        <div class="hero-content">
+            <span class="hero-tag">Premium Artesian Spring Water</span>
+            <h1 class="hero-title">Pure in Origin.<br>Refreshing by Nature.</h1>
+            <p class="hero-subtitle">Born from nature and sourced from a natural aquifer beneath the ancient volcanic rocks of Malelani, Mpumalanga.</p>
+            <a href="#products" class="cta-btn" style="padding: 16px 40px; font-size: 1.1rem;">Explore Collection</a>
+        </div>
+    </section>
 
-                <!-- Hero Section / Home Page -->
-                    <section class="hero hero-wide" aria-label="HILLS Artesian Spring Water home page">
-                                                                <div class="hero-content">
-                                                                    <p class="hero-kicker">HILLS Artesian Spring Water</p>
-                                                                    <h1>Naturally Pure.<br>Simply Refreshing.</h1>
-                                                                    <p class="hero-tagline">Sourced from a natural aquifer beneath the volcanic rock of Malelane, Mpumalanga.</p>
-                                                                </div>
-                                                                <div class="hero-wide-stage">
-                                                                    <img src="hero-product.jpg"
-                                                                         alt="HILLS Artesian Spring Water bottle. Sourced from a natural aquifer beneath the volcanic rock of Malelane, Mpumalanga."
-                                                                         width="540" height="1200" class="hero-image hero-product">
-                                                                </div>
-                                                            </section>
-
-                    <section class="hero hero-banner" aria-label="HILLS Artesian Spring Water bottle">
-                                            <div class="hero-banner-stage">
-                                                <img src="hero-background.jpg"
-                                                     alt="HILLS Artesian Spring Water lifestyle scene."
-                                                     width="1024" height="693" class="hero-background">
-                                                <img src="bottle-cutout.png"
-                                                     alt="HILLS Artesian Spring Water bottle."
-                                                     width="947" height="947" class="hero-bottle-2d">
-                                            </div>
-                                        </section>
-
-    <!-- About Us Section -->
-    <section class="section about" id="about" aria-labelledby="about-title">
+    <section id="story" class="section story-section">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-content">
-                    <h3 id="about-title">The Story of HILLS Artesian Spring Water</h3>
-                    <p>Born from nature and sourced from a natural aquifer beneath the volcanic rocks of Malelani, Mpumalanga, <span class="highlight">HILLS Artesian Spring Water</span> brings you closer to the purity of nature.</p>
-                    <p>Naturally filtered through layers of volcanic rock, our water reflects the beauty and richness of its natural origins. Every drop is a celebration of nature's simplicity, offering a refreshing experience with every sip.</p>
-                    <p>At HILLS, we believe that true refreshment begins with nature. <span class="highlight">Pure in origin, refreshing by nature, and crafted for life's everyday moments.</span></p>
-                    <p class="highlight">HILLS Artesian Spring Water – Naturally Pure. Simply Refreshing.</p>
-
-                    <div class="stats-bar">
-                        <div class="stat-item">
-                            <div class="stat-value">100%</div>
-                            <div class="stat-label">Natural Source</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-value">Volcanic</div>
-                            <div class="stat-label">Rock Filtered</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-value">Malelani</div>
-                            <div class="stat-label">Mpumalanga Origin</div>
-                        </div>
-                    </div>
+            <div class="section-header">
+                <span class="section-tag">Pure Heritage</span>
+                <h2 class="section-title">The Story of HILLS Artesian Spring Water</h2>
+            </div>
+            <div class="story-grid">
+                <div class="story-card">
+                    <h3>Volcanic Rock Aquifer</h3>
+                    <p>Sourced from a pristine natural aquifer deep beneath the volcanic rocks of Malelani, Mpumalanga, HILLS Artesian Spring Water brings you closer to nature's untamed purity.</p>
+                    <p>Naturally filtered through mineral-rich layers of volcanic rock, every drop reflects the pristine beauty and rich heritage of its origin.</p>
                 </div>
-                <div class="about-image" aria-hidden="true">
-                    <img src="bottle5.jpg" alt="HILLS Artesian Spring Water bottles" class="about-bottle-img" loading="lazy">
+                <div class="story-card">
+                    <h3>Simply Refreshing</h3>
+                    <p>Every drop is a celebration of nature's simplicity, offering a crisp, velvety taste and an elevated hydration experience with every sip.</p>
+                    <p>Pure in origin, refreshing by nature, and crafted for life's everyday moments.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Our Water Section -->
-    <section class="section our-water" id="our-water" aria-labelledby="our-water-title">
+    <section id="products" class="section products-section">
         <div class="container">
-            <header class="section-header">
-                <span class="subtitle">Our Water</span>
-                <h2 id="our-water-title">Naturally Pure. Simply Refreshing.</h2>
-                <p>Premium artesian spring water sourced from deep beneath volcanic rock formations. Each size crafted for life's everyday moments.</p>
-            </header>
-            <div class="water-grid">
-                <!-- 330ml -->
-                <article class="water-card">
-                    <img src="bottle1.jpg" alt="HILLS 330ml Glass Bottle" class="product-img" loading="lazy">
-                    <h3>330ml Glass Bottle</h3>
-                    <p class="description">Perfect for on-the-go refreshment. Elegant glass packaging preserves the pure taste of our artesian spring water.</p>
-                    <div class="specs">
-                        <div class="spec-item"><span class="spec-label">Volume</span><span class="spec-value">330 ml</span></div>
-                        <div class="spec-item"><span class="spec-label">Packaging</span><span class="spec-value">Premium Glass</span></div>
-                        <div class="spec-item"><span class="spec-label">pH Level</span><span class="spec-value">7.4 - 7.8</span></div>
-                        <div class="spec-item"><span class="spec-label">TDS</span><span class="spec-value">~180 mg/L</span></div>
+            <div class="section-header">
+                <span class="section-tag">Signature Range</span>
+                <h2 class="section-title">Our Artesian Range</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Discover our selection of still and sparkling artesian spring water.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image-wrap">
+                        <img src="https://thabs1234.github.io/hills-artesian-redesign/bottle-blue-500ml.jpg" alt="500ml Still Artesian Spring Water">
                     </div>
-                    <div class="price">
-                        <span class="price-amount">R<span id="price-330">18</span></span>
-                        <span class="price-unit">per bottle</span>
+                    <div class="product-info">
+                        <div class="product-name">500ml Artesian Spring Water</div>
+                        <div class="product-desc">Naturally filtered through volcanic rock for pure, crisp hydration on the go.</div>
+                        <div class="product-footer">
+                            <span class="product-price">R150</span>
+                            <a href="#trade" style="color:var(--primary); font-weight:600; text-decoration:none;">Enquire &rarr;</a>
+                        </div>
                     </div>
-                    <button class="btn btn-outline">Add to Order</button>
-                </article>
+                </div>
 
-                <!-- 500ml -->
-                <article class="water-card">
-                    <img src="bottle2.jpg" alt="HILLS 500ml Glass Bottle" class="product-img" loading="lazy">
-                    <h3>500ml Glass Bottle</h3>
-                    <p class="description">Our most popular size. Ideal for daily hydration at home, office, or gym. Naturally filtered through volcanic rock.</p>
-                    <div class="specs">
-                        <div class="spec-item"><span class="spec-label">Volume</span><span class="spec-value">500 ml</span></div>
-                        <div class="spec-item"><span class="spec-label">Packaging</span><span class="spec-value">Premium Glass</span></div>
-                        <div class="spec-item"><span class="spec-label">pH Level</span><span class="spec-value">7.4 - 7.8</span></div>
-                        <div class="spec-item"><span class="spec-label">TDS</span><span class="spec-value">~180 mg/L</span></div>
+                <div class="product-card">
+                    <div class="product-image-wrap">
+                        <img src="https://thabs1234.github.io/hills-artesian-redesign/bottle-blue-1l.jpg" alt="1L Still Artesian Spring Water">
                     </div>
-                    <div class="price">
-                        <span class="price-amount">R<span id="price-500">24</span></span>
-                        <span class="price-unit">per bottle</span>
+                    <div class="product-info">
+                        <div class="product-name">1L Artesian Spring Water</div>
+                        <div class="product-desc">Pure artesian spring water formatted for home, office, and dining tables.</div>
+                        <div class="product-footer">
+                            <span class="product-price">R280</span>
+                            <a href="#trade" style="color:var(--primary); font-weight:600; text-decoration:none;">Enquire &rarr;</a>
+                        </div>
                     </div>
-                    <button class="btn btn-outline">Add to Order</button>
-                </article>
+                </div>
 
-                <!-- 1L -->
-                <article class="water-card">
-                    <img src="bottle3.jpg" alt="HILLS 1L Glass Bottle" class="product-img" loading="lazy">
-                    <h3>1L Glass Bottle</h3>
-                    <p class="description">Perfect for sharing at the table. Generous 1-liter format keeps everyone refreshed with pure artesian spring water.</p>
-                    <div class="specs">
-                        <div class="spec-item"><span class="spec-label">Volume</span><span class="spec-value">1000 ml</span></div>
-                        <div class="spec-item"><span class="spec-label">Packaging</span><span class="spec-value">Premium Glass</span></div>
-                        <div class="spec-item"><span class="spec-label">pH Level</span><span class="spec-value">7.4 - 7.8</span></div>
-                        <div class="spec-item"><span class="spec-label">TDS</span><span class="spec-value">~180 mg/L</span></div>
+                <div class="product-card">
+                    <div class="product-image-wrap">
+                        <img src="https://thabs1234.github.io/hills-artesian-redesign/bottle-green-500ml.jpg" alt="500ml Sparkling Artesian Spring Water">
                     </div>
-                    <div class="price">
-                        <span class="price-amount">R<span id="price-1l">38</span></span>
-                        <span class="price-unit">per bottle</span>
+                    <div class="product-info">
+                        <div class="product-name">500ml Sparkling Spring Water</div>
+                        <div class="product-desc">Naturally carbonated artesian spring water with light, refined bubbles.</div>
+                        <div class="product-footer">
+                            <span class="product-price">R200</span>
+                            <a href="#trade" style="color:var(--primary); font-weight:600; text-decoration:none;">Enquire &rarr;</a>
+                        </div>
                     </div>
-                    <button class="btn btn-outline">Add to Order</button>
-                </article>
+                </div>
 
-                <!-- 5L -->
-                <article class="water-card">
-                    <img src="bottle4.jpg" alt="HILLS 5L Box" class="product-img" loading="lazy">
-                    <h3>5L Box</h3>
-                    <p class="description">Eco-friendly box format for home and office dispensing. Less plastic, same pure volcanic-filtered spring water.</p>
-                    <div class="specs">
-                        <div class="spec-item"><span class="spec-label">Volume</span><span class="spec-value">5000 ml</span></div>
-                        <div class="spec-item"><span class="spec-label">Packaging</span><span class="spec-value">Recyclable Box</span></div>
-                        <div class="spec-item"><span class="spec-label">pH Level</span><span class="spec-value">7.4 - 7.8</span></div>
-                        <div class="spec-item"><span class="spec-label">TDS</span><span class="spec-value">~180 mg/L</span></div>
+                <div class="product-card">
+                    <div class="product-image-wrap">
+                        <img src="https://thabs1234.github.io/hills-artesian-redesign/bottle-green-1l.jpg" alt="1L Sparkling Artesian Spring Water">
                     </div>
-                    <div class="price">
-                        <span class="price-amount">R<span id="price-5l">85</span></span>
-                        <span class="price-unit">per box</span>
+                    <div class="product-info">
+                        <div class="product-name">1L Sparkling Spring Water</div>
+                        <div class="product-desc">The ultimate sparkling experience for fine dining and corporate hospitality.</div>
+                        <div class="product-footer">
+                            <span class="product-price">R350</span>
+                            <a href="#trade" style="color:var(--primary); font-weight:600; text-decoration:none;">Enquire &rarr;</a>
+                        </div>
                     </div>
-                    <button class="btn btn-outline">Add to Order</button>
-                </article>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Why Hills Section -->
-    <section class="section why-hills" id="why-hills" aria-labelledby="why-hills-title">
+    <section id="trade" class="section trade-section">
         <div class="container">
-            <header class="section-header">
-                <span class="subtitle">Our Difference</span>
-                <h2 id="why-hills-title">Why Hills</h2>
-                <p>Not all water is created equal. Discover what makes HILLS Artesian Spring Water genuinely different.</p>
-            </header>
-            <div class="difference-grid">
-                <article class="difference-card">
-                    <div class="number">01</div>
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 2L3 7v10l9 5 9-5V7L12 2z"/>
-                            <path d="M12 22V12"/>
-                            <path d="M3 7l9-5 9 5"/>
-                            <circle cx="12" cy="12" r="3"/>
-                        </svg>
-                    </div>
-                    <h3>True Artesian Source</h3>
-                    <p>Water rises naturally from a confined aquifer beneath volcanic rock — no mechanical pumping, no artificial pressure.</p>
-                </article>
-                <article class="difference-card">
-                    <div class="number">02</div>
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M8 2v4M16 2v4M3 8h18M12 12v8M8 20h8"/>
-                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/>
-                        </svg>
-                    </div>
-                    <h3>Volcanic Rock Filtration</h3>
-                    <p>Naturally filtered through layers of ancient volcanic rock, enriching the water with essential minerals and balanced pH.</p>
-                </article>
-                <article class="difference-card">
-                    <div class="number">03</div>
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
-                    </div>
-                    <h3>Protected Origin</h3>
-                    <p>Sourced from Malelani, Mpumalanga — a pristine, protected environment far from industrial contamination.</p>
-                </article>
-                <article class="difference-card">
-                    <div class="number">04</div>
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 6v6l4 2"/>
-                        </svg>
-                    </div>
-                    <h3>Consistent Quality</h3>
-                    <p>Every bottle delivers the same pure taste and mineral profile — nature's recipe, unchanged since the aquifer formed.</p>
-                </article>
-                <article class="difference-card">
-                    <div class="number">05</div>
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
-                        </svg>
-                    </div>
-                    <h3>Sustainable Packaging</h3>
-                    <p>Premium glass bottles and recyclable box formats — protecting the purity of our water and the planet.</p>
-                </article>
-                <article class="difference-card">
-                    <div class="number">06</div>
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                            <path d="M22 4L12 14.01l-3-3"/>
-                        </svg>
-                    </div>
-                    <h3>Quality Verified</h3>
-                    <p>Rigorously tested at source and bottling — meeting the highest South African and international water quality standards.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trade Enquiries Section -->
-    <section class="section trade-enquiries" id="trade-enquiries" aria-labelledby="trade-title">
-        <div class="container">
-            <header class="section-header">
-                <span class="subtitle">Trade Enquiries</span>
-                <h2 id="trade-title">Trade Enquiries</h2>
-                <p>Interested in stocking HILLS Artesian Spring Water? We'd love to hear from you.</p>
-            </header>
             <div class="trade-content">
-                <div class="contact-card">
-                    <div class="contact-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                            <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                    </div>
-                    <h3>Get in Touch</h3>
-                    <p style="color: var(--dark-gray); margin-bottom: 24px; line-height: 1.7;">Please direct all trade-related enquiries to our dedicated team.</p>
-                    <a href="mailto:Dedee@ddkmerchandising.co.za" class="contact-email">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                            <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                        Dedee@ddkmerchandising.co.za
-                    </a>
-                    <div class="social-links">
-                        <a href="https://thabs1234.github.io/hills-artesian-redesign/#water" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="View full redesign on GitHub Pages">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                <polyline points="15 3 21 3 21 9"/>
-                                <line x1="10" y1="14" x2="21" y2="3"/>
-                            </svg>
-                        </a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Instagram">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Background Video -->
-                <div class="trade-video" role="presentation">
-                    <video autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-label="HILLS Artesian Spring Water - trade video">
-                        <source src="motionsites-background-9971b8e4.mp4" type="video/mp4">
-                    </video>
-                    <div class="trade-video-overlay" aria-hidden="true"></div>
+                <span class="section-tag" style="color: var(--accent);">Partnerships</span>
+                <h2>Trade Enquiries</h2>
+                <p>Direct all trade, retail, and hospitality distribution inquiries to our team.</p>
+                <div class="contact-box">
+                    <div class="contact-email">Dedee@ddkmerchandising.co.za</div>
+                    <div class="contact-instagram">Instagram: Hills Artesian Spring Water</div>
                 </div>
             </div>
         </div>
     </section>
 
-        <!-- Footer -->
-    <footer class="footer" role="contentinfo">
+    <footer>
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <img src="logo-nav.png" alt="HILLS Artesian Spring Water" class="logo-img">
-                    </a>
-                    <p>Naturally Pure. Simply Refreshing. Sourced from the volcanic aquifers of Malelani, Mpumalanga.</p>
-                </div>
-                <nav class="footer-column" aria-label="Quick links">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#our-water">Our Water</a></li>
-                        <li><a href="#why-hills">Why Hills</a></li>
-                                                <li><a href="#trade-enquiries">Trade Enquiries</a></li>
-                    </ul>
-                </nav>
-                <nav class="footer-column" aria-label="Products">
-                    <h4>Products</h4>
-                    <ul>
-                        <li><a href="#our-water">330ml Glass</a></li>
-                        <li><a href="#our-water">500ml Glass</a></li>
-                        <li><a href="#our-water">1L Glass</a></li>
-                        <li><a href="#our-water">5L Box</a></li>
-                    </ul>
-                </nav>
-                <nav class="footer-column" aria-label="Contact">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li><a href="mailto:Dedee@ddkmerchandising.co.za">Dedee@ddkmerchandising.co.za</a></li>
-                        <li><a href="https://thabs1234.github.io/hills-artesian-redesign/#water" target="_blank" rel="noopener">Full Redesign</a></li>
-                        <li>Instagram: Hills Artesian Spring Water</li>
-                        <li>Malelani, Mpumalanga</li>
-                        <li>South Africa</li>
-                    </ul>
-                </nav>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 HILLS Artesian Spring Water. All rights reserved.</p>
-                <nav class="legal-links" aria-label="Legal">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                </nav>
-            </div>
+            <p>&copy; 2026 Hills Artesian Spring Water. All rights reserved.</p>
         </div>
     </footer>
 
     <script>
-        // ===== Mobile Menu Toggle (Burger) =====
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navMenu = document.getElementById('navMenu');
-        const navOverlay = document.getElementById('navOverlay');
-        const navMenuOverlay = document.getElementById('navMenuOverlay');
+        // Three.js 3D Floating Particle Atmosphere
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
 
-        function openMobileMenu() {
-                    navMenuOverlay.classList.add('active');
-                    navOverlay.classList.add('active');
-                    navOverlay.setAttribute('aria-hidden', 'false');
-                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
-                    document.body.classList.add('menu-open');
-                }
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
 
-                function closeMobileMenu() {
-                    navMenuOverlay.classList.remove('active');
-                    navOverlay.classList.remove('active');
-                    navOverlay.setAttribute('aria-hidden', 'true');
-                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                    document.body.classList.remove('menu-open');
-                    document.body.style.overflow = '';
-                }
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 800;
+        const posArray = new Float32Array(particlesCount * 3);
 
-        mobileMenuBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (navOverlay.classList.contains('active')) {
-                closeMobileMenu();
-            } else {
-                openMobileMenu();
-            }
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 12;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.025,
+            color: 0x00a884,
+            transparent: true,
+            opacity: 0.8
         });
 
-        // Close on overlay click (outside menu)
-        navOverlay.addEventListener('click', (e) => {
-            if (e.target === navOverlay) {
-                closeMobileMenu();
-            }
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        camera.position.z = 3;
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth - 0.5) * 0.5;
+            mouseY = (event.clientY / window.innerHeight - 0.5) * 0.5;
         });
 
-        // Close on link click
-        navMenuOverlay.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        const item = link.closest('.nav-item');
-                        const trigger = item && item.querySelector('.nav-link');
-                        if (trigger && link === trigger && item.querySelector('.dropdown')) {
-                            return;
-                        }
-                        closeMobileMenu();
-                    });
-                });
+        const clock = new THREE.Clock();
 
-        // Close on Escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && navOverlay.classList.contains('active')) {
-                closeMobileMenu();
-            }
-        });
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
 
-        // Close when resizing to desktop
+            particlesMesh.rotation.y = elapsedTime * 0.04 + mouseX;
+            particlesMesh.rotation.x = elapsedTime * 0.02 + mouseY;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
         window.addEventListener('resize', () => {
-            if (!window.matchMedia('(max-width: 768px)').matches && navOverlay.classList.contains('active')) {
-                            closeMobileMenu();
-                        }
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
         });
-
-        // Dropdown toggle for mobile
-        document.querySelectorAll('.nav-item').forEach(item => {
-            const link = item.querySelector('.nav-link');
-            if (link && item.querySelector('.dropdown')) {
-                link.addEventListener('click', (e) => {
-                    if (window.matchMedia('(max-width: 768px)').matches) {
-                                            e.preventDefault();
-                                            item.classList.toggle('open');
-                                        }
-                });
-            }
-        });
-
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                const target = document.querySelector(targetId);
-                if (target) {
-                    e.preventDefault();
-                    const navHeight = document.querySelector('.nav').offsetHeight;
-                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
-                }
-            });
-        });
-
-        // ===== Navbar background on scroll =====
-        const nav = document.querySelector('.nav');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                nav.style.background = 'rgba(255, 255, 255, 0.98)';
-                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
-            } else {
-                nav.style.background = 'rgba(255, 255, 255, 0.95)';
-                nav.style.boxShadow = 'none';
-            }
-        });
-
-        // ===== Scroll Progress Bar =====
-        const scrollProgressBar = document.getElementById('scrollProgressBar');
-        window.addEventListener('scroll', () => {
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrollPercent = (window.scrollY / scrollHeight) * 100;
-            scrollProgressBar.style.width = scrollPercent + '%';
-        });
-
-        // ===== Floating Particles =====
-        const particlesContainer = document.getElementById('particles');
-        const particleCount = 20;
-
-        for (let i = 0; i < particleCount; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            const size = Math.random() * 6 + 3;
-            particle.style.width = size + 'px';
-            particle.style.height = size + 'px';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDelay = Math.random() * 15 + 's';
-            particle.style.animationDuration = Math.random() * 10 + 15 + 's';
-            particle.style.background = '#C9A84C';
-            particlesContainer.appendChild(particle);
-        }
-
-        // ===== Intersection Observer for scroll animations =====
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.water-card, .difference-card, .about-content, .trade-content').forEach((el, index) => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-            observer.observe(el);
-        });
-
-        // ===== Mouse Parallax Effect =====
-        if (window.matchMedia('(min-width: 1024px)').matches) {
-            const heroSection = document.querySelector('.hero');
-
-        }
-
-        // ===== Bottle Hover Pause =====
-        document.querySelectorAll('.water-card').forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                document.querySelectorAll('.bottle-3d').forEach(bottle => {
-                    bottle.style.animationPlayState = 'paused';
-                });
-            });
-            card.addEventListener('mouseleave', () => {
-                document.querySelectorAll('.bottle-3d').forEach(bottle => {
-                    bottle.style.animationPlayState = 'running';
-                });
-            });
-        });
-
-        // ===== Hero Text Parallax =====
-        const heroContent = document.querySelector('.hero-content');
-        window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-            if (scrollY < window.innerHeight) {
-                heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
-                heroContent.style.opacity = Math.max(0, 1 - scrollY / (window.innerHeight * 0.8));
-            }
-        });
-
-        // ===== CTA Button Click Ripple =====
-        document.querySelectorAll('.btn').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                const rect = this.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                const ripple = document.createElement('span');
-                ripple.style.cssText = `
-                    position: absolute;
-                    background: rgba(255, 255, 255, 0.4);
-                    border-radius: 50%;
-                    pointer-events: none;
-                    width: 100px;
-                    height: 100px;
-                    left: ${x - 50}px;
-                    top: ${y - 50}px;
-                    transform: scale(0);
-                    animation: rippleAnim 0.6s ease-out forwards;
-                `;
-                this.appendChild(ripple);
-
-                setTimeout(() => ripple.remove(), 600);
-            });
-        });
-
-        const rippleStyle = document.createElement('style');
-        rippleStyle.textContent = `
-            @keyframes rippleAnim {
-                to {
-                    transform: scale(3);
-                    opacity: 0;
-                }
-            }
-            .btn {
-                position: relative;
-                overflow: hidden;
-            }
-            .btn span {
-                position: absolute;
-                pointer-events: none;
-            }
-        `;
-        document.head.appendChild(rippleStyle);
     </script>
-
-            </body>
-            </html>
+</body>
+</html>
