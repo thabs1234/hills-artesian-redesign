@@ -110,6 +110,229 @@
             box-shadow: 0 8px 25px rgba(0, 168, 132, 0.3);
         }
 
+        /* Mobile Nav */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .nav-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media(max-width: 900px) {
+            .nav-toggle { display: flex; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--bg-white);
+                flex-direction: column;
+                padding: 100px 30px 30px;
+                gap: 25px;
+                border-left: 1px solid rgba(0,96,78,0.1);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+                transition: right 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+                z-index: 1000;
+            }
+            .nav-links.open { right: 0; }
+            .nav-links a { font-size: 1.1rem; }
+            .cta-btn { width: 100%; text-align: center; }
+            .story-grid { grid-template-columns: 1fr; gap: 30px; }
+            .nav-container { padding: 15px 20px; }
+            .container { padding: 0 20px; }
+        }
+
+        /* Hero Video */
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        #hero-canvas { z-index: 1; }
+
+        /* Enquiry Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 24, 20, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: var(--bg-white);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.open .modal { transform: scale(1); }
+
+        .modal h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .modal .product-name-display {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(0,96,78,0.2);
+            border-radius: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background: var(--surface);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0,96,78,0.1);
+        }
+
+        .form-group textarea { min-height: 100px; resize: vertical; }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 28px;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .modal-btn.cancel {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid rgba(0,96,78,0.2);
+        }
+
+        .modal-btn.cancel:hover { background: var(--ice); color: var(--primary); }
+
+        .modal-btn.submit {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,96,78,0.2);
+        }
+
+        .modal-btn.submit:hover { background: var(--accent); transform: translateY(-1px); }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-float svg { width: 32px; height: 32px; color: white; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6); }
+            100% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); }
+        }
+
+        @media(max-width: 900px) {
+            .whatsapp-float { bottom: 20px; right: 20px; width: 56px; height: 56px; }
+        }
+
         /* Pure White 3D Hero Section */
         .hero {
             position: relative;
@@ -412,7 +635,12 @@
     <header>
         <div class="nav-container">
             <a href="#" class="logo">HILLS</a>
-            <ul class="nav-links">
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#story">Our Story</a></li>
                 <li><a href="#products">Collection</a></li>
                 <li><a href="#trade">Trade Enquiries</a></li>
@@ -422,6 +650,9 @@
     </header>
 
     <section class="hero">
+        <video class="hero-video" autoplay loop muted playsinline poster="hero-poster.jpg">
+            <source src="header-video.mp4" type="video/mp4">
+        </video>
         <canvas id="hero-canvas"></canvas>
         <div class="hero-content">
             <span class="hero-tag">Pure Artesian Spring Water</span>
@@ -465,56 +696,56 @@
             <div class="products-grid">
                 <div class="product-card">
                     <div class="product-image-wrap">
-                        <img src="https://thabs1234.github.io/hills-artesian-redesign/bottle-blue-500ml.jpg" alt="500ml Still Artesian Spring Water">
+                        <img src="bottle1.jpg" alt="500ml Still Artesian Spring Water" loading="lazy">
                     </div>
                     <div class="product-info">
                         <div class="product-name">500ml Artesian Spring Water</div>
                         <div class="product-desc">Naturally filtered through volcanic rock for pure, crisp hydration on the go.</div>
                         <div class="product-footer">
                             <span class="product-price">R150</span>
-                            <a href="#trade" style="color:var(--primary); font-weight:600; text-decoration:none;">Enquire &rarr;</a>
+                            <a href="#trade" class="enquire-btn" data-product="500ml Still">Enquire →</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="product-card">
                     <div class="product-image-wrap">
-                        <img src="https://thabs1234.github.io/hills-artesian-redesign/bottle-blue-1l.jpg" alt="1L Still Artesian Spring Water">
+                        <img src="bottle2.jpg" alt="1L Still Artesian Spring Water" loading="lazy">
                     </div>
                     <div class="product-info">
                         <div class="product-name">1L Artesian Spring Water</div>
                         <div class="product-desc">Pure artesian spring water formatted for home, office, and dining tables.</div>
                         <div class="product-footer">
                             <span class="product-price">R280</span>
-                            <a href="#trade" style="color:var(--primary); font-weight:600; text-decoration:none;">Enquire &rarr;</a>
+                            <a href="#trade" class="enquire-btn" data-product="1L Still">Enquire →</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="product-card">
                     <div class="product-image-wrap">
-                        <img src="https://thabs1234.github.io/hills-artesian-redesign/bottle-green-500ml.jpg" alt="500ml Sparkling Artesian Spring Water">
+                        <img src="bottle3.jpg" alt="500ml Sparkling Artesian Spring Water" loading="lazy">
                     </div>
                     <div class="product-info">
                         <div class="product-name">500ml Sparkling Spring Water</div>
                         <div class="product-desc">Naturally carbonated artesian spring water with light, refined bubbles.</div>
                         <div class="product-footer">
                             <span class="product-price">R200</span>
-                            <a href="#trade" style="color:var(--primary); font-weight:600; text-decoration:none;">Enquire &rarr;</a>
+                            <a href="#trade" class="enquire-btn" data-product="500ml Sparkling">Enquire →</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="product-card">
                     <div class="product-image-wrap">
-                        <img src="https://thabs1234.github.io/hills-artesian-redesign/bottle-green-1l.jpg" alt="1L Sparkling Artesian Spring Water">
+                        <img src="bottle4.jpg" alt="1L Sparkling Artesian Spring Water" loading="lazy">
                     </div>
                     <div class="product-info">
                         <div class="product-name">1L Sparkling Spring Water</div>
                         <div class="product-desc">The ultimate sparkling experience for fine dining and corporate hospitality.</div>
                         <div class="product-footer">
                             <span class="product-price">R350</span>
-                            <a href="#trade" style="color:var(--primary); font-weight:600; text-decoration:none;">Enquire &rarr;</a>
+                            <a href="#trade" class="enquire-btn" data-product="1L Sparkling">Enquire →</a>
                         </div>
                     </div>
                 </div>
@@ -535,6 +766,48 @@
             </div>
         </div>
     </section>
+
+    <!-- Enquiry Modal -->
+    <div class="modal-overlay" id="enquiryModal">
+        <div class="modal">
+            <h3>Place Enquiry</h3>
+            <p class="product-name-display" id="modalProductDisplay">Product: None selected</p>
+            <form id="enquiryForm">
+                <div class="form-group">
+                    <label for="enquiryName">Full Name</label>
+                    <input type="text" id="enquiryName" placeholder="Your name or business" required>
+                </div>
+                <div class="form-group">
+                    <label for="enquiryContact">Email or Phone</label>
+                    <input type="text" id="enquiryContact" placeholder="email@example.com / +27..." required>
+                </div>
+                <div class="form-group">
+                    <label for="enquiryQuantity">Estimated Cases / Volume</label>
+                    <select id="enquiryQuantity">
+                        <option value="1-5 cases">1 - 5 Cases (Trial)</option>
+                        <option value="6-20 cases">6 - 20 Cases (Retail / Cafe)</option>
+                        <option value="20-50 cases">20 - 50 Cases (Hospitality)</option>
+                        <option value="50+ cases">50+ Cases (Wholesale / Distribution)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="enquiryNotes">Notes / Special Requests</label>
+                    <textarea id="enquiryNotes" placeholder="Delivery location, timeline, or trade terms..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn cancel" id="closeModal">Cancel</button>
+                    <button type="submit" class="modal-btn submit">Send via WhatsApp</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Action Button -->
+    <a href="https://wa.me/27720000000?text=Hi%20Hills%20Artesian%20Spring%20Water,%20I'd%20like%20to%20enquire%20about%20distribution%20and%20orders." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" id="waFloatBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.174.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/>
+        </svg>
+    </a>
 
     <footer>
         <div class="container">
@@ -671,6 +944,91 @@
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
+
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close mobile nav on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Enquiry Modal Logic
+        const modal = document.getElementById('enquiryModal');
+        const modalProductDisplay = document.getElementById('modalProductDisplay');
+        const closeModal = document.getElementById('closeModal');
+        const enquiryForm = document.getElementById('enquiryForm');
+
+        document.querySelectorAll('.enquire-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const product = btn.getAttribute('data-product');
+                modalProductDisplay.textContent = `Product: ${product}`;
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeEnquiryModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        closeModal.addEventListener('click', closeEnquiryModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeEnquiryModal();
+        });
+
+        // ESC key to close modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) {
+                closeEnquiryModal();
+            }
+        });
+
+        // WhatsApp Form Submission
+        enquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('enquiryName').value.trim();
+            const contact = document.getElementById('enquiryContact').value.trim();
+            const quantity = document.getElementById('enquiryQuantity').value;
+            const notes = document.getElementById('enquiryNotes').value.trim();
+            const product = modalProductDisplay.textContent.replace('Product: ', '');
+
+            const message = `Hi Hills Artesian Spring Water,\n\nI'd like to place a trade enquiry:\n\n*Product:* ${product}\n*Name:* ${name}\n*Contact:* ${contact}\n*Volume:* ${quantity}\n*Notes:* ${notes || 'None'}\n\nPlease get back to me with pricing and availability.`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const waNumber = '27720000000'; // Replace with actual WhatsApp number
+            const waUrl = `https://wa.me/${waNumber}?text=${encodedMessage}`;
+
+            window.open(waUrl, '_blank');
+            closeEnquiryModal();
+            enquiryForm.reset();
+        });
+
+        // Update WhatsApp float button with dynamic product from URL
+        const waFloatBtn = document.getElementById('waFloatBtn');
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlProduct = urlParams.get('product');
+        if (urlProduct) {
+            waFloatBtn.href = `https://wa.me/27720000000?text=${encodeURIComponent(`Hi Hills Artesian Spring Water, I'd like to enquire about ${urlProduct}.`)}`;
+        }
+
+        // IntersectionObserver for hero video fallback
+        const heroVideo = document.querySelector('.hero-video');
+        if (heroVideo) {
+            heroVideo.addEventListener('error', () => {
+                heroVideo.style.display = 'none';
+            });
+        }
     </script>
 </body>
 </html>
