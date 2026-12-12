@@ -11,14 +11,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #00604e;
-            --accent: #00a884;
-            --ice: #f0f7f4;
-            --dark: #0a1814;
-            --text-dark: #12241e;
-            --text-muted: #526860;
+            --primary: #0284c7;
+            --accent: #0ea5e9;
+            --ice: #e0f2fe;
+            --dark: #0c4a6e;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
             --bg-white: #ffffff;
-            --surface: #fafdfc;
+            --surface: #f8fafc;
         }
 
         * {
@@ -51,27 +51,55 @@
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(0, 96, 78, 0.08);
+            border-bottom: 1px solid rgba(2, 132, 199, 0.12);
             transition: all 0.3s ease;
         }
 
         .nav-container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 20px 40px;
+            padding: 12px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .logo {
-            font-size: 1.8rem;
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 52px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text .brand {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--primary);
             letter-spacing: 3px;
-            text-decoration: none;
+        }
+
+        .logo-text .tagline {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
         }
 
         .nav-links {
@@ -154,7 +182,7 @@
                 flex-direction: column;
                 padding: 100px 30px 30px;
                 gap: 25px;
-                border-left: 1px solid rgba(0,96,78,0.1);
+                border-left: 1px solid rgba(2, 132, 199, 0.1);
                 box-shadow: -10px 0 30px rgba(0,0,0,0.05);
                 transition: right 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
                 z-index: 1000;
@@ -167,21 +195,335 @@
             .container { padding: 0 20px; }
         }
 
-        /* Hero Video */
-        .hero-video {
+        /* Pure White Hero Section with 3D Spinning Bottle */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #ffffff;
+            padding: 120px 40px 60px;
+        }
+
+        #hero-canvas {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            z-index: 0;
-            opacity: 0.15;
+            z-index: 1;
+            pointer-events: none;
         }
 
-        #hero-canvas { z-index: 1; }
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1350px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
 
-        /* Enquiry Modal */
+        .hero-content {
+            text-align: left;
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: #0284c7;
+            margin-bottom: 20px;
+            font-weight: 700;
+            padding: 6px 16px;
+            background: rgba(14, 165, 233, 0.08);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 50px;
+        }
+
+        .hero-tag::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            box-shadow: 0 0 10px #38bdf8;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.4); }
+        }
+
+        .hero-title {
+            font-size: clamp(2.6rem, 5vw, 4.4rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 22px;
+            color: #0c4a6e;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title .highlight {
+            color: #0284c7;
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+            font-weight: 400;
+            color: #475569;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-actions .cta-btn {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.3);
+        }
+
+        .hero-actions .cta-btn:hover {
+            box-shadow: 0 12px 32px rgba(2, 132, 199, 0.45);
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 24px;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(14, 165, 233, 0.15);
+        }
+
+        .hero-badge-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-badge-item .num {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0284c7;
+        }
+
+        .hero-badge-item .lbl {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 3D Spinning Bottle Showcase */
+        .hero-bottle-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+            min-height: 520px;
+        }
+
+        .bottle-glow {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(14, 165, 233, 0.08) 40%, rgba(255, 255, 255, 0) 70%);
+            filter: blur(20px);
+            z-index: 1;
+            pointer-events: none;
+            animation: breathe 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        .bottle-ring {
+            position: absolute;
+            bottom: 30px;
+            width: 280px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(2, 132, 199, 0.2) 0%, rgba(14, 165, 233, 0.05) 50%, transparent 70%);
+            filter: blur(10px);
+            z-index: 1;
+            transform: rotateX(60deg);
+        }
+
+        .bottle-orbit {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            border: 1px dashed rgba(14, 165, 233, 0.25);
+            z-index: 1;
+            animation: spin-orbit 24s linear infinite;
+        }
+
+        @keyframes spin-orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bottle-card-3d {
+            position: relative;
+            z-index: 3;
+            width: 320px;
+            height: 520px;
+            transform-style: preserve-3d;
+            cursor: grab;
+            transition: transform 0.15s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bottle-card-3d:active { cursor: grabbing; }
+
+        .bottle-rotator {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bottle-spin 14s linear infinite;
+        }
+
+        .bottle-rotator.paused {
+            animation-play-state: paused;
+        }
+
+        @keyframes bottle-spin {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .bottle-img-cutout {
+            max-height: 480px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 25px 35px rgba(2, 132, 199, 0.25)) drop-shadow(0 10px 15px rgba(0,0,0,0.06));
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .bottle-badge-floating {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background: white;
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            border-radius: 16px;
+            padding: 10px 16px;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.12);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0284c7;
+            animation: float-badge 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes float-badge {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .bottle-selector {
+            position: absolute;
+            bottom: 10px;
+            z-index: 4;
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 6px 10px;
+            border-radius: 50px;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .bottle-select-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .bottle-select-btn.active {
+            background: #0284c7;
+            color: white;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        @media(max-width: 900px) {
+            .hero {
+                padding: 100px 20px 40px;
+                min-height: auto;
+            }
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+            .hero-content {
+                text-align: center;
+                max-width: 100%;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-badges {
+                justify-content: center;
+            }
+            .hero-bottle-stage {
+                min-height: 420px;
+            }
+            .bottle-card-3d {
+                width: 260px;
+                height: 420px;
+            }
+            .bottle-img-cutout {
+                max-height: 380px;
+            }
+            .bottle-glow {
+                width: 280px;
+                height: 280px;
+            }
+        }
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -245,7 +587,7 @@
         .form-group select {
             width: 100%;
             padding: 14px 16px;
-            border: 1px solid rgba(0,96,78,0.2);
+            border: 1px solid rgba(2, 132, 199,0.2);
             border-radius: 12px;
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 1rem;
@@ -259,7 +601,7 @@
         .form-group select:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0,96,78,0.1);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199,0.1);
         }
 
         .form-group textarea { min-height: 100px; resize: vertical; }
@@ -284,7 +626,7 @@
         .modal-btn.cancel {
             background: transparent;
             color: var(--text-muted);
-            border: 1px solid rgba(0,96,78,0.2);
+            border: 1px solid rgba(2, 132, 199,0.2);
         }
 
         .modal-btn.cancel:hover { background: var(--ice); color: var(--primary); }
@@ -292,7 +634,7 @@
         .modal-btn.submit {
             background: var(--primary);
             color: white;
-            box-shadow: 0 4px 15px rgba(0,96,78,0.2);
+            box-shadow: 0 4px 15px rgba(2, 132, 199,0.2);
         }
 
         .modal-btn.submit:hover { background: var(--accent); transform: translateY(-1px); }
@@ -333,86 +675,23 @@
             .whatsapp-float { bottom: 20px; right: 20px; width: 56px; height: 56px; }
         }
 
-        /* Pure White 3D Hero Section */
-        .hero {
-            position: relative;
-            height: 100vh;
-            min-height: 750px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background: linear-gradient(180deg, #ffffff 0%, #f4f9f7 100%);
-        }
-
-        #hero-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            max-width: 950px;
-            padding: 0 24px;
-            color: var(--text-dark);
-        }
-
-        .hero-tag {
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            color: var(--primary);
-            margin-bottom: 20px;
-            display: block;
-            font-weight: 600;
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 6vw, 5.5rem);
-            font-weight: 700;
-            line-height: 1.15;
-            margin-bottom: 25px;
-            color: var(--primary);
-            letter-spacing: -0.5px;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(1.1rem, 2vw, 1.35rem);
-            font-weight: 400;
-            color: var(--text-muted);
-            max-width: 700px;
-            margin: 0 auto 40px;
-            line-height: 1.7;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            align-items: center;
-        }
-
         .secondary-btn {
             background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
+            color: #0284c7;
+            border: 2px solid #0284c7;
             padding: 12px 30px;
             border-radius: 50px;
             font-weight: 600;
             text-decoration: none;
             transition: all 0.3s ease;
+            display: inline-block;
         }
 
         .secondary-btn:hover {
-            background: var(--ice);
-            border-color: var(--accent);
-            color: var(--accent);
+            background: rgba(14, 165, 233, 0.08);
+            border-color: #0369a1;
+            color: #0369a1;
+            transform: translateY(-2px);
         }
 
         /* General Sections */
@@ -466,14 +745,14 @@
             background: var(--surface);
             padding: 50px;
             border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0, 96, 78, 0.04);
-            border: 1px solid rgba(0, 96, 78, 0.08);
+            box-shadow: 0 15px 35px rgba(2, 132, 199, 0.04);
+            border: 1px solid rgba(2, 132, 199, 0.08);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .story-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 25px 50px rgba(0, 96, 78, 0.08);
+            box-shadow: 0 25px 50px rgba(2, 132, 199, 0.08);
         }
 
         .story-card h3 {
@@ -491,7 +770,7 @@
 
         /* Products Showcase */
         .products-section {
-            background: #f7faf8;
+            background: #f0f9ff;
         }
 
         .products-grid {
@@ -505,19 +784,19 @@
             background: white;
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.03);
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            border: 1px solid rgba(0,96,78,0.08);
+            border: 1px solid rgba(2, 132, 199, 0.08);
         }
 
         .product-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 45px rgba(0,96,78,0.12);
+            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.12);
         }
 
         .product-image-wrap {
             height: 350px;
-            background: radial-gradient(circle, #ffffff 0%, #edf7f3 100%);
+            background: radial-gradient(circle, #ffffff 0%, #e0f2fe 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -571,7 +850,7 @@
         /* Trade & Contact Section */
         .trade-section {
             background: var(--surface);
-            border-top: 1px solid rgba(0,96,78,0.08);
+            border-top: 1px solid rgba(2, 132, 199, 0.08);
             text-align: center;
         }
 
@@ -594,11 +873,11 @@
 
         .contact-box {
             background: white;
-            border: 1px solid rgba(0,96,78,0.12);
+            border: 1px solid rgba(2, 132, 199,0.12);
             padding: 40px 50px;
             border-radius: 24px;
             display: inline-block;
-            box-shadow: 0 15px 35px rgba(0,96,78,0.05);
+            box-shadow: 0 15px 35px rgba(2, 132, 199,0.05);
         }
 
         .contact-email {
@@ -619,12 +898,11 @@
             text-align: center;
             padding: 40px 0;
             font-size: 0.9rem;
-            border-top: 1px solid rgba(0,96,78,0.08);
+            border-top: 1px solid rgba(2, 132, 199, 0.08);
         }
 
         @media(max-width: 900px) {
             .story-grid { grid-template-columns: 1fr; gap: 30px; }
-            .nav-links { display: none; }
             .nav-container { padding: 15px 20px; }
             .container { padding: 0 20px; }
         }
@@ -634,33 +912,69 @@
 
     <header>
         <div class="nav-container">
-            <a href="#" class="logo">HILLS</a>
+            <a href="#" class="logo-link">
+                <img src="logo.png" class="logo-img" alt="HILLS Artesian Spring Water Logo">
+                <span class="logo-text">
+                    <span class="brand">HILLS</span>
+                    <span class="tagline">Artesian Spring Water</span>
+                </span>
+            </a>
             <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#story">Our Story</a></li>
-                <li><a href="#products">Collection</a></li>
-                <li><a href="#trade">Trade Enquiries</a></li>
-                <li><a href="#trade" class="cta-btn">Contact Us</a></li>
+                <li><a href="#story">About Us</a></li>
+                <li><a href="#products">Our Water</a></li>
+                <li><a href="#trade">Why Hills</a></li>
+                <li><a href="#trade" class="cta-btn">Trade Enquiries</a></li>
             </ul>
         </div>
     </header>
 
     <section class="hero">
-        <video class="hero-video" autoplay loop muted playsinline poster="hero-poster.jpg">
-            <source src="header-video.mp4" type="video/mp4">
-        </video>
         <canvas id="hero-canvas"></canvas>
-        <div class="hero-content">
-            <span class="hero-tag">Pure Artesian Spring Water</span>
-            <h1 class="hero-title">Pure in Origin.<br>Refreshing by Nature.</h1>
-            <p class="hero-subtitle">Born from nature and sourced from a natural aquifer beneath the ancient volcanic rocks of Malelani, Mpumalanga.</p>
-            <div class="hero-actions">
-                <a href="#products" class="cta-btn" style="padding: 16px 40px; font-size: 1.1rem;">Explore Collection</a>
-                <a href="#story" class="secondary-btn">Our Origin</a>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <span class="hero-tag">Pure Artesian Spring Water</span>
+                <h1 class="hero-title">Pure in Origin.<br><span class="highlight">Refreshing by Nature.</span></h1>
+                <p class="hero-subtitle">Born from nature and sourced from a natural aquifer beneath the ancient volcanic rocks of Malelani, Mpumalanga.</p>
+                <div class="hero-actions">
+                    <a href="#products" class="cta-btn" style="padding: 16px 40px; font-size: 1.1rem;">Explore Collection</a>
+                    <a href="#story" class="secondary-btn">Our Origin</a>
+                </div>
+                <div class="hero-badges">
+                    <div class="hero-badge-item">
+                        <span class="num">500m+</span>
+                        <span class="lbl">Years filtered</span>
+                    </div>
+                    <div class="hero-badge-item">
+                        <span class="num">2</span>
+                        <span class="lbl">Varieties</span>
+                    </div>
+                    <div class="hero-badge-item">
+                        <span class="num">100%</span>
+                        <span class="lbl">Natural</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-bottle-stage">
+                <div class="bottle-glow"></div>
+                <div class="bottle-ring"></div>
+                <div class="bottle-orbit"></div>
+                <div class="bottle-card-3d" id="bottleCard3D">
+                    <div class="bottle-rotator" id="bottleRotator">
+                        <img src="bottle-cutout.png" class="bottle-img-cutout" alt="HILLS Artesian Spring Water Bottle">
+                    </div>
+                    <div class="bottle-badge-floating">
+                        <span>Still &amp; Sparkling</span>
+                    </div>
+                    <div class="bottle-selector">
+                        <button class="bottle-select-btn active" data-variant="still">Still</button>
+                        <button class="bottle-select-btn" data-variant="sparkling">Sparkling</button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -756,8 +1070,8 @@
     <section id="trade" class="section trade-section">
         <div class="container">
             <div class="trade-content">
-                <span class="section-tag">Partnerships</span>
-                <h2>Trade Enquiries</h2>
+                <span class="section-tag">Our Difference</span>
+                <h2>Why Hills</h2>
                 <p>Direct all trade, retail, and hospitality distribution inquiries to our team.</p>
                 <div class="contact-box">
                     <div class="contact-email">Dedee@ddkmerchandising.co.za</div>
@@ -815,7 +1129,7 @@
         </div>
     </footer>
 
-    <!-- Three.js Pure White 3D Water Automation Script -->
+    <!-- Three.js Pure White 3D Water Animation - Light Blue Watery Effect -->
     <script>
         const canvas = document.getElementById('hero-canvas');
         const scene = new THREE.Scene();
@@ -829,28 +1143,28 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
         // Lights
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
         scene.add(ambientLight);
 
-        const dirLight1 = new THREE.DirectionalLight(0x00a884, 0.6);
+        const dirLight1 = new THREE.DirectionalLight(0x38bdf8, 0.7);
         dirLight1.position.set(5, 10, 7);
         scene.add(dirLight1);
 
-        const dirLight2 = new THREE.DirectionalLight(0x80d8c3, 0.4);
+        const dirLight2 = new THREE.DirectionalLight(0x7dd3fc, 0.5);
         dirLight2.position.set(-5, -5, -5);
         scene.add(dirLight2);
 
-        // 3D Animated Liquid Surface Wave Mesh
+        // 3D Animated Liquid Surface Wave Mesh - Light Blue Watery
         const geometry = new THREE.PlaneGeometry(16, 10, 64, 64);
         const material = new THREE.MeshPhongMaterial({
-            color: 0xeef9f6,
-            emissive: 0x00604e,
-            emissiveIntensity: 0.05,
-            specular: 0x00a884,
-            shininess: 90,
+            color: 0xe0f2fe,
+            emissive: 0x0284c7,
+            emissiveIntensity: 0.04,
+            specular: 0x38bdf8,
+            shininess: 100,
             wireframe: false,
             transparent: true,
-            opacity: 0.65,
+            opacity: 0.55,
             flatShading: true
         });
 
@@ -859,24 +1173,26 @@
         waveMesh.position.y = -1.2;
         scene.add(waveMesh);
 
-        // 3D Floating Pure Water Droplet Particles
-        const dropletCount = 180;
+        // 3D Floating Pure Water Droplet Particles - Light Blue Refractive
+        const dropletCount = 160;
         const dropletGroup = new THREE.Group();
         const sphereGeo = new THREE.SphereGeometry(0.06, 16, 16);
         const sphereMat = new THREE.MeshPhysicalMaterial({
-            color: 0x00a884,
-            transmission: 0.9,
-            opacity: 1,
+            color: 0x0ea5e9,
+            transmission: 0.95,
+            opacity: 0.95,
             transparent: true,
-            roughness: 0.1,
+            roughness: 0.05,
             ior: 1.33,
-            reflectivity: 0.9
+            reflectivity: 1.0,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.1
         });
 
         const droplets = [];
         for (let i = 0; i < dropletCount; i++) {
             const droplet = new THREE.Mesh(sphereGeo, sphereMat);
-            const scale = 0.4 + Math.random() * 1.2;
+            const scale = 0.35 + Math.random() * 1.0;
             droplet.scale.set(scale, scale, scale);
             droplet.position.set(
                 (Math.random() - 0.5) * 12,
@@ -884,7 +1200,7 @@
                 (Math.random() - 0.5) * 4
             );
             droplet.userData = {
-                speedY: 0.003 + Math.random() * 0.008,
+                speedY: 0.0025 + Math.random() * 0.007,
                 initialY: droplet.position.y,
                 amplitude: 0.2 + Math.random() * 0.5,
                 frequency: 1 + Math.random() * 2
@@ -951,6 +1267,68 @@
         navToggle.addEventListener('click', () => {
             navToggle.classList.toggle('active');
             navLinks.classList.toggle('open');
+        });
+
+        // 3D Bottle Grab-to-Pause Interactivity
+        const bottleCard = document.getElementById('bottleCard3D');
+        const bottleRotator = document.getElementById('bottleRotator');
+        let isDragging = false;
+        let startX = 0;
+        let currentRotation = 0;
+
+        bottleCard.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            bottleRotator.classList.add('paused');
+            bottleCard.style.cursor = 'grabbing';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - startX;
+            currentRotation += deltaX * 0.5;
+            bottleRotator.style.transform = `rotateY(${currentRotation}deg)`;
+            startX = e.clientX;
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isDragging) {
+                isDragging = false;
+                bottleRotator.classList.remove('paused');
+                bottleCard.style.cursor = 'grab';
+                // Sync animation to current rotation
+                bottleRotator.style.animation = 'none';
+                bottleRotator.offsetHeight; // Force reflow
+                bottleRotator.style.animation = `bottle-spin 14s linear infinite`;
+                // Set the animation to continue from current rotation
+                bottleRotator.style.transform = `rotateY(${currentRotation}deg)`;
+            }
+        });
+
+        // Touch support for mobile
+        bottleCard.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            bottleRotator.classList.add('paused');
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.touches[0].clientX - startX;
+            currentRotation += deltaX * 0.5;
+            bottleRotator.style.transform = `rotateY(${currentRotation}deg)`;
+            startX = e.touches[0].clientX;
+        });
+
+        document.addEventListener('touchend', () => {
+            if (isDragging) {
+                isDragging = false;
+                bottleRotator.classList.remove('paused');
+                bottleRotator.style.animation = 'none';
+                bottleRotator.offsetHeight;
+                bottleRotator.style.animation = `bottle-spin 14s linear infinite`;
+                bottleRotator.style.transform = `rotateY(${currentRotation}deg)`;
+            }
         });
 
         // Close mobile nav on link click
